@@ -2023,13 +2023,28 @@
 
     /* Mini desktop layout previews (100% CSS, offline-ready) */
     .de-preview {
-      height: 56px;
+      height: auto;
+      aspect-ratio: 16 / 10;
       border-radius: 9px;
       background: linear-gradient(135deg, #2C001E 0%, #5E2750 60%, #E95420 100%);
       position: relative;
       overflow: hidden;
       margin-bottom: 9px;
       border: 1px solid rgba(15, 23, 42, 0.12);
+      cursor: zoom-in;
+    }
+    .de-preview img.de-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+    .de-preview:hover img.de-shot {
+      transform: scale(1.04);
     }
     .de-preview.p-blue { background: linear-gradient(135deg, #0F2744 0%, #1E4E8C 65%, #3B82F6 100%); }
     .de-preview.p-slate { background: linear-gradient(135deg, #1E293B 0%, #334155 60%, #0EA5E9 100%); }
@@ -2356,37 +2371,55 @@
               <p class="q-hint" style="margin:0;">El sistema base puede ser el mismo, pero el <strong>escritorio</strong> define cómo se ven los menús, qué tan rápido va y cuánta memoria consume.</p>
               <div class="de-grid">
                 <div class="de-card">
-                  <div class="de-preview p-slate" aria-hidden="true"><div class="pv-win"></div><div class="pv-bot"><span class="pv-dot"></span><span class="pv-pill"></span><span class="pv-pill"></span></div></div>
+                  <div class="de-preview p-slate" data-de-name="Cinnamon" data-de-src="https://upload.wikimedia.org/wikipedia/commons/a/ac/LinuxMint22-Wilma-English.png" title="Clic para ampliar captura de Cinnamon">
+                    <img class="de-shot" src="https://upload.wikimedia.org/wikipedia/commons/a/ac/LinuxMint22-Wilma-English.png" alt="Escritorio Cinnamon en Linux Mint 22" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-win"></div><div class="pv-bot"><span class="pv-dot"></span><span class="pv-pill"></span><span class="pv-pill"></span></div>
+                  </div>
                   <h4>Cinnamon</h4>
                   <p>Muy parecido a Windows: barra abajo, menú Inicio clásico y fácil de entender. Ideal para dar el primer paso.</p>
                   <span class="de-tag de-ok">✓ Compatible con macOS Tahoe Installer</span>
                 </div>
                 <div class="de-card">
-                  <div class="de-preview p-blue" aria-hidden="true"><div class="pv-top"></div><div class="pv-win"></div><div class="pv-dock" style="width:32%;"></div></div>
+                  <div class="de-preview p-blue" data-de-name="Xfce" data-de-src="https://commons.wikimedia.org/wiki/Special:FilePath/Xfce_4.18_in_Arch_Linux.png?width=960" title="Clic para ampliar captura de Xfce">
+                    <img class="de-shot" src="https://commons.wikimedia.org/wiki/Special:FilePath/Xfce_4.18_in_Arch_Linux.png?width=960" alt="Escritorio Xfce 4.18" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-top"></div><div class="pv-win"></div><div class="pv-dock" style="width:32%;"></div>
+                  </div>
                   <h4>Xfce</h4>
                   <p>Sencillo, muy rápido y gasta poca memoria RAM. Perfecto para computadoras antiguas o básicas.</p>
                   <span class="de-tag de-ok">✓ Compatible con macOS Tahoe Installer</span>
                 </div>
                 <div class="de-card">
-                  <div class="de-preview" aria-hidden="true"><div class="pv-top"></div><div class="pv-win"></div><div class="pv-dock"></div></div>
+                  <div class="de-preview" data-de-name="GNOME" data-de-src="https://commons.wikimedia.org/wiki/Special:FilePath/Captura_desde_2026-02-17_15-56-39.png?width=960" title="Clic para ampliar captura de GNOME">
+                    <img class="de-shot" src="https://commons.wikimedia.org/wiki/Special:FilePath/Captura_desde_2026-02-17_15-56-39.png?width=960" alt="Escritorio GNOME" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-top"></div><div class="pv-win"></div><div class="pv-dock"></div>
+                  </div>
                   <h4>GNOME</h4>
                   <p>Moderno, limpio y parecido en fluidez a macOS o tablet (usado en Ubuntu, Zorin OS y Pop!_OS).</p>
                   <span class="de-tag de-ok">✓ Compatible con macOS Tahoe Installer (Liquid Glass)</span>
                 </div>
                 <div class="de-card">
-                  <div class="de-preview p-blue" aria-hidden="true"><div class="pv-win"></div><div class="pv-bot" style="justify-content:center;"><span class="pv-dot" style="background:#38BDF8;"></span><span class="pv-pill"></span><span class="pv-pill"></span></div></div>
+                  <div class="de-preview p-blue" data-de-name="KDE Plasma" data-de-src="https://commons.wikimedia.org/wiki/Special:FilePath/KDE_Plasma_5.24_screenshot.png?width=960" title="Clic para ampliar captura de KDE Plasma">
+                    <img class="de-shot" src="https://commons.wikimedia.org/wiki/Special:FilePath/KDE_Plasma_5.24_screenshot.png?width=960" alt="Escritorio KDE Plasma 5.24" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-win"></div><div class="pv-bot" style="justify-content:center;"><span class="pv-dot" style="background:#38BDF8;"></span><span class="pv-pill"></span><span class="pv-pill"></span></div>
+                  </div>
                   <h4>KDE Plasma</h4>
                   <p>Súper personalizable y parecido a Windows, con muchas opciones visuales y buen rendimiento.</p>
                   <span class="de-tag de-no">No soportado por macOS Tahoe Installer</span>
                 </div>
                 <div class="de-card">
-                  <div class="de-preview p-slate" aria-hidden="true"><div class="pv-win" style="top:10px; height:28px;"></div><div class="pv-bot"><span class="pv-dot" style="background:#60A5FA;"></span><span class="pv-pill"></span></div></div>
+                  <div class="de-preview p-slate" data-de-name="LXQt" data-de-src="https://linuxiac.com/wp-content/uploads/2023/11/lxqt-1-4-desktop-1024x640.jpg" title="Clic para ampliar captura de LXQt">
+                    <img class="de-shot" src="https://linuxiac.com/wp-content/uploads/2023/11/lxqt-1-4-desktop-1024x640.jpg" alt="Escritorio LXQt 1.4" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-win" style="top:10px; height:28px;"></div><div class="pv-bot"><span class="pv-dot" style="background:#60A5FA;"></span><span class="pv-pill"></span></div>
+                  </div>
                   <h4>LXQt</h4>
                   <p>Ultraligero y directo al grano para revivir equipos muy viejos (usado en Lubuntu).</p>
                   <span class="de-tag de-no">No soportado por macOS Tahoe Installer</span>
                 </div>
                 <div class="de-card">
-                  <div class="de-preview" aria-hidden="true"><div class="pv-top"></div><div class="pv-win" style="left:8%; width:40%;"></div><div class="pv-win" style="left:52%; width:40%;"></div><div class="pv-dock"></div></div>
+                  <div class="de-preview" data-de-name="COSMIC" data-de-src="https://static.lwn.net/images/2025/cosmic-desktop.png" title="Clic para ampliar captura de COSMIC">
+                    <img class="de-shot" src="https://static.lwn.net/images/2025/cosmic-desktop.png" alt="Escritorio COSMIC" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+                    <div class="pv-top"></div><div class="pv-win" style="left:8%; width:40%;"></div><div class="pv-win" style="left:52%; width:40%;"></div><div class="pv-dock"></div>
+                  </div>
                   <h4>COSMIC</h4>
                   <p>Escritorio moderno y veloz desarrollado por System76 (en Pop!_OS), pensado para productividad y gaming.</p>
                   <span class="de-tag de-no">No soportado por macOS Tahoe Installer</span>
@@ -3028,6 +3061,22 @@
   </div>
 
   <!-- Feedback / Community Modal -->
+  <!-- MODAL VISTA AMPLIADA DE ESCRITORIO -->
+  <div id="de-lightbox-backdrop" class="live-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="de-lightbox-title">
+    <div class="live-modal" style="max-width:960px; width:94%;">
+      <div class="live-modal-head">
+        <div>
+          <h3 id="de-lightbox-title">Vista previa del escritorio</h3>
+          <p>Captura de referencia del entorno de escritorio</p>
+        </div>
+        <button id="de-lightbox-close" class="live-close-btn" type="button" aria-label="Cerrar imagen">×</button>
+      </div>
+      <div style="border-radius:12px; overflow:hidden; background:#0f172a; text-align:center;">
+        <img id="de-lightbox-img" src="" alt="" referrerpolicy="no-referrer" style="width:100%; max-height:72vh; object-fit:contain; display:block; margin:0 auto;" />
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL VENTANA DE VIDEO (VENTANILLA DE LINUX) -->
   <div id="video-modal-backdrop" class="live-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
     <div class="live-modal" style="max-width:860px; width:94%; max-height:92vh; overflow-y:auto;">
@@ -7916,6 +7965,30 @@
 
       backdrop.classList.add('open');
     }
+
+    (function setupDesktopLightbox() {
+      const backdrop = document.getElementById('de-lightbox-backdrop');
+      const img = document.getElementById('de-lightbox-img');
+      const titleEl = document.getElementById('de-lightbox-title');
+      const closeBtn = document.getElementById('de-lightbox-close');
+      if (!backdrop || !img) return;
+      const close = () => { backdrop.classList.remove('open'); img.src = ''; };
+      document.querySelectorAll('.de-preview[data-de-src]').forEach(card => {
+        card.addEventListener('click', () => {
+          const shot = card.querySelector('img.de-shot');
+          if (!shot) return;
+          titleEl.textContent = '🖥️ Escritorio ' + (card.getAttribute('data-de-name') || '');
+          img.src = card.getAttribute('data-de-src');
+          img.alt = 'Captura de ' + (card.getAttribute('data-de-name') || 'escritorio');
+          backdrop.classList.add('open');
+        });
+      });
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && backdrop.classList.contains('open')) close();
+      });
+    })();
 
     (function setupVideoModal() {
       const backdrop = document.getElementById('video-modal-backdrop');
