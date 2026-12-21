@@ -4186,7 +4186,7 @@
     }
     let checkedState = {};
     try {
-      const saved = localStorage.getItem('linux_guide_checklist_v3');
+      const saved = null; // sin guardado local
       if (saved) checkedState = JSON.parse(saved) || {};
     } catch (_) { checkedState = {}; }
 
@@ -5533,7 +5533,7 @@
       container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', () => {
           checkedState[cb.getAttribute('data-id')] = cb.checked;
-          try { localStorage.setItem('linux_guide_checklist_v3', JSON.stringify(checkedState)); } catch (_) {}
+          // Sin guardado local de progreso (solo en memoria de esta sesión)
           renderChecklist();
         });
       });
@@ -5616,7 +5616,7 @@
 
     function loadLiveCache() {
       try {
-        const raw = localStorage.getItem(LIVE_CACHE_KEY);
+        const raw = null;
         return raw ? JSON.parse(raw) : null;
       } catch (_) {
         return null;
@@ -5625,13 +5625,13 @@
 
     function saveLiveCache(payload) {
       try {
-        localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(payload));
+        void payload; // sin caché persistente en localStorage
       } catch (_) {}
     }
 
     function getCustomJsonUrl() {
       try {
-        return (localStorage.getItem(LIVE_CUSTOM_URL_KEY) || '').trim();
+        return (window.__migraLiveCustomUrl || '').trim();
       } catch (_) {
         return '';
       }
@@ -5918,8 +5918,7 @@
           return;
         }
         try {
-          if (val) localStorage.setItem(LIVE_CUSTOM_URL_KEY, val);
-          else localStorage.removeItem(LIVE_CUSTOM_URL_KEY);
+          window.__migraLiveCustomUrl = val;
         } catch (_) {}
         syncLiveData(true);
       });
@@ -5967,10 +5966,10 @@
       document.body.setAttribute('data-theme', valid);
       const sel = document.getElementById('theme-selector');
       if (sel) sel.value = valid;
-      try { localStorage.setItem(THEME_KEY, valid); } catch (_) {}
+      // Tema aplicado solo durante esta sesión (sin localStorage)
     }
     try {
-      applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+      applyTheme('light');
     } catch (_) { applyTheme('light'); }
     document.getElementById('theme-selector')?.addEventListener('change', (e) => {
       applyTheme(e.target.value);
@@ -6669,6 +6668,47 @@
         ''
       ];
 
+      // Reparación preventiva antes de instalar (evita errores por paquetes a medio instalar o repos rotos)
+      if (family !== 'libernt') {
+        lines.push('# Diagnóstico y reparación preventiva (corrige fallos previos antes de instalar)');
+        if (family === 'deb' || family === 'xnulinux') {
+          lines.push('echo "==> Revisando instalaciones pendientes, dependencias y repositorios..."');
+          lines.push('sudo dpkg --configure -a || true');
+          lines.push('sudo apt --fix-broken install -y || true');
+          lines.push('sudo apt update || echo "Aviso: uno o más repositorios/PPAs fallaron; si ves un error 404/firma revisa /etc/apt/sources.list.d/"');
+        } else if (family === 'rpm') {
+          lines.push('echo "==> Revisando integridad de paquetes y caché de repositorios..."');
+          lines.push('sudo dnf check || true');
+          lines.push('sudo dnf clean metadata && sudo dnf makecache --refresh || true');
+        } else if (family === 'arch') {
+          lines.push('echo "==> Revisando bloqueo de pacman y sincronizando bases..."');
+          lines.push('if [ -f /var/lib/pacman/db.lck ]; then echo "Aviso: existe /var/lib/pacman/db.lck (cierra otras apps de actualización antes de borrarlo)."; fi');
+          lines.push('sudo pacman -Syy || true');
+        } else if (family === 'suse') {
+          lines.push('echo "==> Verificando dependencias y refrescando repositorios..."');
+          lines.push('sudo zypper verify || true');
+          lines.push('sudo zypper clean --all && sudo zypper refresh || true');
+        } else if (family === 'freebsd') {
+          lines.push('echo "==> Revisando dependencias de paquetes en FreeBSD..."');
+          lines.push('sudo pkg check -d -a || true');
+          lines.push('sudo pkg update -f || true');
+        } else if (family === 'alpine') {
+          lines.push('sudo apk fix || true');
+          lines.push('sudo apk update || true');
+        } else if (family === 'void') {
+          lines.push('sudo xbps-pkgdb -a || true');
+          lines.push('sudo xbps-install -S || true');
+        } else if (family === 'gentoo') {
+          lines.push('sudo emaint --check all || true');
+        } else if (family === 'nixos') {
+          lines.push('echo "NixOS gestiona generaciones atómicas; si hay errores revisa sudo nixos-rebuild dry-build."');
+        }
+        if (family !== 'freebsd' && family !== 'nixos') {
+          lines.push('command -v flatpak >/dev/null 2>&1 && flatpak repair --user || true');
+        }
+        lines.push('');
+      }
+
       if (doUpdate) {
         lines.push('# 0. Actualizar sistema base');
         if (family === 'deb' || family === 'xnulinux') lines.push('sudo apt update && sudo apt upgrade -y');
@@ -7198,6 +7238,36 @@
       if (doFstrim) {
         lines.push('# Mantenimiento SSD: habilitar TRIM semanal');
         lines.push('sudo systemctl enable --now fstrim.timer');
+        lines.push('');
+      }
+
+      if (family !== 'libernt') {
+        lines.push('# Limpieza final: eliminar paquetes huérfanos y caché obsoleta (autoremove / autoclean)');
+        lines.push('echo "==> Limpiando paquetes sobrantes y caché..."');
+        if (family === 'deb' || family === 'xnulinux') {
+          lines.push('sudo apt autoremove -y && sudo apt autoclean -y');
+        } else if (family === 'rpm') {
+          lines.push('sudo dnf autoremove -y && sudo dnf clean packages -y');
+        } else if (family === 'arch') {
+          lines.push('ORPHANS="$(pacman -Qtdq 2>/dev/null || true)"');
+          lines.push('if [ -n "$ORPHANS" ]; then sudo pacman -Rns --noconfirm $ORPHANS || true; fi');
+          lines.push('sudo pacman -Sc --noconfirm || true');
+        } else if (family === 'suse') {
+          lines.push('sudo zypper clean --all || true');
+        } else if (family === 'freebsd') {
+          lines.push('sudo pkg autoremove -y && sudo pkg clean -y');
+        } else if (family === 'alpine') {
+          lines.push('sudo apk cache clean || true');
+        } else if (family === 'void') {
+          lines.push('sudo xbps-remove -Oo -y || true');
+        } else if (family === 'gentoo') {
+          lines.push('sudo emerge --depclean || true');
+        } else if (family === 'nixos') {
+          lines.push('sudo nix-collect-garbage -d || true');
+        }
+        if (family !== 'freebsd' && family !== 'nixos') {
+          lines.push('command -v flatpak >/dev/null 2>&1 && flatpak uninstall --unused -y || true');
+        }
         lines.push('');
       }
 
@@ -8060,6 +8130,10 @@
     const PROGRESS_KEY = 'linux_guide_progress_v1';
     var quizCompletedSaved = false;
 
+    // Privacidad: limpiar cualquier dato previo y no guardar información del usuario en el navegador
+    try {
+      ['linux_guide_checklist_v3', 'linux_guide_progress_v3', 'linux_guide_theme_v1', 'linux_guide_live_cache_v1', 'linux_guide_live_custom_url_v1'].forEach(k => localStorage.removeItem(k));
+    } catch (_) {}
     function saveAppProgress() {
       try {
         const famSel = document.getElementById('scr-distro-family');
@@ -8091,7 +8165,7 @@
           ps1Drive: driveSel ? driveSel.value : 'E:',
           backupDestPath: pathInp ? pathInp.value : '/Volumes/RESPALDO'
         };
-        localStorage.setItem(PROGRESS_KEY, JSON.stringify(payload));
+        void payload; // sin guardado local del usuario
       } catch (_) {}
     }
 
@@ -8102,7 +8176,7 @@
 
     function loadAppProgress() {
       try {
-        const raw = localStorage.getItem(PROGRESS_KEY);
+        const raw = null; // sin lectura de datos locales previos
         if (!raw) return false;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return false;
