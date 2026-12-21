@@ -3351,25 +3351,6 @@
         }
       },
       {
-        id: 'escuelas-linux',
-        name: 'Escuelas Linux',
-        edition: '64 bits UEFI o 32 bits LowMem',
-        tagline: 'Creada en Zacatecas, México para escuelas con PCs modestos.',
-        categories: ['family', 'oldpc'],
-        badge: 'Escuelas PC ligero',
-        minSpecs: '512 MB RAM (LowMem / 32 bits) · 40 GB disco',
-        optSpecs: '2–4 GB RAM (64 bits UEFI) · 40–60 GB disco o SSD',
-        why: 'Suite educativa y de oficina completa lista para usar incluso sin conexión en hardware antiguo.',
-        url: 'https://escuelaslinux.sourceforge.io/',
-        score: (a) => {
-          let s = 28;
-          if (a.env === 'school') s += 38;
-          if (a.pc === 'old') s += 34;
-          if (a.uses.includes('school')) s += 14;
-          return s;
-        }
-      },
-      {
         id: 'endless',
         name: 'Endless OS',
         edition: 'Basic o Full (contenido offline)',
@@ -6236,7 +6217,7 @@
       const copyBtn = document.getElementById('btn-copy-post-cmd');
       if (!grid || !cmdOut) return;
 
-      const aptSupported = ['mint-cinnamon', 'mint-xfce', 'zorin', 'lubuntu', 'q4os', 'anduinos', 'elementary', 'ubuntu-budgie', 'ubuntu-lts', 'edubuntu', 'escuelas-linux', 'popos'].includes(top.id);
+      const aptSupported = ['mint-cinnamon', 'mint-xfce', 'zorin', 'lubuntu', 'q4os', 'anduinos', 'elementary', 'ubuntu-budgie', 'ubuntu-lts', 'edubuntu', 'popos'].includes(top.id);
       if (top.id === 'bazzite' || top.id === 'endless' || !aptSupported) postMode = 'flatpak';
 
       document.querySelectorAll('#post-install-card [data-pm]').forEach(btn => {
@@ -7831,16 +7812,30 @@
     const PROJECT_REPO_URL = 'https://github.com/AntonSiMal/migra-linux';
 
     const VENTANILLA_PLAYLIST_ID = 'PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg';
-    // Solo episodios de "Ventanilla de Linux" (Sec2john) verificados por transcripción real
+    // Videos verificados: Ventanilla de Linux (Sec2john) + videos asignados por sistema
     const DISTRO_VIDEO_MAP = {
-      'mint-cinnamon': { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Linux Mint Cinnamon y Ubuntu LTS)' },
-      'ubuntu-lts':    { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Ubuntu LTS y Linux Mint Cinnamon)' },
-      'zorin':         { id: '_wogcnxcREw', label: 'Ventanilla de Linux 79 (Zorin OS)' },
-      'elementary':    { id: 'ZWIHt7DlicA', label: 'Ventanilla de Linux 30 (elementary OS)' },
-      'lubuntu':       { id: '5GS3JmJnOeY', label: 'Ventanilla de Linux 40 (Lubuntu / equipos modestos)' },
-      'popos':         { id: 'NTlHIgnnOM8', label: 'Ventanilla de Linux 83 (Pop!_OS y NVIDIA)' },
-      'nobara':        { id: 'M30prM7l9VY', label: 'Ventanilla de Linux 77 (Nobara Project)' },
-      'opensuse':      { id: 'Jj-k4I_bzl0', label: 'Ventanilla de Linux 71 (openSUSE)' }
+      // Ventanilla de Linux (verificados por transcripción)
+      'mint-cinnamon': { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Linux Mint Cinnamon y Ubuntu LTS)', playlist: true },
+      'ubuntu-lts':    { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Ubuntu LTS y Linux Mint Cinnamon)', playlist: true },
+      'zorin':         { id: '_wogcnxcREw', label: 'Ventanilla de Linux 79 (Zorin OS)', playlist: true },
+      'elementary':    { id: 'ZWIHt7DlicA', label: 'Ventanilla de Linux 30 (elementary OS)', playlist: true },
+      'lubuntu':       { id: '5GS3JmJnOeY', label: 'Ventanilla de Linux 40 (Lubuntu / equipos modestos)', playlist: true },
+      'popos':         { id: 'NTlHIgnnOM8', label: 'Ventanilla de Linux 83 (Pop!_OS y NVIDIA)', playlist: true },
+      'nobara':        { id: 'M30prM7l9VY', label: 'Ventanilla de Linux 77 (Nobara Project)', playlist: true },
+      'opensuse':      { id: 'Jj-k4I_bzl0', label: 'Ventanilla de Linux 71 (openSUSE)', playlist: true },
+      // Videos específicos añadidos para cada sistema
+      'xnulinux':      { id: 'KD48ahPWSJw', label: 'Video de XNULinux', playlist: false },
+      'libernt':       { id: 'lq5zKhv_-H8', label: 'Video de LiberNT', playlist: false },
+      'freebsd':       { id: '7skE_RxvOTI', label: 'Video de FreeBSD', playlist: false },
+      'puppy':         { id: 'LX17N8v6cL8', label: 'Video de Puppy Linux', playlist: false },
+      'parrot':        { id: '6OmOBd9I-9U', label: 'Video de Parrot OS', playlist: false },
+      'vailuxos':      { id: 'UlywzOyHlQY', label: 'Video de VailuxOS', playlist: false },
+      'kde-neon':      { id: 'uuIE1RGBnak', label: 'Video de KDE neon', playlist: false },
+      'deepin':        { id: '_ibx-RZhT4c', label: 'Video de Deepin', playlist: false },
+      'pearos':        { id: 'Ugs4YWclWqA', label: 'Video de pearOS', playlist: false },
+      'fydeos':        { id: 'dSAvHwfFBJA', label: 'Video de FydeOS', playlist: false },
+      'anduinos':      { id: '8V3nJwR2yHg', label: 'Video de AnduinOS', playlist: false },
+      'q4os':          { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS', playlist: false }
     };
 
     function openDistroVideoModal(distroId, distroName) {
@@ -7856,12 +7851,15 @@
       const entry = DISTRO_VIDEO_MAP[distroId];
       if (entry && entry.id) {
         titleEl.textContent = '▶ ' + (distroName || 'Guía de instalación');
-        subEl.textContent = entry.label + ' · Ventanilla de Linux (Sec2john)';
-        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(entry.id) + '?list=' + VENTANILLA_PLAYLIST_ID + '&rel=0&autoplay=1';
+        subEl.textContent = entry.playlist
+          ? entry.label + ' · Ventanilla de Linux (Sec2john)'
+          : entry.label;
+        const listParam = entry.playlist ? 'list=' + VENTANILLA_PLAYLIST_ID + '&' : '';
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(entry.id) + '?' + listParam + 'rel=0&autoplay=1';
         if (playerWrap) playerWrap.style.display = 'block';
         if (hintEl) hintEl.style.display = 'inline';
         if (extEl) {
-          extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(entry.id) + '&list=' + VENTANILLA_PLAYLIST_ID;
+          extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(entry.id) + (entry.playlist ? '&list=' + VENTANILLA_PLAYLIST_ID : '');
           extEl.style.display = 'inline-flex';
         }
       } else {
