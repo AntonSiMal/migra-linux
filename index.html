@@ -3030,7 +3030,7 @@
   <!-- Feedback / Community Modal -->
   <!-- MODAL VENTANA DE VIDEO (VENTANILLA DE LINUX) -->
   <div id="video-modal-backdrop" class="live-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
-    <div class="live-modal" style="max-width:860px; width:94%;">
+    <div class="live-modal" style="max-width:860px; width:94%; max-height:92vh; overflow-y:auto;">
       <div class="live-modal-head">
         <div>
           <h3 id="video-modal-title">▶ Video de la distribución</h3>
@@ -3041,11 +3041,12 @@
       <div style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000;">
         <iframe id="video-modal-iframe" src="" title="Video de YouTube — Ventanilla de Linux" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
+      <div id="video-modal-install-guide" style="margin-top:16px; padding:14px 16px; border-radius:12px; background:rgba(125,125,145,0.08); border:1px solid rgba(125,125,145,0.22); font-size:13.5px; line-height:1.55;"></div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;">
-        <span style="font-size:12px; color:var(--text-muted, #6b7280);">Si tu navegador bloquea el reproductor integrado, ábrelo directamente en YouTube.</span>
+        <span style="font-size:12px; color:var(--mute, #6b7280);">Si tu navegador bloquea el reproductor integrado, ábrelo directamente en YouTube.</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <a id="video-modal-ext" href="https://www.youtube.com/playlist?list=PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">Abrir en YouTube ↗</a>
-          <a href="https://www.youtube.com/playlist?list=PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px; font-size:13px;">Playlist completa ↗</a>
+          <a id="video-modal-download" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">Descargar ISO ↗</a>
+          <a id="video-modal-ext" href="https://www.youtube.com/playlist?list=PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px; font-size:13px;">Abrir video ↗</a>
         </div>
       </div>
     </div>
@@ -5347,7 +5348,7 @@
             <strong>Mín:</strong> ${d.minSpecs}<br />
             <strong>Ópt:</strong> ${d.optSpecs}<br />
             ${d.liveNote ? `<span class="live-meta-note">Actualizado: ${escapeHtml(d.liveNote)}</span>` : ''}
-            <a class="ext-link" href="${d.url}" target="_blank" rel="noopener noreferrer">Sitio oficial ↗</a>
+            <button type="button" class="btn btn-secondary btn-install-guide" data-id="${d.id}" style="margin-top:8px; padding:7px 12px; font-size:12.5px;">📘 Guía de instalación</button>
             <br />
             <label class="compare-toggle">
               <input type="checkbox" class="cmp-cb" data-id="${d.id}" ${compareIds.includes(d.id) ? 'checked' : ''} />
@@ -5356,6 +5357,15 @@
           </div>
         </article>
       `).join('');
+      document.querySelectorAll('.btn-install-guide').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-id');
+          const d = DISTROS.find(x => x.id === id);
+          if (d && typeof openDistroVideoModal === 'function') {
+            openDistroVideoModal(d.id, d.name);
+          }
+        });
+      });
       document.querySelectorAll('.cmp-cb').forEach(cb => {
         cb.addEventListener('change', () => {
           const id = cb.getAttribute('data-id');
@@ -7859,6 +7869,49 @@
         iframe.src = 'https://www.youtube.com/embed/videoseries?list=' + VENTANILLA_PLAYLIST_ID + '&rel=0';
         if (extEl) extEl.href = VENTANILLA_PLAYLIST_URL;
       }
+      const dObj = DISTROS.find(x => x.id === distroId);
+      const dlEl = document.getElementById('video-modal-download');
+      if (dlEl && dObj && dObj.url) {
+        dlEl.href = dObj.url;
+        dlEl.textContent = 'Descargar ' + dObj.name + ' ↗';
+        dlEl.style.display = 'inline-flex';
+      } else if (dlEl) {
+        dlEl.style.display = 'none';
+      }
+
+      const guideEl = document.getElementById('video-modal-install-guide');
+      if (guideEl) {
+        const isBSD = distroId === 'freebsd';
+        const isExp = Boolean(dObj && (dObj.experimental || distroId === 'libernt' || distroId === 'xnulinux'));
+        const isArch = distroId === 'endeavouros';
+        const isPuppy = distroId === 'puppy';
+        const note = isBSD
+          ? 'Nota: FreeBSD usa el instalador <code>bsdinstall</code> y el gestor <code>pkg</code> (no es Linux; ideal si buscas Unix clásico).'
+          : isExp
+            ? 'Nota: este proyecto está marcado como avanzado o experimental. Te recomendamos probarlo primero en máquina virtual o Live USB sin borrar tu sistema actual.'
+            : isArch
+              ? 'Nota: EndeavourOS incluye el instalador gráfico Calamares y requiere conexión a internet durante la instalación para bajar los paquetes más recientes.'
+              : isPuppy
+                ? 'Nota: Puppy Linux puede ejecutarse completo desde la memoria USB/RAM con persistencia, ideal para revivir equipos muy antiguos.'
+                : 'Consejo: prueba primero el modo <strong>Live USB</strong> durante 10 minutos para comprobar que tu Wi-Fi, sonido y pantalla funcionen antes de instalar.';
+        const specsHtml = dObj
+          ? `<div style="margin-bottom:8px; font-size:12.5px; color:var(--mute, #6b7280);"><strong>Edición:</strong> ${escapeHtml(dObj.edition || '')} &nbsp;·&nbsp; <strong>Mínimo:</strong> ${escapeHtml(dObj.minSpecs || '')}</div>`
+          : '';
+        guideEl.innerHTML = `
+          <div style="font-weight:700; font-size:14.5px; margin-bottom:6px;">🛠️ Cómo instalar ${escapeHtml(distroName || 'este sistema')}</div>
+          ${specsHtml}
+          <ol style="margin:6px 0 10px 20px; padding:0; display:grid; gap:4px;">
+            <li><strong>Respalda tus archivos:</strong> copia documentos, fotos y contraseñas a un disco externo o la nube (en la pestaña <em>Pasos</em> tienes scripts listos).</li>
+            <li><strong>Descarga la imagen ISO:</strong> usa el botón <em>Descargar ${escapeHtml(distroName || 'ISO')}</em> de abajo para obtenerla desde la página oficial.</li>
+            <li><strong>Crea tu USB de arranque:</strong> conecta una memoria USB de al menos 8 GB y usa <strong>Ventoy</strong> (Windows/Linux) o <strong>balenaEtcher</strong> (macOS) para copiar la ISO.</li>
+            <li><strong>Arranca desde la USB:</strong> reinicia tu PC y presiona la tecla de menú de arranque (<code>F12</code>, <code>F10</code>, <code>F9</code>, <code>F8</code>, <code>Esc</code> u <code>Option</code> en Mac) para elegir tu memoria USB.</li>
+            <li><strong>Prueba e instala:</strong> entra en modo prueba para verificar Wi-Fi y audio. Cuando estés listo, abre el instalador, elige idioma/teclado, decide entre <em>instalar junto a tu sistema</em> o <em>usar todo el disco</em> y crea tu usuario.</li>
+            <li><strong>Primer arranque:</strong> retira la USB al terminar, actualiza el sistema e instala tus programas con el generador de scripts de la pestaña <em>Terminal</em>.</li>
+          </ol>
+          <div style="font-size:12.5px; padding:8px 10px; border-radius:8px; background:rgba(125,125,145,0.10);">${note}</div>
+        `;
+      }
+
       backdrop.classList.add('open');
     }
 
