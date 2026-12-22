@@ -3872,6 +3872,7 @@
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;">
         <span id="video-modal-hint" style="font-size:12px; color:var(--mute, #6b7280);">Si tu navegador bloquea el reproductor integrado, ábrelo directamente en YouTube.</span>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a id="video-modal-try" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="display:none; padding:8px 14px; font-size:13px;">🖥 Probar sistema ↗</a>
           <a id="video-modal-download" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">Descargar ISO ↗</a>
           <a id="video-modal-ext" href="https://www.youtube.com/playlist?list=PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 14px; font-size:13px;">Abrir video ↗</a>
         </div>
@@ -3953,6 +3954,33 @@
        Esquema: id, name, edition, tagline, categories[], badge, experimental?,
                 minSpecs, optSpecs, why, url, score(answers)
        ===================================================================== */
+        const DISTROSEA_MAP = {
+      'mint-cinnamon': 'https://distrosea.com/es/select/linuxmint/',
+      'mint-xfce':     'https://distrosea.com/es/select/linuxmint/',
+      'zorin':         'https://distrosea.com/es/select/zorin/',
+      'lubuntu':       'https://distrosea.com/es/select/lubuntu/',
+      'q4os':          'https://distrosea.com/es/select/q4os/',
+      'anduinos':      'https://distrosea.com/es/select/anduinos/',
+      'elementary':    'https://distrosea.com/es/select/elementary/',
+      'ubuntu-budgie': 'https://distrosea.com/es/select/ubuntubudgie/',
+      'ubuntu-lts':    'https://distrosea.com/es/select/ubuntu/',
+      'edubuntu':      'https://distrosea.com/es/select/edubuntu/',
+      'endless':       'https://distrosea.com/es/select/endless/',
+      'popos':         'https://distrosea.com/es/select/popos/',
+      'bazzite':       'https://distrosea.com/es/select/bazzite/',
+      'pearos':        'https://distrosea.com/es/select/pearos/',
+      'deepin':        'https://distrosea.com/es/select/deepin/',
+      'kde-neon':      'https://distrosea.com/es/select/kdeneon/',
+      'kubuntu':       'https://distrosea.com/es/select/kubuntu/',
+      'nobara':        'https://distrosea.com/es/select/nobara/',
+      'opensuse':      'https://distrosea.com/es/select/opensuse/',
+      'ubuntu-studio': 'https://distrosea.com/es/select/ubuntustudio/',
+      'endeavouros':   'https://distrosea.com/es/select/endeavouros/',
+      'puppy':         'https://distrosea.com/es/select/puppylinux/',
+      'freebsd':       'https://distrosea.com/es/select/freebsd/'
+    };
+
+
     const DISTROS = [
       {
         id: 'mint-cinnamon',
@@ -5049,28 +5077,91 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     }
 
     function renderAdvancedDrawer(container, stepKey) {
+      const hasOrigin = Boolean(answers.origin);
+      const hasPc = Boolean(answers.pc);
+      const hasEnv = Boolean(answers.env);
+      const hasStyle = Boolean(answers.style);
       const hasGaming = Array.isArray(answers.uses) && answers.uses.includes('gaming');
-      const showRamHere = stepKey === 'origin_pc';
-      const showDeHere = stepKey === 'style';
-      const showGamingHere = stepKey === 'env_uses' || stepKey === 'style';
+      const isLowRam = answers.ramTier === 'lte2' || answers.ramTier === '4gb';
+      const showDisk = hasOrigin && hasPc && (answers.pc === 'old' || isLowRam);
+      const showArchMac = hasOrigin && hasPc && answers.origin === 'macos';
+      const showArchOld = hasOrigin && hasPc && answers.pc === 'old' && answers.origin !== 'macos';
+      const showNvidiaToggle = hasOrigin && hasPc && answers.gpu === 'nvidia' && answers.pc !== 'old' && answers.origin !== 'chromeos' && answers.origin !== 'none';
+      const showAdvFocus = hasStyle && (answers.origin === 'linux' || answers.style === 'learn_deep');
 
-      let visibleHtml = '';
-      if (showRamHere || showDeHere || showGamingHere) {
-        visibleHtml = `
-          <div class="hw-extra-grid visible-route-grid" style="margin-top:14px; margin-bottom:10px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025)); display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
-            ${showRamHere ? `
-            <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
-              <span>Memoria RAM de tu computadora</span>
-              <select id="route-ram-sel" class="sort-select">
-                <option value="" ${!answers.ramTier ? 'selected' : ''}>No estoy seguro / automática</option>
-                <option value="lte2" ${answers.ramTier === 'lte2' ? 'selected' : ''}>2 GB o menos (muy justa)</option>
-                <option value="4gb" ${answers.ramTier === '4gb' ? 'selected' : ''}>4 GB (básica, oficina ligera)</option>
-                <option value="8gb" ${answers.ramTier === '8gb' ? 'selected' : ''}>8 GB (normal para uso diario)</option>
-                <option value="16+" ${answers.ramTier === '16+' ? 'selected' : ''}>16 GB o más (creación y juegos)</option>
+      let html = '';
+
+      if (stepKey === 'origin_pc' && hasOrigin && hasPc) {
+        html += `
+          ${showArchMac ? `
+          <div class="compact-group" style="margin-top:12px;">
+            <p class="compact-group-title">¿Qué chip tiene tu Mac?</p>
+            <div class="pill-choice-row" data-nat="arch">
+              <button type="button" class="pill-choice ${answers.arch === 'x86_64' ? 'selected' : ''}" data-v="x86_64">Intel (64 bits)</button>
+              <button type="button" class="pill-choice ${answers.arch === 'arm64' ? 'selected' : ''}" data-v="arm64">Apple Silicon (M1–M4)</button>
+            </div>
+          </div>` : ''}
+          ${showArchOld ? `
+          <div class="compact-group" style="margin-top:12px;">
+            <p class="compact-group-title">¿Es una PC muy antigua (de hace más de 12 años)?</p>
+            <div class="pill-choice-row" data-nat="arch">
+              <button type="button" class="pill-choice ${answers.arch !== 'i386' ? 'selected' : ''}" data-v="x86_64">No / no sé (64 bits)</button>
+              <button type="button" class="pill-choice ${answers.arch === 'i386' ? 'selected' : ''}" data-v="i386">Sí, muy antigua (32 bits)</button>
+            </div>
+          </div>` : ''}
+          <div class="compact-group" style="margin-top:12px;">
+            <p class="compact-group-title">Memoria RAM de tu computadora</p>
+            <div class="pill-choice-row" data-nat="ramTier">
+              ${[
+                ['', 'No sé / automática'],
+                ['lte2', '2 GB o menos'],
+                ['4gb', '4 GB'],
+                ['8gb', '8 GB'],
+                ['16+', '16 GB o más']
+              ].map(([v, l]) => `<button type="button" class="pill-choice ${(answers.ramTier || '') === v ? 'selected' : ''}" data-v="${v}">${l}</button>`).join('')}
+            </div>
+            <p style="margin:6px 0 0; font-size:11.5px; color:var(--mute); line-height:1.35;">La ves en <b>Administrador de tareas → Rendimiento</b> (Windows) o <b>Acerca de este Mac</b>. Al elegir 4 GB o menos se ocultan automáticamente sistemas pesados.</p>
+          </div>
+          ${showDisk ? `
+          <div class="compact-group" style="margin-top:12px;">
+            <p class="compact-group-title">¿Cuánto espacio libre tienes en disco?</p>
+            <div class="pill-choice-row" data-nat="disk">
+              ${[
+                ['60+', '60 GB o más'],
+                ['25-60', '25 a 60 GB'],
+                ['<25', 'Menos de 25 GB']
+              ].map(([v, l]) => `<button type="button" class="pill-choice ${(answers.disk || '60+') === v ? 'selected' : ''}" data-v="${v}">${l}</button>`).join('')}
+            </div>
+          </div>` : ''}
+          ${showNvidiaToggle ? `
+          <div class="compact-group" style="margin-top:10px;">
+            <label class="dc-toggle ${nogoRules.noNvidia ? 'active-nogo' : ''}" style="justify-content:flex-start; text-align:left; width:100%;">
+              <input type="checkbox" id="nat-nvidia-cb" ${nogoRules.noNvidia ? 'checked' : ''} />
+              <span><b>Mostrar solo sistemas con buen soporte para NVIDIA</b><br><small style="font-weight:400; color:var(--mute);">Descarta opciones que dan problemas con tarjetas GeForce o RTX.</small></span>
+            </label>
+          </div>` : ''}
+          <div style="margin-top:10px; font-size:12px; color:var(--mute);">
+            ¿No conoces las piezas de tu PC? Abre <a href="https://antonsimal.github.io/Select-PC/" target="_blank" rel="noopener noreferrer" class="ext-link">Select-PC ↗</a>.
+          </div>
+        `;
+      } else if (stepKey === 'env_uses' && hasEnv && hasGaming) {
+        html += `
+          <div class="compact-group" style="margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025));">
+            <label style="display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600;">
+              <span>🎮 ¿Cómo prefieres jugar?</span>
+              <select id="route-gaming-sel" class="sort-select">
+                <option value="" ${!answers.gamingPref ? 'selected' : ''}>Sin preferencia</option>
+                <option value="console" ${answers.gamingPref === 'console' ? 'selected' : ''}>Estilo consola (Bazzite)</option>
+                <option value="perf" ${answers.gamingPref === 'perf' ? 'selected' : ''}>Máximo rendimiento / streaming (Nobara)</option>
+                <option value="hybrid" ${answers.gamingPref === 'hybrid' ? 'selected' : ''}>Trabajo diario + juegos NVIDIA (Pop!_OS)</option>
               </select>
-              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">La ves en <b>Administrador de tareas → Rendimiento</b> (Windows) o <b>Acerca de este Mac</b>. Al elegir 4 GB o menos se ocultan automáticamente sistemas pesados.</span>
-            </label>` : ''}
-            ${showDeHere ? `
+              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;"><b>Estilo consola</b> se actualiza solo y es difícil de romper (parecido a Steam Deck).</span>
+            </label>
+          </div>
+        `;
+      } else if (stepKey === 'style' && hasStyle) {
+        html += `
+          <div class="hw-extra-grid visible-route-grid" style="margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025)); display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
             <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
               <span>Estilo de escritorio preferido</span>
               <select id="route-de-sel" class="sort-select">
@@ -5083,9 +5174,22 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 <option value="edu" ${answers.desktopPref === 'edu' ? 'selected' : ''}>Educativo y para niños</option>
               </select>
               <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">Define cómo se ve la pantalla principal (menú de inicio, barra de tareas o dock).</span>
+            </label>
+            ${showAdvFocus ? `
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
+              <span>¿Te interesa algún enfoque especial?</span>
+              <select id="route-adv-sel" class="sort-select">
+                <option value="" ${!answers.advFocus ? 'selected' : ''}>Ninguno (opciones seguras)</option>
+                <option value="arch" ${answers.advFocus === 'arch' ? 'selected' : ''}>Siempre actualizado / Arch (EndeavourOS)</option>
+                <option value="opensuse" ${answers.advFocus === 'opensuse' ? 'selected' : ''}>Control total + copias automáticas (openSUSE)</option>
+                <option value="bsd" ${answers.advFocus === 'bsd' ? 'selected' : ''}>Unix clásico / servidor (FreeBSD)</option>
+                <option value="nt" ${answers.advFocus === 'nt' ? 'selected' : ''}>Compatibilidad experimental Windows NT (LiberNT)</option>
+                <option value="arm" ${answers.advFocus === 'arm' ? 'selected' : ''}>Experimental ARM64 (XNULinux)</option>
+              </select>
+              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">Opcional, pensado para usuarios con experiencia o curiosidad técnica.</span>
             </label>` : ''}
-            ${showGamingHere ? `
-            <label id="visible-gaming-wrap" style="display:${hasGaming ? 'flex' : 'none'}; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
+            ${hasGaming ? `
+            <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
               <span>🎮 ¿Cómo prefieres jugar?</span>
               <select id="route-gaming-sel" class="sort-select">
                 <option value="" ${!answers.gamingPref ? 'selected' : ''}>Sin preferencia</option>
@@ -5093,84 +5197,33 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 <option value="perf" ${answers.gamingPref === 'perf' ? 'selected' : ''}>Máximo rendimiento / streaming (Nobara)</option>
                 <option value="hybrid" ${answers.gamingPref === 'hybrid' ? 'selected' : ''}>Trabajo diario + juegos NVIDIA (Pop!_OS)</option>
               </select>
-              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;"><b>Estilo consola</b> se actualiza solo y es difícil de romper (parecido a Steam Deck).</span>
             </label>` : ''}
           </div>
         `;
       }
 
-      container.insertAdjacentHTML('beforeend', `${visibleHtml}
-        <details class="adv-options">
-          <summary><span>⚙ Opciones avanzadas y filtros</span><span style="font-size:11.5px; color:var(--mute);">Opcional · solo si lo necesitas</span></summary>
-          <div class="adv-inner">
-            <div class="hw-extra-grid" style="margin-top:0;">
-              <label style="display:flex; flex-direction:column; gap:4px;">
-                Procesador (arquitectura)
-                <select id="hw-arch-sel" class="sort-select">
-                  <option value="x86_64" ${answers.arch === 'x86_64' ? 'selected' : ''}>64 bits Intel/AMD (normal)</option>
-                  <option value="arm64" ${answers.arch === 'arm64' ? 'selected' : ''}>ARM64 (Mac M1–M4 / mini PC)</option>
-                  <option value="i386" ${answers.arch === 'i386' ? 'selected' : ''}>32 bits (muy antigua)</option>
-                </select>
-                <span style="font-size:11px; font-weight:400; color:var(--mute); line-height:1.3;">Déjalo como está salvo que tengas un Mac M1–M4 o una PC de hace más de 12 años.</span>
-              </label>
-              <label style="display:flex; flex-direction:column; gap:4px;">
-                Espacio libre en disco
-                <select id="hw-disk-sel" class="sort-select">
-                  <option value="60+" ${answers.disk === '60+' ? 'selected' : ''}>60 GB o más</option>
-                  <option value="25-60" ${answers.disk === '25-60' ? 'selected' : ''}>25 a 60 GB</option>
-                  <option value="<25" ${answers.disk === '<25' ? 'selected' : ''}>Menos de 25 GB</option>
-                </select>
-                <span style="font-size:11px; font-weight:400; color:var(--mute); line-height:1.3;">Si tienes más de 60 GB libres, no afecta la recomendación.</span>
-              </label>
-              <label style="display:flex; flex-direction:column; gap:4px;">
-                Ruta técnica avanzada
-                <select id="route-adv-sel" class="sort-select">
-                  <option value="" ${!answers.advFocus ? 'selected' : ''}>Ninguna (opciones seguras)</option>
-                  <option value="arch" ${answers.advFocus === 'arch' ? 'selected' : ''}>Siempre actualizado / Arch (EndeavourOS)</option>
-                  <option value="opensuse" ${answers.advFocus === 'opensuse' ? 'selected' : ''}>Control total + copias automáticas (openSUSE)</option>
-                  <option value="bsd" ${answers.advFocus === 'bsd' ? 'selected' : ''}>Unix clásico / servidor (FreeBSD)</option>
-                  <option value="nt" ${answers.advFocus === 'nt' ? 'selected' : ''}>Compatibilidad experimental Windows NT (LiberNT)</option>
-                  <option value="arm" ${answers.advFocus === 'arm' ? 'selected' : ''}>Experimental ARM64 (XNULinux)</option>
-                  <option value="edubuntu" ${answers.advFocus === 'edubuntu' ? 'selected' : ''}>Suite educativa oficial (Edubuntu)</option>
-                  <option value="endless" ${answers.advFocus === 'endless' ? 'selected' : ''}>Sistema protegido sin internet (Endless OS)</option>
-                </select>
-                <span style="font-size:11px; font-weight:400; color:var(--mute); line-height:1.3;">Solo si ya usas Linux o buscas un sistema especializado.</span>
-              </label>
-            </div>
-            <div class="dc-toolbar" style="margin-top:10px; flex-direction:column; align-items:stretch; gap:8px;">
-              <label class="dc-toggle ${nogoRules.experimental ? 'active-nogo' : ''}" style="justify-content:flex-start; text-align:left;">
-                <input type="checkbox" id="dc-nogo-cb" ${nogoRules.experimental ? 'checked' : ''} />
-                <span><b>🚫 Ocultar experimentales</b><br><small style="font-weight:400; color:var(--mute);">Excluye sistemas en beta o poco maduros para uso diario.</small></span>
-              </label>
-              <label class="dc-toggle ${nogoRules.noNvidia ? 'active-nogo' : ''}" style="justify-content:flex-start; text-align:left;">
-                <input type="checkbox" id="dc-nogo-nv" ${nogoRules.noNvidia ? 'checked' : ''} />
-                <span><b>🚫 Descartar sin soporte NVIDIA</b><br><small style="font-weight:400; color:var(--mute);">Útil solo si tu PC tiene tarjeta gráfica GeForce o RTX.</small></span>
-              </label>
-            </div>
-            <div style="margin-top:10px; font-size:12px; color:var(--mute);">
-              ¿No conoces las piezas de tu PC? Abre <a href="https://antonsimal.github.io/Select-PC/" target="_blank" rel="noopener noreferrer" class="ext-link">Select-PC ↗</a>.
-            </div>
-          </div>
-        </details>
-      `);
+      if (html) container.insertAdjacentHTML('beforeend', html);
 
-      // Hide empty wrapper if no visible control applies in this step (e.g. env_uses without gaming)
-      const visGrid = container.querySelector('.visible-route-grid');
-      if (visGrid && !showRamHere && !showDeHere && showGamingHere && !hasGaming) {
-        visGrid.style.display = 'none';
-      }
+      // Pill handlers for natural hardware cascade
+      container.querySelectorAll('[data-nat]').forEach(row => {
+        const key = row.getAttribute('data-nat');
+        row.querySelectorAll('.pill-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-v');
+            answers[key] = val;
+            if (key === 'ramTier') {
+              nogoRules.heavyRam = (val === 'lte2' || val === '4gb');
+              showToast(nogoRules.heavyRam ? 'RAM actualizada (sistemas pesados ocultos)' : 'RAM actualizada');
+            }
+            renderQuestion();
+          });
+        });
+      });
 
-      document.getElementById('hw-arch-sel')?.addEventListener('change', (e) => {
-        answers.arch = e.target.value; updateLiveRanking(); showToast('Arquitectura actualizada');
-      });
-      document.getElementById('hw-disk-sel')?.addEventListener('change', (e) => {
-        answers.disk = e.target.value; updateLiveRanking(); showToast('Espacio en disco actualizado');
-      });
-      document.getElementById('route-ram-sel')?.addEventListener('change', (e) => {
-        answers.ramTier = e.target.value;
-        nogoRules.heavyRam = (e.target.value === 'lte2' || e.target.value === '4gb');
+      document.getElementById('nat-nvidia-cb')?.addEventListener('change', (e) => {
+        nogoRules.noNvidia = e.target.checked;
+        e.target.closest('.dc-toggle').classList.toggle('active-nogo', e.target.checked);
         updateLiveRanking();
-        showToast(nogoRules.heavyRam ? 'RAM actualizada (sistemas pesados ocultos)' : 'RAM actualizada');
       });
       document.getElementById('route-de-sel')?.addEventListener('change', (e) => {
         answers.desktopPref = e.target.value; updateLiveRanking(); showToast('Estilo de escritorio actualizado');
@@ -5179,17 +5232,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         answers.gamingPref = e.target.value; updateLiveRanking(); showToast('Preferencia de juego actualizada');
       });
       document.getElementById('route-adv-sel')?.addEventListener('change', (e) => {
-        answers.advFocus = e.target.value; updateLiveRanking(); showToast('Ruta técnica avanzada actualizada');
-      });
-      document.getElementById('dc-nogo-cb')?.addEventListener('change', (e) => {
-        nogoRules.experimental = e.target.checked; blockExperimental = e.target.checked;
-        e.target.closest('.dc-toggle').classList.toggle('active-nogo', e.target.checked);
-        updateLiveRanking();
-      });
-      document.getElementById('dc-nogo-nv')?.addEventListener('change', (e) => {
-        nogoRules.noNvidia = e.target.checked;
-        e.target.closest('.dc-toggle').classList.toggle('active-nogo', e.target.checked);
-        updateLiveRanking();
+        answers.advFocus = e.target.value; updateLiveRanking(); showToast('Enfoque especial actualizado');
       });
     }
 
@@ -5209,32 +5252,36 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const container = document.getElementById('question-container');
 
       if (q.key === 'origin_pc') {
-        const showGpu = answers.pc !== 'old' && answers.origin !== 'chromeos' && answers.origin !== 'none';
+        const hasOrigin = Boolean(answers.origin);
+        const hasPc = Boolean(answers.pc);
+        const showGpu = hasOrigin && hasPc && answers.pc !== 'old' && answers.origin !== 'chromeos' && answers.origin !== 'none';
         container.innerHTML = `
           <h2 class="q-title">${q.title}</h2>
           <p class="q-hint">${q.hint}</p>
           <div class="compact-group">
             <p class="compact-group-title">Sistema actual</p>
             <div class="pill-choice-row" data-g="origin">
-              ${[['windows','🪟 Windows 10 / 11'],['macos','🍎 macOS (MacBook / iMac)'],['chromeos','🌐 ChromeOS / Android'],['none','🌱 Primera PC / Otro']]
+              ${[['windows','🪟 Windows 10 / 11'],['macos','🍎 macOS (MacBook / iMac)'],['linux','🐧 Ya uso Linux'],['chromeos','🌐 ChromeOS / Android'],['none','🌱 Primera PC / Otro']]
                 .map(([v,l]) => `<button type="button" class="pill-choice ${answers.origin===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
           </div>
+          ${answers.origin === 'linux' ? `<div class="cascade-tip">Como ya usas Linux, te mostraremos opciones versátiles o avanzadas sin limitarte solo a principiantes.</div>` : ''}
+          ${hasOrigin ? `
           <div class="compact-group">
             <p class="compact-group-title">¿Cómo rinde hoy?</p>
             <div class="pill-choice-row" data-g="pc">
               ${[['old','🐢 Lenta (se traba con Chrome o Word)'],['normal','💻 Normal (Word, Chrome y Zoom van bien)'],['modern','🚀 Rápida (juegos, Photoshop o video)']]
                 .map(([v,l]) => `<button type="button" class="pill-choice ${answers.pc===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
-          </div>
-          ${showGpu ? `
+          </div>` : `<div class="cascade-tip">Elige tu sistema actual para abrir la siguiente pregunta.</div>`}
+          ${hasOrigin && hasPc ? (showGpu ? `
           <div class="compact-group" style="margin-bottom:4px;">
             <p class="compact-group-title">Tarjeta gráfica (solo porque elegiste PC normal/rápida)</p>
             <div class="pill-choice-row" data-g="gpu">
               ${[['integrated','🧩 No sé / Intel o AMD (laptop común)'],['nvidia','🖥️ NVIDIA (GeForce / RTX / GTX)']]
                 .map(([v,l]) => `<button type="button" class="pill-choice ${(answers.gpu||'integrated')===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
-          </div>` : `<div class="cascade-tip">Omitimos la pregunta de tarjeta gráfica porque no hace falta para este tipo de equipo.</div>`}
+          </div>` : `<div class="cascade-tip">Omitimos la pregunta de tarjeta gráfica porque no hace falta para este tipo de equipo.</div>`) : ''}
         `;
         container.querySelectorAll('.pill-choice-row').forEach(row => {
           const g = row.getAttribute('data-g');
@@ -5293,6 +5340,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 .map(([v,l]) => `<button type="button" class="pill-choice ${answers.env===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
           </div>
+          ${answers.env ? `
           <div class="compact-group" style="margin-bottom:4px;">
             <p class="compact-group-title">Actividades (puedes marcar varias)</p>
             <div class="options-grid">
@@ -5306,6 +5354,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
               }).join('')}
             </div>
           </div>
+          ${(answers.uses.length > 0 || answers.extras.length > 0) ? `
           <div class="compact-group" style="margin-top:14px; margin-bottom:2px;">
             <p class="compact-group-title">✨ ¿Qué valoras más en tu nuevo sistema? <span style="font-weight:400; color:var(--mute);">(opcional, puedes marcar varias)</span></p>
             <div class="pill-choice-row" id="priorities-row">
@@ -5318,7 +5367,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 ['offline','📴 Trabajar sin internet']
               ].map(([id, label]) => `<button type="button" class="pill-choice ${answers.priorities.includes(id)?'selected':''}" data-prio="${id}">${label}</button>`).join('')}
             </div>
-          </div>
+          </div>` : `<div class="cascade-tip">Marca al menos una actividad para mostrar las prioridades opcionales.</div>`}
+          ` : `<div class="cascade-tip">Elige primero el entorno principal para abrir las actividades.</div>`}
                     ${(answers.env === 'school' || answers.uses.includes('school')) ? `
           <div class="compact-group" style="margin-top:14px; margin-bottom:2px; padding:12px; border-radius:12px; border:1px solid rgba(233,84,32,0.32); background:rgba(233,84,32,0.06);">
             <p class="compact-group-title" style="color:var(--ubuntu-orange-dark);">🎓 ¿Para qué nivel o niveles educativos? (módulos de Edubuntu)</p>
@@ -5444,7 +5494,6 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             answers.style = card.getAttribute('data-value');
             renderQuestion();
             clearTimeout(window.__autoAdvanceTimer);
-            window.__autoAdvanceTimer = setTimeout(() => renderResults(), 220);
           });
         });
       }
@@ -5804,6 +5853,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (a.origin === 'macos' && d.categories.includes('macos')) {
         reasons.push({ type: 'plus', text: '+ Estética o base afín a macOS' });
       }
+      if (a.origin === 'linux' && ['opensuse', 'endeavouros', 'popos', 'kubuntu', 'kde-neon', 'bazzite', 'nobara', 'ubuntu-lts', 'freebsd'].includes(d.id)) {
+        pts += 18;
+        reasons.push({ type: 'plus', text: '+ Buena opción para usuarios con experiencia en Linux' });
+      }
       if (boostFactor > 0 && d.id === 'mint-cinnamon' && a.origin === 'windows') {
         pts += 4;
       }
@@ -5963,6 +6016,12 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const rp = document.getElementById('result-panel');
       rp.style.display = 'block';
       rp.innerHTML = `
+        <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:10px;">
+          <label class="dc-toggle ${!nogoRules.experimental ? 'active-imp' : ''}" style="font-size:12.5px; padding:6px 12px; cursor:pointer;">
+            <input type="checkbox" id="res-toggle-exp" ${!nogoRules.experimental ? 'checked' : ''} />
+            <span>Mostrar también sistemas experimentales (7)</span>
+          </label>
+        </div>
         <div class="winner-box">
           <div class="badge-row">
             <span class="badge badge-orange">${isOverridden ? 'Alternativa elegida' : 'Tu mejor opción'} · ${matchPct}% de afinidad</span>
@@ -5996,6 +6055,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
             <a href="${top.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Descargar ${top.name} ↗</a>
+            ${DISTROSEA_MAP[top.id] ? `<a href="${DISTROSEA_MAP[top.id]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Pruébalo en tu navegador sin instalar nada">🖥 Probar sistema ↗</a>` : ''}
             ${DISTRO_VIDEO_MAP[top.id] ? `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">▶ Ver video en ventana</button>` : `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">📘 Guía de instalación</button>`}
             <button id="btn-copy-result" type="button" class="btn btn-secondary">Copiar guía completa</button>
             <button id="btn-share-link" type="button" class="btn btn-secondary">Copiar enlace compartible</button>
@@ -6169,6 +6229,13 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           `).join('')}
         </div>
       `;
+
+      document.getElementById('res-toggle-exp')?.addEventListener('change', (e) => {
+        const showExp = e.target.checked;
+        nogoRules.experimental = !showExp;
+        blockExperimental = !showExp;
+        renderResults();
+      });
 
       document.getElementById('btn-restart').addEventListener('click', () => {
         step = 0;
@@ -6390,7 +6457,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             <strong>Mín:</strong> ${d.minSpecs}<br />
             <strong>Ópt:</strong> ${d.optSpecs}<br />
             ${d.liveNote ? `<span class="live-meta-note">Actualizado: ${escapeHtml(d.liveNote)}</span>` : ''}
-            <button type="button" class="btn btn-secondary btn-install-guide" data-id="${d.id}" style="margin-top:8px; padding:7px 12px; font-size:12.5px;">📘 Guía de instalación</button>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+              <button type="button" class="btn btn-secondary btn-install-guide" data-id="${d.id}" style="padding:7px 12px; font-size:12.5px;">📘 Guía de instalación</button>
+              ${DISTROSEA_MAP[d.id] ? `<a href="${DISTROSEA_MAP[d.id]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:7px 12px; font-size:12.5px; text-decoration:none;" title="Probar en línea en DistroSea">🖥 Probar sistema ↗</a>` : ''}
+            </div>
             <br />
             <label class="compare-toggle">
               <input type="checkbox" class="cmp-cb" data-id="${d.id}" ${compareIds.includes(d.id) ? 'checked' : ''} />
@@ -9242,7 +9312,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       'q4os':          { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS', playlist: false }
     };
 
-    function openDistroVideoModal(distroId, distroName) {
+   function openDistroVideoModal(distroId, distroName) {
       const backdrop = document.getElementById('video-modal-backdrop');
       const playerWrap = document.getElementById('video-modal-player-wrap');
       const iframe = document.getElementById('video-modal-iframe');
@@ -9250,6 +9320,16 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const subEl = document.getElementById('video-modal-subtitle');
       const extEl = document.getElementById('video-modal-ext');
       const hintEl = document.getElementById('video-modal-hint');
+      const tryEl = document.getElementById('video-modal-try');
+      if (tryEl) {
+        const tryUrl = DISTROSEA_MAP[distroId];
+        if (tryUrl) {
+          tryEl.href = tryUrl;
+          tryEl.style.display = 'inline-flex';
+        } else {
+          tryEl.style.display = 'none';
+        }
+      }
       if (!backdrop || !iframe) return;
 
       const entry = DISTRO_VIDEO_MAP[distroId];
