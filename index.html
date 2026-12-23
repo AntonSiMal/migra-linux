@@ -3264,7 +3264,7 @@
           <button type="button" class="mac-menu-trigger" data-mac-menu="ir" aria-expanded="false">Ir</button>
           <div class="mac-dropdown" id="mac-dd-ir" role="menu">
             <button type="button" role="menuitem" data-os-tab="quiz">Asistente</button>
-            <button type="button" role="menuitem" data-os-tab="catalog" id="mac-ir-catalog-btn">Explorar (41 sistemas)</button>
+            <button type="button" role="menuitem" data-os-tab="catalog" id="mac-ir-catalog-btn">Explorar (59 sistemas)</button>
             <button type="button" role="menuitem" data-os-tab="translator">Equivalentes y ArtCraft</button>
             <button type="button" role="menuitem" data-os-tab="script">Terminal y scripts</button>
             <button type="button" role="menuitem" data-os-tab="checklist">Pasos de instalación</button>
@@ -3328,7 +3328,7 @@
         <section id="view-quiz" class="view active">
           <div class="hero-banner">
             <h1>Elige tu primer Linux y aprende a instalarlo paso a paso</h1>
-            <p>Detecta tu PC o responde 4 pasos breves. Recibirás tu sistema ideal, compatibilidad con tu software —incluida la suite <strong>ArtCraft</strong>— y tu comando listo para instalar.</p>
+            <p>Detecta tu PC o responde unas preguntas sencillas. Recibirás tu sistema ideal, compatibilidad con tu software —incluida la suite <strong>ArtCraft</strong>— y tu comando listo para instalar.</p>
           </div>
 
           <div id="quiz-panel" class="fluent-panel">
@@ -3340,11 +3340,11 @@
                 <button id="btn-detect-pc" type="button" class="gate-card gate-card-primary">
                   <span class="gate-ico" aria-hidden="true">✨</span>
                   <span class="gate-t">Esta misma PC</span>
-                  <span class="gate-d">Detectamos tu sistema, RAM, CPU y GPU al instante para sugerirte el SO y saltar preguntas.</span>
+                  <span class="gate-d">Detectamos tu sistema, memoria, procesador y gráficos al instante para sugerirte opciones y saltar preguntas.</span>
                 </button>
                 <button id="btn-other-pc" type="button" class="gate-card">
                   <span class="gate-ico" aria-hidden="true">💻</span>
-                  <span class="gate-t">Otra PC (4 pasos)</span>
+                  <span class="gate-t">Otra PC (preguntas guiadas)</span>
                   <span class="gate-d">Responde brevemente sobre el equipo que quieres migrar para obtener tu guía a medida.</span>
                 </button>
               </div>
@@ -4116,7 +4116,7 @@
       <div class="live-modal-head">
         <div>
           <h3 id="live-modal-title">Actualización en vivo (100% HTML5)</h3>
-          <p id="live-modal-subtitle">Consulta APIs públicas HTTPS directamente desde tu navegador y guarda caché por 24 horas.</p>
+          <p id="live-modal-subtitle">Consulta APIs públicas HTTPS directamente desde tu navegador (sin guardar caché en localStorage por privacidad).</p>
         </div>
         <button id="live-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
@@ -4367,7 +4367,24 @@
       'gentoo':        'https://distrosea.com/es/select/gentoo/',
       'antix':         'https://distrosea.com/es/select/antix/',
       'xubuntu':       'https://distrosea.com/es/select/xubuntu/',
-      'linuxlite':     'https://distrosea.com/es/select/linuxlite/'
+      'linuxlite':     'https://distrosea.com/es/select/linuxlite/',
+      'sugar':         'https://distrosea.com/es/select/trisquel/',
+      'mxlinux':       'https://distrosea.com/es/select/mxlinux/',
+      'garuda':        'https://distrosea.com/es/select/garuda/',
+      'lmde':          'https://distrosea.com/es/select/lmde/',
+      'ubuntu-mate':   'https://distrosea.com/es/select/ubuntumate/',
+      'biglinux':      'https://distrosea.com/es/select/biglinux/',
+      'emmabuntus':    'https://distrosea.com/es/select/emmabuntus/',
+      'sparkylinux':   'https://distrosea.com/es/select/sparkylinux/',
+      'peppermint':    'https://distrosea.com/es/select/peppermint/',
+      'bodhi':         'https://distrosea.com/es/select/bodhi/',
+      'slax':          'https://distrosea.com/es/select/slax/',
+      'tinycore':      'https://distrosea.com/es/select/tinycore/',
+      'devuan':        'https://distrosea.com/es/select/devuan/',
+      'artix':         'https://distrosea.com/es/select/artix/',
+      'archcraft':     'https://distrosea.com/es/select/archcraft/',
+      'mageia':        'https://distrosea.com/es/select/mageia/',
+      'alpine':        'https://distrosea.com/es/select/alpine/'
     };
 
 
@@ -4592,6 +4609,352 @@
           if (a.env === 'school') s += 46;
           if (a.uses.includes('school')) s += 20;
           if (a.pc === 'modern') s += 10;
+          return s;
+        }
+      },
+      {
+        id: 'sugar',
+        name: 'Sugar on a Stick (SoaS)',
+        edition: 'Fedora Spin 64 bits (USB Live · Sugar Learning Platform)',
+        tagline: 'Entorno educativo pensado para niños, aprendizaje visual y uso desde USB.',
+        categories: ['family', 'oldpc'],
+        badge: 'Educativa / Niños',
+        minSpecs: '1 GB RAM (USB Live) · 4 GB RAM (instalar) · 2 GB USB / 40 GB disco',
+        optSpecs: '4 GB RAM · 40 GB SSD · USB 8+ GB persistente (CPU 64 bits)',
+        why: 'Creado por Sugar Labs sobre Fedora: permite aprender programación, ciencias y creatividad desde una memoria USB sin tocar el disco.',
+        url: 'https://fedoraproject.org/spins/soas/download/',
+        score: (a) => {
+          let s = 26;
+          if (a.env === 'school') s += 44;
+          if (a.uses.includes('school')) s += 26;
+          if (a.pc === 'old') s += 16;
+          if (a.eduLevels && a.eduLevels.some(l => ['preschool', 'primary'].includes(l))) s += 28;
+          return s;
+        }
+      },
+      {
+        id: 'raspberrypi',
+        name: 'Raspberry Pi Desktop',
+        edition: 'Debian Trixie 64 bits (PC y Mac Intel · Live USB + Calamares)',
+        tagline: 'Escritorio ultraligero y educativo de Raspberry Pi para revivir PCs y Macs Intel.',
+        categories: ['family', 'oldpc'],
+        badge: 'Ligera / Educativa',
+        minSpecs: '1 GB RAM (recomendado 2 GB) · 16 GB disco · CPU 64 bits',
+        optSpecs: '4 GB RAM · 32+ GB SSD · PC Intel/AMD o Mac Intel',
+        why: 'Actualizada en octubre de 2026 a Debian Trixie de 64 bits con instalador Calamares y cliente Raspberry Pi Connect. Muy fluida en equipos modestos.',
+        url: 'https://www.raspberrypi.com/software/operating-systems/',
+        score: (a) => {
+          let s = 28;
+          if (a.pc === 'old') s += 38;
+          if (a.env === 'school') s += 32;
+          if (a.uses.includes('school')) s += 20;
+          if (a.origin === 'macos') s += 12;
+          if (a.extras && a.extras.includes('light')) s += 20;
+          return s;
+        }
+      },
+      {
+        id: 'mxlinux',
+        name: 'MX Linux',
+        edition: 'Xfce / KDE Plasma / Fluxbox (base Debian estable)',
+        tagline: 'Estabilidad tipo Debian con herramientas gráficas muy prácticas para uso diario y PCs modestas.',
+        categories: ['windows', 'oldpc', 'business'],
+        badge: 'Estable / Popular',
+        minSpecs: '2 GB RAM · 8.5 GB disco · CPU 64 bits (o 32 bits en ediciones anteriores)',
+        optSpecs: '4–8 GB RAM · 30+ GB SSD · CPU dual-core+',
+        why: 'Combina la solidez de Debian con utilidades propias (MX Tools) y opciones desde Fluxbox ultraligero hasta KDE Plasma 6.',
+        url: 'https://mxlinux.org/',
+        score: (a) => {
+          let s = 30;
+          if (a.origin === 'windows') s += 20;
+          if (a.pc === 'old' || a.pc === 'normal') s += 20;
+          if (a.style === 'stable_easy') s += 16;
+          if (a.env === 'business') s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'garuda',
+        name: 'Garuda Linux',
+        edition: 'Dr460nized / Mokka (Arch · rolling · Btrfs)',
+        tagline: 'Arch Linux optimizada para videojuegos con estética llamativa y snapshots automáticos.',
+        categories: ['gaming'],
+        badge: 'Gaming / Visual',
+        minSpecs: '4 GB RAM · 30 GB disco · GPU OpenGL 3.3+ · CPU 64 bits',
+        optSpecs: '16 GB RAM · 60+ GB SSD NVMe · GPU AMD/NVIDIA reciente',
+        why: 'Kernel Zen, sistema Btrfs con Snapper y utilidades gaming listas desde el primer arranque.',
+        url: 'https://garudalinux.org/',
+        score: (a) => {
+          let s = 22;
+          if (a.uses.includes('gaming')) s += 38;
+          if (a.style === 'rolling_new') s += 22;
+          if (a.pc === 'modern') s += 16;
+          return s;
+        }
+      },
+      {
+        id: 'lmde',
+        name: 'LMDE (Linux Mint Debian Edition)',
+        edition: 'LMDE 7 Gigi · Cinnamon (base Debian)',
+        tagline: 'La experiencia clásica de Linux Mint montada directamente sobre Debian sin pasar por Ubuntu.',
+        categories: ['windows', 'business'],
+        badge: 'Mint + Debian',
+        minSpecs: '2 GB RAM · 20 GB disco · CPU 64 bits',
+        optSpecs: '4–8 GB RAM · 40+ GB SSD',
+        why: 'Ideal si te gusta Linux Mint pero prefieres la base pura y predecible de Debian.',
+        url: 'https://linuxmint.com/',
+        score: (a) => {
+          let s = 28;
+          if (a.origin === 'windows') s += 24;
+          if (a.style === 'stable_easy') s += 18;
+          if (a.env === 'business') s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'ubuntu-mate',
+        name: 'Ubuntu MATE',
+        edition: 'LTS (escritorio MATE clásico)',
+        tagline: 'Sabor oficial de Ubuntu ligero, tradicional y muy cómodo para oficina o PCs con pocos recursos.',
+        categories: ['windows', 'oldpc', 'business'],
+        badge: 'Clásica / Ligera',
+        minSpecs: '2 GB RAM · 16 GB disco · CPU 64 bits',
+        optSpecs: '4–8 GB RAM · 32+ GB SSD',
+        why: 'Combina el ecosistema completo de Ubuntu con un escritorio ágil y familiar.',
+        url: 'https://ubuntu-mate.org/',
+        score: (a) => {
+          let s = 26;
+          if (a.origin === 'windows') s += 18;
+          if (a.pc === 'old' || a.pc === 'normal') s += 18;
+          if (a.env === 'business') s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'biglinux',
+        name: 'BigLinux',
+        edition: 'KDE Plasma (base Manjaro / Arch · soporte español)',
+        tagline: 'Muy pulida para principiantes, con utilidades integradas y excelente soporte en español.',
+        categories: ['windows', 'gaming'],
+        badge: 'Amigable / Completa',
+        minSpecs: '4 GB RAM · 30 GB disco · CPU 64 bits',
+        optSpecs: '8–16 GB RAM · 50+ GB SSD',
+        why: 'Incluye centro de control muy visual, web apps fáciles y base moderna lista para trabajar o jugar.',
+        url: 'https://www.biglinux.com.br/',
+        score: (a) => {
+          let s = 26;
+          if (a.origin === 'windows') s += 20;
+          if (a.uses.includes('daily')) s += 14;
+          if (a.uses.includes('gaming')) s += 12;
+          if (a.pc === 'modern') s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'emmabuntus',
+        name: 'Emmabuntüs',
+        edition: 'DE6 (base Debian · Xfce / LXQt)',
+        tagline: 'Diseñada para dar nueva vida a equipos usados en escuelas, familias y ONGs.',
+        categories: ['family', 'oldpc'],
+        badge: 'Educativa / Reacond.',
+        minSpecs: '2 GB RAM · 20 GB disco · CPU 64 bits (o 32 bits heredado)',
+        optSpecs: '4 GB RAM · 40+ GB SSD',
+        why: 'Trae una colección muy completa de software libre, educativo y de oficina listo sin configurar.',
+        url: 'https://emmabuntus.org/',
+        score: (a) => {
+          let s = 24;
+          if (a.env === 'school') s += 32;
+          if (a.uses.includes('school')) s += 22;
+          if (a.pc === 'old') s += 22;
+          return s;
+        }
+      },
+      {
+        id: 'sparkylinux',
+        name: 'SparkyLinux',
+        edition: 'LXQt / Xfce / MinimalGUI (base Debian · 32 y 64 bits)',
+        tagline: 'Distro ligera basada en Debian que aún ofrece soporte para equipos antiguos de 32 bits.',
+        categories: ['oldpc'],
+        badge: 'Ligera / 32 bits',
+        minSpecs: '512 MB RAM (LXQt/CLI) · 10 GB disco · CPU 32 o 64 bits',
+        optSpecs: '2–4 GB RAM · 20+ GB SSD',
+        why: 'Incluye asistentes prácticos (APTus) y mantiene vida útil en laptops antiguas.',
+        url: 'https://sparkylinux.org/',
+        score: (a) => {
+          let s = 22;
+          if (a.pc === 'old') s += 34;
+          if (a.hwOld32 || a.arch === 'i386') s += 30;
+          if (a.extras && a.extras.includes('light')) s += 16;
+          return s;
+        }
+      },
+      {
+        id: 'peppermint',
+        name: 'Peppermint OS',
+        edition: '64 bits · Xfce (base Debian o Devuan)',
+        tagline: 'Rápida y ligera, pensada para quienes trabajan mucho en el navegador y apps web.',
+        categories: ['oldpc', 'windows'],
+        badge: 'Ligera / Web',
+        minSpecs: '1–2 GB RAM · 15 GB disco · CPU 64 bits',
+        optSpecs: '4 GB RAM · 32+ GB SSD',
+        why: 'Minimalista, estable y muy buena alternativa si vienes de ChromeOS o usas Google Workspace/Web.',
+        url: 'https://peppermintos.com/',
+        score: (a) => {
+          let s = 24;
+          if (a.pc === 'old' || a.pc === 'normal') s += 22;
+          if (a.origin === 'chromeos') s += 24;
+          if (a.extras && a.extras.includes('light')) s += 16;
+          return s;
+        }
+      },
+      {
+        id: 'bodhi',
+        name: 'Bodhi Linux',
+        edition: 'Standard / HWE (base Ubuntu LTS · escritorio Moksha)',
+        tagline: 'La derivada de Ubuntu más ligera, con consumo mínimo de memoria RAM.',
+        categories: ['oldpc'],
+        badge: 'Ultraligera',
+        minSpecs: '768 MB RAM · 5 GB disco · CPU 64 bits (o legacy 32 bits)',
+        optSpecs: '2–4 GB RAM · 20+ GB SSD',
+        why: 'Su escritorio Moksha arranca volando en laptops viejas conservando acceso a paquetes Ubuntu.',
+        url: 'https://www.bodhilinux.com/',
+        score: (a) => {
+          let s = 22;
+          if (a.pc === 'old') s += 36;
+          if (a.hwOld32 || a.arch === 'i386') s += 24;
+          if (a.extras && a.extras.includes('light')) s += 20;
+          return s;
+        }
+      },
+      {
+        id: 'slax',
+        name: 'Slax',
+        edition: 'Debian Edition (USB portátil de bolsillo)',
+        tagline: 'Sistema diminuto y modular diseñado para llevar en una memoria USB a cualquier PC.',
+        categories: ['oldpc'],
+        badge: 'USB de bolsillo',
+        minSpecs: '256–512 MB RAM · USB 2 GB · CPU 32 o 64 bits',
+        optSpecs: '2 GB RAM · USB 8+ GB rápida',
+        why: 'Se carga en memoria en segundos, ideal para rescate, viajes o equipos muy limitados.',
+        url: 'https://www.slax.org/',
+        score: (a) => {
+          let s = 18;
+          if (a.pc === 'old') s += 26;
+          if (a.riskLevel === 'try_safe') s += 14;
+          if (a.extras && a.extras.includes('light')) s += 16;
+          return s;
+        }
+      },
+      {
+        id: 'tinycore',
+        name: 'Tiny Core Linux',
+        edition: 'Core / TinyCore / CorePlus (ultra minimalista)',
+        tagline: 'La distro Linux más diminuta (~23 MB): solo para rescate extremo o aprendizaje técnico.',
+        categories: ['oldpc'],
+        badge: 'Experimental / Extrema',
+        experimental: true,
+        minSpecs: '46–128 MB RAM · 100 MB disco · CPU 32/64 bits',
+        optSpecs: '512 MB–1 GB RAM · 2+ GB almacenamiento',
+        why: 'Revive hardware que ningún otro sistema moderno soporta, pero requiere configuración manual.',
+        url: 'http://tinycorelinux.net/',
+        score: (a) => {
+          let s = 8;
+          if (a.pc === 'old' && a.style === 'learn_deep') s += 30;
+          if (a.hwOld32 || a.arch === 'i386') s += 18;
+          return s;
+        }
+      },
+      {
+        id: 'devuan',
+        name: 'Devuan',
+        edition: 'Excalibur / Daedalus (Debian sin systemd)',
+        tagline: 'Debian clásico pero con SysVinit, OpenRC o runit en lugar de systemd.',
+        categories: ['business'],
+        badge: 'Avanzada / Sin systemd',
+        experimental: true,
+        minSpecs: '1 GB RAM · 15 GB disco · CPU 32 o 64 bits',
+        optSpecs: '4 GB RAM · 32+ GB SSD',
+        why: 'Pensada para usuarios que valoran libertad de elección del sistema init y máxima sencillez clásica.',
+        url: 'https://www.devuan.org/',
+        score: (a) => {
+          let s = 10;
+          if (a.style === 'learn_deep') s += 28;
+          if (a.advFocus && a.advFocus !== '') s += 10;
+          return s;
+        }
+      },
+      {
+        id: 'artix',
+        name: 'Artix Linux',
+        edition: 'OpenRC / runit / dinit / s6 (Arch sin systemd)',
+        tagline: 'Velocidad y repositorios de Arch Linux con sistemas init ligeros sin systemd.',
+        categories: ['gaming'],
+        badge: 'Avanzada / Arch',
+        experimental: true,
+        minSpecs: '2 GB RAM · 20 GB disco · CPU 64 bits',
+        optSpecs: '8+ GB RAM · 40+ GB SSD',
+        why: 'Ofrece ISOs con varios escritorios (Xfce, KDE, LXQt, Cinnamon) y control total para usuarios técnicos.',
+        url: 'https://artixlinux.org/',
+        score: (a) => {
+          let s = 10;
+          if (a.style === 'learn_deep') s += 30;
+          if (a.style === 'rolling_new') s += 10;
+          return s;
+        }
+      },
+      {
+        id: 'archcraft',
+        name: 'Archcraft',
+        edition: 'Openbox / Bspwm (Arch minimalista estilizado)',
+        tagline: 'Arch Linux pre-personalizada con gestores de ventanas súper estéticos y ligeros.',
+        categories: ['gaming'],
+        badge: 'Avanzada / Estética',
+        experimental: true,
+        minSpecs: '1–2 GB RAM · 20 GB disco · CPU 64 bits',
+        optSpecs: '4–8 GB RAM · 40+ GB SSD',
+        why: 'Ahorra horas de configuración si buscas un escritorio tipo tiling/Openbox moderno listo para usar.',
+        url: 'https://archcraft.io/download.html',
+        score: (a) => {
+          let s = 10;
+          if (a.style === 'learn_deep') s += 28;
+          if (a.uses.includes('creative')) s += 8;
+          return s;
+        }
+      },
+      {
+        id: 'mageia',
+        name: 'Mageia',
+        edition: 'KDE Plasma / GNOME / Xfce (base RPM comunitaria)',
+        tagline: 'Sucesora comunitaria de Mandriva, estable y con su clásico Centro de Control gráfico.',
+        categories: ['windows', 'business'],
+        badge: 'Estable / RPM',
+        minSpecs: '2 GB RAM · 20 GB disco · CPU 64 bits',
+        optSpecs: '4–8 GB RAM · 40+ GB SSD',
+        why: 'Ofrece una alternativa sólida basada en RPM con configuración muy gráfica y años de trayectoria.',
+        url: 'https://www.mageia.org/es/',
+        score: (a) => {
+          let s = 20;
+          if (a.style === 'stable_easy') s += 14;
+          if (a.env === 'business') s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'alpine',
+        name: 'Alpine Linux',
+        edition: 'Standard / Extended (musl + BusyBox · OpenRC)',
+        tagline: 'Distribución ultraligera enfocada en seguridad, servidores y contenedores Docker.',
+        categories: ['oldpc'],
+        badge: 'Avanzada / Servidores',
+        experimental: true,
+        minSpecs: '128–512 MB RAM · 1–4 GB disco · CPU 32/64 bits o ARM',
+        optSpecs: '2–4 GB RAM · 16+ GB SSD',
+        why: 'La base favorita para contenedores y equipos de muy bajos recursos cuando dominas la terminal.',
+        url: 'https://www.alpinelinux.org/',
+        score: (a) => {
+          let s = 8;
+          if (a.style === 'learn_deep') s += 32;
+          if (a.pc === 'old' && a.style === 'learn_deep') s += 14;
           return s;
         }
       },
@@ -5595,7 +5958,7 @@
     /* =====================================================================
        BLOQUE 2: ESTADO DEL ASISTENTE (equivalente a wizard-state.js)
        ===================================================================== */
-    const answers = { uses: [], extras: [], prop: [], blockers: [], eduLevels: [], priorities: [], arch: 'x86_64', disk: '60+', ramTier: '', desktopPref: '', gamingPref: '', advFocus: '', privacyPref: '', riskLevel: '', hwLaptop: false, hwDisk: '', hwPrinter: false, hwOld32: false };
+    const answers = { uses: [], extras: [], prop: [], blockers: [], eduLevels: [], priorities: [], arch: 'x86_64', disk: '60+', ramTier: '', desktopPref: '', gamingPref: '', advFocus: '', privacyPref: '', riskLevel: '', hwLaptop: false, hwDisk: '', hwPrinter: false, hwOld32: false, tieBreak: '', lifestyles: [], professions: [], lookFeel: '', privacyUsb: '', netBackup: '', dailyPrefs: [], linuxFocus: '' };
 
     // Compatibilidad real para apps/juegos Android (Google Play / APK / Waydroid)
     const ANDROID_SUPPORT = {
@@ -5614,7 +5977,12 @@
       // No recomendadas de fábrica para Google Play / APK (X11 clásico, BSD, USB live o kernel especial)
       'mint-cinnamon': 'no', 'mint-xfce': 'no', 'linuxlite': 'no', 'xubuntu': 'no',
       'lubuntu': 'no', 'q4os': 'no', 'antix': 'no', 'puppy': 'no', 'endless': 'no',
-      'tails': 'no', 'freebsd': 'no', 'libernt': 'no', 'xnulinux': 'no'
+      'tails': 'no', 'freebsd': 'no', 'libernt': 'no', 'xnulinux': 'no',
+      'sugar': 'no', 'raspberrypi': 'no',
+      'mxlinux': 'no', 'garuda': 'great', 'lmde': 'no', 'ubuntu-mate': 'limited',
+      'biglinux': 'great', 'emmabuntus': 'no', 'sparkylinux': 'no', 'peppermint': 'no',
+      'bodhi': 'no', 'slax': 'no', 'tinycore': 'no', 'devuan': 'no',
+      'artix': 'limited', 'archcraft': 'limited', 'mageia': 'limited', 'alpine': 'no'
     };
 
     const EDU_MODULES = [
@@ -5672,6 +6040,28 @@
       'gentoo':        { tags: ['advanced', 'experimental'], blocks: ['experimental'] },
       'antix':         { tags: ['oldpc', 'light', '32bit'], blocks: [] },
       'xubuntu':       { tags: ['oldpc', 'xfce', 'ubuntu'], blocks: [] },
+      'anduinos':      { tags: ['windows', 'daily', 'ubuntu'], blocks: [] },
+      'elementary':    { tags: ['macos', 'daily', 'ubuntu'], blocks: [] },
+      'ubuntu-budgie': { tags: ['macos', 'daily', 'ubuntu'], blocks: [] },
+      'ubuntu-lts':    { tags: ['windows', 'business', 'daily', 'ubuntu', 'stable'], blocks: [] },
+      'sugar':         { tags: ['school', 'family', 'oldpc', 'usb', 'fedora'], blocks: [] },
+      'raspberrypi':   { tags: ['school', 'family', 'oldpc', 'debian', 'usb'], blocks: [] },
+      'mxlinux':       { tags: ['windows', 'oldpc', 'daily', 'stable', 'debian'], blocks: [] },
+      'garuda':        { tags: ['gaming', 'arch', 'modern', 'rolling'], blocks: ['heavyRam'] },
+      'lmde':          { tags: ['windows', 'business', 'daily', 'stable', 'debian'], blocks: [] },
+      'ubuntu-mate':   { tags: ['windows', 'oldpc', 'business', 'ubuntu', 'stable'], blocks: [] },
+      'biglinux':      { tags: ['windows', 'daily', 'arch', 'modern'], blocks: [] },
+      'emmabuntus':    { tags: ['school', 'family', 'oldpc', 'debian'], blocks: [] },
+      'sparkylinux':   { tags: ['oldpc', 'light', '32bit', 'debian'], blocks: [] },
+      'peppermint':    { tags: ['oldpc', 'light', 'chromeos', 'debian'], blocks: [] },
+      'bodhi':         { tags: ['oldpc', 'light', '32bit', 'ubuntu'], blocks: [] },
+      'slax':          { tags: ['oldpc', 'light', 'usb', 'debian'], blocks: [] },
+      'tinycore':      { tags: ['oldpc', 'light', '32bit', 'experimental'], blocks: ['experimental'] },
+      'devuan':        { tags: ['advanced', 'stable', 'debian', 'experimental'], blocks: ['experimental'] },
+      'artix':         { tags: ['arch', 'advanced', 'rolling', 'experimental'], blocks: ['experimental'] },
+      'archcraft':     { tags: ['arch', 'advanced', 'creative', 'experimental'], blocks: ['experimental'] },
+      'mageia':        { tags: ['windows', 'business', 'stable', 'rpm'], blocks: [] },
+      'alpine':        { tags: ['oldpc', 'server', 'advanced', 'experimental'], blocks: ['experimental'] },
       'linuxlite':     { tags: ['windows', 'oldpc', 'xfce', 'ubuntu', 'light'], blocks: [] }
     };
 
@@ -5756,16 +6146,72 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       { key: 'origin_pc', title: 'Tu computadora actual', hint: 'Elige el sistema que usas hoy y cómo se siente al abrir Chrome o Word.' },
       { key: 'env_uses', title: '¿Dónde y para qué la usarás?', hint: 'Marca todas las actividades y apps parecidas a las que ya usas.' },
       { key: 'prop', title: '¿Qué programas de Windows o Mac usas a diario?', hint: 'Así te avisamos si funcionan directo, tienen equivalente o conviene conservar Windows.' },
-      { key: 'style', title: '¿Cómo prefieres que funcione tu sistema?', hint: 'Último paso para elegir la mejor opción para ti.' }
+      { key: 'look_feel', title: '¿Cómo te gustaría que se vea la pantalla?', hint: 'Elige la apariencia con la que te sientas más cómodo (puedes saltarlo si te da igual).' },
+      { key: 'privacy_usb', title: '¿Cómo piensas usar el sistema?', hint: 'Dinos si lo instalarás en la compu, en una memoria USB o para navegar en privado.' },
+      { key: 'internet_backups', title: '¿Cómo es tu internet y tus respaldos?', hint: 'Así te recomendamos opciones pensadas para cuidar tus archivos.' },
+      { key: 'menu_daily', title: '¿Qué valoras más en el día a día?', hint: 'Puedes marcar varias opciones (solo mostramos este paso cuando ayuda a elegir mejor).' },
+      { key: 'style', title: '¿Cómo prefieres que funcione tu sistema?', hint: 'Elige cómo prefieres que se actualice y funcione tu compu.' },
+      { key: 'linux_deep', title: '¿Qué te gustaría explorar en Linux?', hint: 'Este paso solo aparece si ya usas Linux o elegiste aprender cómo funciona por dentro.' }
     ];
+
+    const MAX_WIZARD_STEPS = 10;
 
     function getActiveStepIndexes() {
       const idxs = [];
+      const uses = Array.isArray(answers.uses) ? answers.uses : [];
+      const extras = Array.isArray(answers.extras) ? answers.extras : [];
+      const eduLevels = Array.isArray(answers.eduLevels) ? answers.eduLevels : [];
+      const priorities = Array.isArray(answers.priorities) ? answers.priorities : [];
+
+      const isPrivateTor = answers.privacyUsb === 'private_tor';
+      const isUsbPocket = answers.privacyUsb === 'usb_pocket';
+      const isShortUsbOrPrivacy = isPrivateTor || isUsbPocket;
+      const isSimpleChrome = (answers.origin === 'chromeos' || answers.origin === 'none')
+        && answers.env === 'personal'
+        && !uses.some(u => ['creative', 'gaming', 'dev', 'server', 'cyber', 'ai'].includes(u));
+      const isPureLinuxSimple = answers.origin === 'linux'
+        && answers.env === 'personal'
+        && !uses.some(u => ['creative', 'gaming'].includes(u));
+      const isServerOnly = uses.includes('server') && !uses.some(u => ['daily', 'creative', 'gaming'].includes(u));
+      const isVeryOldPc = answers.pc === 'old' && Boolean(answers.hwOld32);
+      const isEduFocused = answers.env === 'school' && eduLevels.length > 0;
+      const wantsAdvanced = answers.origin === 'linux'
+        || answers.style === 'learn_deep'
+        || uses.some(u => ['dev', 'cyber', 'server'].includes(u));
+      const skipPrivacyUsb = (answers.env === 'business' && !uses.some(u => ['privacy', 'cyber', 'server'].includes(u)))
+        || (uses.includes('gaming') && !uses.some(u => ['privacy', 'cyber'].includes(u)))
+        || (uses.includes('creative') && !uses.some(u => ['privacy', 'cyber'].includes(u)));
+      const skipNetBackup = isPrivateTor
+        || (isSimpleChrome && !extras.includes('backups') && !uses.includes('server'))
+        || (isVeryOldPc && answers.env === 'personal');
+      const skipMenuDaily = isShortUsbOrPrivacy
+        || (answers.origin === 'chromeos' && answers.env === 'personal' && !uses.some(u => ['gaming', 'creative'].includes(u)))
+        || isServerOnly
+        || isEduFocused
+        || (uses.length === 1 && uses[0] === 'daily' && answers.env === 'personal' && answers.pc !== 'modern' && priorities.length > 0);
+      const skipLookFeel = isShortUsbOrPrivacy
+        || isVeryOldPc
+        || isServerOnly
+        || (answers.origin === 'none' && answers.env === 'school');
+      const skipStyle = isPrivateTor
+        || isVeryOldPc
+        || (isEduFocused && !uses.some(u => ['dev', 'cyber'].includes(u)) && answers.origin !== 'linux');
+
       for (let i = 0; i < SIMPLE_STEPS.length; i++) {
-        if (autoDetectedMode && SIMPLE_STEPS[i].key === 'origin_pc') continue;
+        const k = SIMPLE_STEPS[i].key;
+        if (autoDetectedMode && k === 'origin_pc') continue;
+        if (k === 'prop' && (isSimpleChrome || isPureLinuxSimple || isShortUsbOrPrivacy)) continue;
+        if (k === 'look_feel' && skipLookFeel) continue;
+        if (k === 'privacy_usb' && skipPrivacyUsb) continue;
+        if (k === 'internet_backups' && skipNetBackup) continue;
+        if (k === 'menu_daily' && skipMenuDaily) continue;
+        if (k === 'style' && skipStyle) continue;
+        if (k === 'linux_deep' && !wantsAdvanced) continue;
         idxs.push(i);
       }
-      return idxs.length ? idxs : SIMPLE_STEPS.map((_, i) => i);
+
+      const result = idxs.length ? idxs : [0];
+      return result.slice(0, MAX_WIZARD_STEPS);
     }
 
     function showStartGate() {
@@ -5821,7 +6267,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           </div>` : ''}
           ${showArchOld ? `
           <div class="compact-group" style="margin-top:12px;">
-            <p class="compact-group-title">¿Es una PC muy antigua (de hace más de 12 años)?</p>
+            <p class="compact-group-title">¿Es una PC muy antigua (anterior a 2010, de hace 16 años o más)?</p>
             <div class="pill-choice-row" data-nat="arch">
               <button type="button" class="pill-choice ${answers.arch !== 'i386' ? 'selected' : ''}" data-v="x86_64">No / no sé (64 bits)</button>
               <button type="button" class="pill-choice ${answers.arch === 'i386' ? 'selected' : ''}" data-v="i386">Sí, muy antigua (32 bits)</button>
@@ -5998,9 +6444,11 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const activePos = Math.max(0, activeIdxs.indexOf(step));
       const q = SIMPLE_STEPS[step];
       const pct = Math.round(((activePos + 1) / activeIdxs.length) * 100);
+      const totalSteps = activeIdxs.length;
+      const routeTag = totalSteps <= 5 ? 'Ruta rápida' : (totalSteps >= 8 ? 'Ruta detallada' : 'Ruta adaptativa');
       document.getElementById('progress-text').textContent = autoDetectedMode
-        ? `Afinar · Paso ${activePos + 1} de ${activeIdxs.length}`
-        : `Paso ${activePos + 1} de ${activeIdxs.length}`;
+        ? `Afinar (${routeTag}) · Paso ${activePos + 1} de ${totalSteps}`
+        : `${routeTag} · Paso ${activePos + 1} de ${totalSteps} (máx. ${MAX_WIZARD_STEPS})`;
       document.getElementById('progress-pct').textContent = `${pct}%`;
       document.getElementById('progress-fill').style.width = `${pct}%`;
       renderAutoDetectedChips();
@@ -6040,15 +6488,15 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           </div>` : `<div class="cascade-tip">Omitimos la pregunta de tarjeta gráfica porque no hace falta para este tipo de equipo.</div>`) : ''}
           ${hasOrigin && hasPc ? `
           <div class="compact-group" style="margin-top:10px; margin-bottom:2px;">
-            <p class="compact-group-title">Detalles rápidos del equipo (opcionales — auto-configuran tu script .sh y BIOS)</p>
+            <p class="compact-group-title">Cuéntanos rápido cómo es tu compu (opcional — ajusta tu guía solo)</p>
             <div class="pill-choice-row" style="margin-bottom:6px;" data-g="hwDisk">
-              ${[['ssd','⚡ Tiene SSD / NVMe'],['hdd','💿 Disco mecánico (HDD)'],['','❔ No sé qué disco tiene']]
+              ${[['ssd','⚡ Disco moderno y rápido (SSD)'],['hdd','💿 Disco de los antiguos (más lento)'],['','❔ No lo sé']]
                 .map(([v,l]) => `<button type="button" class="pill-choice ${(answers.hwDisk||'')===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
             <div class="pill-choice-row" data-hw-flags="1">
-              <button type="button" class="pill-choice ${answers.hwLaptop?'selected':''}" data-hw-flag="hwLaptop">💻 Es laptop (TLP)</button>
-              <button type="button" class="pill-choice ${answers.hwPrinter?'selected':''}" data-hw-flag="hwPrinter">🖨️ Impresora / escáner / BT</button>
-              <button type="button" class="pill-choice ${answers.hwOld32?'selected':''}" data-hw-flag="hwOld32">🕰️ PC muy antigua (32 bits)</button>
+              <button type="button" class="pill-choice ${answers.hwLaptop?'selected':''}" data-hw-flag="hwLaptop">💻 Es laptop (cuidar batería)</button>
+              <button type="button" class="pill-choice ${answers.hwPrinter?'selected':''}" data-hw-flag="hwPrinter">🖨️ Uso impresora, escáner o Bluetooth</button>
+              <button type="button" class="pill-choice ${answers.hwOld32?'selected':''}" data-hw-flag="hwOld32">🕰️ Compu muy viejita (anterior a 2010)</button>
             </div>
           </div>` : ''}
         `;
@@ -6159,7 +6607,45 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             </div>
             <p style="margin:7px 0 0; font-size:12px; color:var(--mute);">Puedes marcar uno o varios. Te daremos el comando para instalar sus paquetes oficiales en Edubuntu o Ubuntu.</p>
           </div>` : ''}
+          <details class="adv-drawer" style="margin-top:12px;" ${(answers.lifestyles.length || answers.professions.length) ? 'open' : ''}>
+            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--ink);">🎯 Estilo de uso y área de trabajo (opcional · opción múltiple)</summary>
+            <p style="margin:6px 0 8px; font-size:12px; color:var(--mute);">Puedes marcar varias opciones (solo agregamos las que no se repiten con las preguntas de arriba).</p>
+            <div class="compact-group" style="margin-bottom:8px;">
+              <p class="compact-group-title">Estilo de uso</p>
+              <div class="pill-choice-row" data-prof-g="lifestyles">
+                ${[
+                  ['remote', '💻 Trabajo remoto'],
+                  ['travel', '✈️ Viajes frecuentes'],
+                  ['minimal', '🧘 Escritorio limpio sin distracciones']
+                ].map(([v, l]) => `<button type="button" class="pill-choice ${answers.lifestyles.includes(v)?'selected':''}" data-pv="${v}">${l}</button>`).join('')}
+              </div>
+            </div>
+            <div class="compact-group" style="margin-bottom:2px;">
+              <p class="compact-group-title">Área específica de trabajo</p>
+              <div class="pill-choice-row" data-prof-g="professions">
+                ${[
+                  ['health', '🩺 Salud / clínica'],
+                  ['accounting', '📊 Contabilidad / finanzas'],
+                  ['eng', '📐 Ingeniería / arquitectura'],
+                  ['dev', '💻 Programación / datos / IA'],
+                  ['music', '🎵 Audio / producción musical'],
+                  ['retail', '🛍️ Comercio / punto de venta']
+                ].map(([v, l]) => `<button type="button" class="pill-choice ${answers.professions.includes(v)?'selected':''}" data-pv="${v}">${l}</button>`).join('')}
+              </div>
+            </div>
+          </details>
         `;
+        container.querySelectorAll('[data-prof-g]').forEach(row => {
+          const g = row.getAttribute('data-prof-g');
+          row.querySelectorAll('[data-pv]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const v = btn.getAttribute('data-pv');
+              const arr = Array.isArray(answers[g]) ? [...answers[g]] : [];
+              answers[g] = arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+              renderQuestion();
+            });
+          });
+        });
         container.querySelectorAll('#priorities-row [data-prio]').forEach(btn => {
           btn.addEventListener('click', () => {
             const p = btn.getAttribute('data-prio');
@@ -6229,13 +6715,13 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             <p style="margin:3px 0 0; font-size:12px; color:var(--mute);">Si marcas alguno incompatible en Linux, te avisaremos antes de instalar y recomendaremos <strong>Dual Boot</strong> (conservar Windows para ese programa) más el equivalente más cercano.</p>
             <div class="blocker-grid">
               ${[
-                ['excel_macros', '📊 Excel con macros / VBA'],
+                ['excel_macros', '📊 Excel con funciones automáticas (macros)'],
                 ['adobe_cc', '🎨 Adobe Photoshop / Premiere'],
                 ['cad_3d', '📐 AutoCAD / SolidWorks'],
                 ['valorant', '🎯 Valorant'],
                 ['lol', '⚔️ League of Legends'],
                 ['eafc', '⚽ FIFA / EA FC'],
-                ['fortnite', '🏝️ Fortnite (EAC v2 beta)']
+                ['fortnite', '🏝️ Fortnite (en pruebas)']
               ].map(([bv, bl]) => {
                 const bchk = (answers.blockers || []).includes(bv);
                 return `<label class="check-card ${bchk?'checked':''}" style="padding:7px 10px; font-size:12.2px;">
@@ -6276,6 +6762,147 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             renderQuestion();
           });
         });
+      } else if (q.key === 'look_feel') {
+        const opts = [
+          ['win', '🪟', 'Como Windows', 'Botón de inicio y barra abajo, para no tener que reaprender nada.'],
+          ['mac', '🍎', 'Parecido a Mac', 'Barra de íconos abajo y apariencia limpia y moderna.'],
+          ['simple', '🧘', 'Súper sencillo y rápido', 'Pocas animaciones y todo directo para que la compu vuele.'],
+          ['flashy', '✨', 'Moderno y llamativo', 'Colores vivos, efectos suaves y aspecto actual.']
+        ];
+        container.innerHTML = `
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options-grid">
+            ${opts.map(([v, e, l, d]) => `
+              <button type="button" class="opt-card ${answers.lookFeel===v?'selected':''}" data-look="${v}">
+                <span class="opt-emoji" aria-hidden="true">${e}</span>
+                <span class="opt-label">${l}</span>
+                <span class="opt-desc">${d}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.querySelectorAll('[data-look]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-look');
+            answers.lookFeel = answers.lookFeel === v ? '' : v;
+            renderQuestion();
+          });
+        });
+      } else if (q.key === 'privacy_usb') {
+        const opts = [
+          ['normal', '💻', 'Instalarla en mi computadora', 'Uso normal todos los días, guardando mis archivos ahí mismo.'],
+          ['usb_pocket', '🔌', 'Llevarla en una memoria USB', 'Un sistema ligero para abrir en cualquier compu o en equipos viejos.'],
+          ['private_tor', '🔒', 'Navegar en privado sin dejar rastro', 'Ideal si te preocupa mucho tu privacidad o usas Wi-Fi público.']
+        ];
+        container.innerHTML = `
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options-grid">
+            ${opts.map(([v, e, l, d]) => `
+              <button type="button" class="opt-card ${answers.privacyUsb===v?'selected':''}" data-pusb="${v}">
+                <span class="opt-emoji" aria-hidden="true">${e}</span>
+                <span class="opt-label">${l}</span>
+                <span class="opt-desc">${d}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.querySelectorAll('[data-pusb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-pusb');
+            answers.privacyUsb = answers.privacyUsb === v ? '' : v;
+            renderQuestion();
+          });
+        });
+      } else if (q.key === 'internet_backups') {
+        const opts = [
+          ['normal', '🌐', 'Tengo internet normal', 'Puedo descargar programas y actualizaciones sin problema.'],
+          ['low_net', '📶', 'Mi internet es lento o falla', 'Prefiero programas y contenido que funcionen sin estar siempre conectado.'],
+          ['safe_copy', '💾', 'Quiero copias automáticas de seguridad', 'Poder volver atrás fácil si algún día algo sale mal.']
+        ];
+        container.innerHTML = `
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options-grid">
+            ${opts.map(([v, e, l, d]) => `
+              <button type="button" class="opt-card ${answers.netBackup===v?'selected':''}" data-netb="${v}">
+                <span class="opt-emoji" aria-hidden="true">${e}</span>
+                <span class="opt-label">${l}</span>
+                <span class="opt-desc">${d}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.querySelectorAll('[data-netb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-netb');
+            answers.netBackup = answers.netBackup === v ? '' : v;
+            renderQuestion();
+          });
+        });
+      } else if (q.key === 'menu_daily') {
+        const opts = [
+          ['classic_menu', '🗂️', 'Menú clásico', 'Como el menú de Windows de antes, fácil de ubicar.'],
+          ['custom_look', '🎨', 'Cambiar colores y botones', 'Poder personalizar el escritorio a mi gusto.'],
+          ['never_change', '🪨', 'Que casi nunca cambie nada', 'Años de tranquilidad sin sorpresas ni cambios bruscos.'],
+          ['preloaded', '📦', 'Con muchos programas listos', 'Abrir y usar desde el primer día sin buscar descargas.'],
+          ['central_panel', '🧰', 'Panel central de ajustes', 'Configurar todo con clics desde una sola ventana.'],
+          ['max_speed', '🚀', 'Lo más rápido posible', 'Pensada para abrir juegos y programas al instante.']
+        ];
+        container.innerHTML = `
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options-grid">
+            ${opts.map(([v, e, l, d]) => {
+              const checked = (answers.dailyPrefs || []).includes(v);
+              return `<label class="check-card ${checked?'checked':''}">
+                <input type="checkbox" data-daily="${v}" ${checked?'checked':''} />
+                <div><span class="opt-label">${e} ${l}</span><span class="opt-desc">${d}</span></div>
+              </label>`;
+            }).join('')}
+          </div>
+        `;
+        container.querySelectorAll('[data-daily]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const v = cb.getAttribute('data-daily');
+            const arr = Array.isArray(answers.dailyPrefs) ? [...answers.dailyPrefs] : [];
+            answers.dailyPrefs = cb.checked ? (arr.includes(v) ? arr : [...arr, v]) : arr.filter(x => x !== v);
+            renderQuestion();
+          });
+        });
+      } else if (q.key === 'linux_deep') {
+        const opts = [
+          ['arch_diy', '🧩', 'Armar mi sistema paso a paso', 'Aprender cómo funciona cada pieza desde cero.'],
+          ['no_systemd', '⚙️', 'Elegir cómo enciende la compu', 'Sistemas clásicos sin el gestor de arranque moderno.'],
+          ['minimal_wm', '⌨️', 'Minimalista con atajos', 'Súper ligera y controlada con teclado.'],
+          ['reproducible', '📜', 'Guardar una "receta" de mi compu', 'Poder repetirla o volver atrás si algo cambia.'],
+          ['compile', '🛠️', 'Ajustar cada pieza a medida', 'Máximo control (toma tiempo y paciencia).'],
+          ['tiny_server', '🖧', 'Diminuta para servidor o rescate', 'Consumo mínimo de memoria y espacio.'],
+          ['bsd_other', '😈', 'Probar un sistema distinto a Linux', 'Conocer otro mundo para redes y servidores.'],
+          ['sec_lab', '🛡️', 'Herramientas de seguridad', 'Pruebas de redes y privacidad listas para usar.'],
+          ['win_mac_exp', '🧪', 'Proyectos curiosos tipo Windows o Mac', 'Explorar sistemas experimentales alternativos.']
+        ];
+        container.innerHTML = `
+          <h2 class="q-title">${q.title}</h2>
+          <p class="q-hint">${q.hint}</p>
+          <div class="options-grid">
+            ${opts.map(([v, e, l, d]) => `
+              <button type="button" class="opt-card ${answers.linuxFocus===v?'selected':''}" data-lfocus="${v}">
+                <span class="opt-emoji" aria-hidden="true">${e}</span>
+                <span class="opt-label">${l}</span>
+                <span class="opt-desc">${d}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.querySelectorAll('[data-lfocus]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-lfocus');
+            answers.linuxFocus = answers.linuxFocus === v ? '' : v;
+            renderQuestion();
+          });
+        });
       } else if (q.key === 'style') {
         const styleOpts = [
           ['stable_easy','🛡️', answers.pc === 'old' ? 'Rápido, ligero y fácil' : (answers.env === 'business' ? 'Estabilidad empresarial' : 'Fácil y estable'),
@@ -6301,22 +6928,32 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
               </button>
             `).join('')}
           </div>
-          <div class="compact-group" style="margin-top:14px; margin-bottom:2px;">
-            <p class="compact-group-title">¿Cuánto riesgo quieres tomar hoy? (Define tu estrategia de migración)</p>
-            <div class="pill-choice-row" data-risk-row="1">
-              ${[
-                ['try_safe', '🧪 Solo probar sin riesgo (DistroSea / USB Live)'],
-                ['dual_boot', '⚖️ Tengo dudas o dependo de Windows (Dual Boot)'],
-                ['clean_install', '🧹 PC lenta sin datos críticos (reemplazo limpio)']
-              ].map(([rv, rl]) => `<button type="button" class="pill-choice ${(answers.riskLevel||'')===rv?'selected':''}" data-risk="${rv}">${rl}</button>`).join('')}
-            </div>
-          </div>
+          ${(() => {
+            const allowExpTb = answers.origin === 'linux' || !nogoRules.experimental;
+            const isExpId = (id) => {
+              const dObj = DISTROS.find(x => x.id === id);
+              const meta = RULE_MATRIX[id] || { blocks: [] };
+              return Boolean((dObj && dObj.experimental) || meta.blocks.includes('experimental'));
+            };
+            const visibleTbGroups = TIE_BREAK_GROUPS
+              .map(g => ({ label: g.label, items: g.items.filter(([id]) => allowExpTb || !isExpId(id)) }))
+              .filter(g => g.items.length > 0);
+            if (answers.tieBreak && !allowExpTb && isExpId(answers.tieBreak)) answers.tieBreak = '';
+            return `
+          <details class="adv-drawer" style="margin-top:12px;" ${answers.tieBreak ? 'open' : ''}>
+            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--ink);">🎯 Desempate fácil (opcional · en palabras simples)</summary>
+            <p style="margin:6px 0 8px; font-size:12px; color:var(--mute);">¿Buscas algo muy específico que no salió arriba? Elige la frase que mejor te describa y te llevamos directo a la mejor opción (sin términos técnicos).</p>
+            <select id="wiz-tiebreak-sel" style="width:100%; padding:9px 11px; border-radius:10px; border:1px solid var(--border, rgba(0,0,0,0.18)); background:var(--card, #fff); color:var(--ink); font-size:13px;">
+              <option value="">Sin preferencia (usar mis respuestas anteriores)</option>
+              ${visibleTbGroups.map(g => `<optgroup label="${g.label}">${g.items.map(([id, text]) => `<option value="${id}" ${answers.tieBreak === id ? 'selected' : ''}>${text}</option>`).join('')}</optgroup>`).join('')}
+            </select>
+            ${!allowExpTb ? `<small style="display:block; margin-top:6px; font-size:11.5px; color:var(--mute);">Mostramos solo opciones seguras para empezar. Si eliges <strong>Ya uso Linux</strong> en el paso 1, se desbloquean también las avanzadas y experimentales.</small>` : ''}
+          </details>`;
+          })()}
         `;
-        container.querySelectorAll('[data-risk]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            answers.riskLevel = btn.getAttribute('data-risk');
-            renderQuestion();
-          });
+        document.getElementById('wiz-tiebreak-sel')?.addEventListener('change', (e) => {
+          answers.tieBreak = e.target.value;
+          updateLiveRanking();
         });
         container.querySelectorAll('.opt-card').forEach(card => {
           card.addEventListener('click', () => {
@@ -6461,7 +7098,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       DISTROS.forEach(d => {
         const meta = RULE_MATRIX[d.id] || { tags: [], blocks: d.experimental ? ['experimental'] : [] };
         const blockReasons = [];
-        if (nogoRules.experimental && (d.experimental || meta.blocks.includes('experimental'))) {
+        if (nogoRules.experimental && answers.origin !== 'linux' && d.id !== answers.tieBreak && (d.experimental || meta.blocks.includes('experimental'))) {
           blockReasons.push('Oculta porque marcaste “Descartar pruebas o experimentos” (son sistemas avanzados o no recomendados para empezar)');
         }
         if (nogoRules.noNvidia && meta.blocks.includes('noNvidia')) {
@@ -6503,6 +7140,81 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       el.innerHTML = `Lidera por ahora: <strong>${top.name}</strong> (${pct}%)`;
     }
 
+    const TIE_BREAK_GROUPS = [
+      {
+        label: '🏠 Que se sienta fácil y parecida a lo que ya conozco',
+        items: [
+          ['mint-xfce', 'Parecida a Windows, pero más liviana para una compu lenta'],
+          ['anduinos', 'Muy parecida a Windows 11 desde el primer minuto'],
+          ['lmde', 'Fácil como Linux Mint, pero hecha para cambiar lo menos posible'],
+          ['ubuntu-mate', 'Con menú clásico de toda la vida y muy rápida al abrir programas'],
+          ['ubuntu-budgie', 'Elegante, moderna y con un menú lateral muy ordenado'],
+          ['kubuntu', 'Parecida a Windows, pero deja cambiar colores y botones a tu gusto'],
+          ['kde-neon', 'Estable para trabajar, pero siempre con el diseño más reciente'],
+          ['opensuse', 'Muy confiable para trabajar y guarda copias para volver atrás'],
+          ['pearos', 'Muy parecida a Mac en apariencia (en pruebas)'],
+          ['fydeos', 'Como una Chromebook con apps de celular (no ideal para compus gamer)'],
+          ['mxlinux', 'Muy estable y con botones sencillos para respaldar y arreglar'],
+          ['biglinux', 'Muy completa, bonita y pensada para hablar español'],
+          ['debian', 'La más tranquila y probada para durar años sin sorpresas'],
+          ['mageia', 'Con una ventana central donde casi todo se ajusta con clics'],
+          ['deepin', 'Diseño muy llamativo y moderno, parecido a Mac y Windows'],
+          ['vailuxos', 'Diseño cuidado con estilo similar a Windows (en pruebas)']
+        ]
+      },
+      {
+        label: '🪶 Compu viejita, familia, escuela o llevar en USB',
+        items: [
+          ['lubuntu', 'Muy ligera y popular, con muchísima ayuda en internet'],
+          ['xubuntu', 'Rápida, sencilla y sin animaciones que alenten la compu'],
+          ['linuxlite', 'Hecha para que una compu vieja se sienta rápida otra vez'],
+          ['bodhi', 'Gasta poquísima memoria pero sigue viéndose elegante'],
+          ['antix', 'Para revivir compus muy viejitas (anteriores a 2010 (16+ años))'],
+          ['puppy', 'Tan liviana que se abre en segundos desde una memoria USB'],
+          ['slax', 'Para traer tu escritorio en una USB y usarlo en cualquier compu'],
+          ['tinycore', 'Lo mínimo indispensable para salvar una compu muy antigua (en pruebas)'],
+          ['emmabuntus', 'Trae muchos programas listos para regalar o reutilizar compus'],
+          ['raspberrypi', 'Muy ligera y educativa, ideal para dar nueva vida a compus y Macs viejos'],
+          ['peppermint', 'Sencilla y rápida si casi todo lo haces en el navegador'],
+          ['endless', 'Muy segura para niños y útil incluso cuando casi no hay internet']
+        ]
+      },
+      {
+        label: '🎮 Juegos, rapidez y programas recientes',
+        items: [
+          ['nobara', 'Lista para jugar y grabar pantalla sin tener que ajustar nada'],
+          ['garuda', 'Hecha para videojuegos, con estilo llamativo y copias automáticas'],
+          ['cachyos', 'Afinada para que abrir juegos y programas se sienta lo más rápido posible'],
+          ['pikaos', 'Pensada para juegos modernos sin complicarte con configuraciones'],
+          ['manjaro', 'Con programas siempre recientes y fáciles de instalar con un clic'],
+          ['fedora', 'Moderna y confiable para trabajar, estudiar o probar inteligencia artificial'],
+          ['endeavouros', 'Siempre al día, rápida y con una comunidad muy amable']
+        ]
+      },
+      {
+        label: '🔐 Privacidad y cuidado al navegar',
+        items: [
+          ['tails', 'Para navegar en privado desde USB sin dejar rastro en la compu'],
+          ['parrot', 'Trae herramientas listas para cuidar tu privacidad y seguridad']
+        ]
+      },
+      {
+        label: '🧠 Quiero aprender cómo funciona una compu por dentro',
+        items: [
+          ['archlinux', 'Armar mi sistema paso a paso para aprender desde cero'],
+          ['artix', 'Rápida, ligera y para decidir cómo enciende la compu (en pruebas)'],
+          ['archcraft', 'Muy bonita, ligera y pensada para usar atajos de teclado (en pruebas)'],
+          ['devuan', 'Clásica y estable, al estilo antiguo de encender (en pruebas)'],
+          ['nixos', 'Guardar una "receta" de tu compu para repetirla o volver atrás (en pruebas)'],
+          ['voidlinux', 'Minimalista y rápida para curiosear por dentro (en pruebas)'],
+          ['gentoo', 'Armar cada pieza a tu medida con mucha paciencia (en pruebas)'],
+          ['alpine', 'Pequeña y segura para servidores o practicar (en pruebas)'],
+          ['freebsd', 'Probar un sistema distinto a Linux para aprender sobre redes'],
+          ['libernt', 'Proyecto curioso inspirado en Windows (en pruebas)'],
+          ['xnulinux', 'Proyecto curioso inspirado en Mac (en pruebas)']
+        ]
+      }
+    ];
     function evaluateDistro(d, a) {
       let pts = d.score(a);
       const reasons = [];
@@ -6655,8 +7367,100 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         pts += 22;
         reasons.push({ type: 'plus', text: '+ Interfaz familiar prioritaria (×2)' });
       }
+      if (a.tieBreak && a.tieBreak === d.id) {
+        pts += 400;
+        reasons.push({ type: 'plus', text: '+ Coincide con tu desempate fácil' });
+      }
+      // Estilo de uso y área de trabajo (opción múltiple, sin redundancia)
+      const ls = Array.isArray(a.lifestyles) ? a.lifestyles : [];
+      const pf = Array.isArray(a.professions) ? a.professions : [];
+      if (ls.includes('travel') && ['tails', 'fedora', 'ubuntu-lts', 'zorin', 'slax'].includes(d.id)) {
+        pts += d.id === 'tails' ? 28 : 16;
+        reasons.push({ type: 'plus', text: '+ Práctica y segura para viajar' });
+      }
+      if (ls.includes('remote') && ['ubuntu-lts', 'fedora', 'zorin', 'mint-cinnamon', 'popos', 'opensuse'].includes(d.id)) {
+        pts += 16; reasons.push({ type: 'plus', text: '+ Muy confiable para trabajo remoto' });
+      }
+      if (ls.includes('minimal') && ['elementary', 'ubuntu-budgie', 'fedora', 'lmde', 'peppermint'].includes(d.id)) {
+        pts += 18; reasons.push({ type: 'plus', text: '+ Entorno limpio y sin distracciones' });
+      }
+      if ((pf.includes('health') || pf.includes('accounting') || pf.includes('retail')) && ['mint-cinnamon', 'zorin', 'ubuntu-lts', 'lmde', 'opensuse', 'mxlinux'].includes(d.id)) {
+        pts += 20; reasons.push({ type: 'plus', text: '+ Estable para trabajo profesional' });
+      }
+      if (pf.includes('music') && ['ubuntu-studio', 'popos', 'fedora', 'nobara'].includes(d.id)) {
+        pts += d.id === 'ubuntu-studio' ? 32 : 16;
+        reasons.push({ type: 'plus', text: '+ Preparada para audio y producción musical' });
+      }
+      if (pf.includes('eng') && ['popos', 'ubuntu-lts', 'fedora', 'opensuse', 'debian'].includes(d.id)) {
+        pts += 20; reasons.push({ type: 'plus', text: '+ Sólida para ingeniería y CAD' });
+      }
+      if (pf.includes('dev') && ['fedora', 'popos', 'ubuntu-lts', 'archlinux', 'endeavouros', 'cachyos', 'nixos'].includes(d.id)) {
+        pts += 22; reasons.push({ type: 'plus', text: '+ Muy buena para programación, datos e IA' });
+      }
+      // 3 preguntas sencillas extra: apariencia, USB/privacidad e internet/respaldos
+      if (a.lookFeel === 'win' && ['mint-cinnamon', 'zorin', 'anduinos', 'lmde', 'kubuntu', 'linuxlite', 'q4os'].includes(d.id)) {
+        pts += d.id === 'anduinos' ? 28 : 22;
+        reasons.push({ type: 'plus', text: '+ Pantalla familiar parecida a Windows' });
+      } else if (a.lookFeel === 'mac' && ['elementary', 'ubuntu-budgie', 'deepin', 'pearos', 'zorin'].includes(d.id)) {
+        pts += d.id === 'elementary' ? 28 : 22;
+        reasons.push({ type: 'plus', text: '+ Pantalla limpia parecida a Mac' });
+      } else if (a.lookFeel === 'simple' && ['mint-xfce', 'ubuntu-mate', 'lubuntu', 'xubuntu', 'peppermint', 'bodhi'].includes(d.id)) {
+        pts += 26;
+        reasons.push({ type: 'plus', text: '+ Escritorio sencillo y muy ligero' });
+      } else if (a.lookFeel === 'flashy' && ['garuda', 'biglinux', 'kde-neon', 'popos', 'fedora', 'deepin'].includes(d.id)) {
+        pts += 24;
+        reasons.push({ type: 'plus', text: '+ Aspecto moderno y llamativo' });
+      }
+      if (a.privacyUsb === 'usb_pocket' && ['puppy', 'slax', 'sugar', 'raspberrypi', 'antix'].includes(d.id)) {
+        pts += d.id === 'puppy' || d.id === 'slax' ? 48 : 28;
+        reasons.push({ type: 'plus', text: '+ Ideal para llevar en una memoria USB' });
+      } else if (a.privacyUsb === 'private_tor' && ['tails', 'parrot'].includes(d.id)) {
+        pts += d.id === 'tails' ? 85 : 65;
+        reasons.push({ type: 'plus', text: '+ Enfocado en privacidad sin dejar rastro' });
+      }
+      if (a.netBackup === 'low_net' && ['endless', 'emmabuntus', 'edubuntu'].includes(d.id)) {
+        pts += d.id === 'endless' ? 52 : 30;
+        reasons.push({ type: 'plus', text: '+ Muy útil cuando el internet es lento o falta' });
+      } else if (a.netBackup === 'safe_copy' && ['opensuse', 'mxlinux', 'bazzite', 'garuda', 'mint-cinnamon'].includes(d.id)) {
+        pts += d.id === 'opensuse' || d.id === 'mxlinux' ? 32 : 20;
+        reasons.push({ type: 'plus', text: '+ Excelentes copias automáticas de seguridad' });
+      }
+      // Respuestas de ramificación inteligente: día a día y perfil Linux avanzado
+      const dp = Array.isArray(a.dailyPrefs) ? a.dailyPrefs : [];
+      if (dp.includes('classic_menu') && ['q4os', 'ubuntu-mate', 'xubuntu', 'mxlinux', 'mint-xfce'].includes(d.id)) {
+        pts += 26; reasons.push({ type: 'plus', text: '+ Menú clásico familiar' });
+      }
+      if (dp.includes('custom_look') && ['kubuntu', 'kde-neon', 'biglinux'].includes(d.id)) {
+        pts += 28; reasons.push({ type: 'plus', text: '+ Muy fácil de personalizar a tu gusto' });
+      }
+      if (dp.includes('never_change') && ['debian', 'lmde', 'mageia', 'mint-cinnamon'].includes(d.id)) {
+        pts += 28; reasons.push({ type: 'plus', text: '+ Estabilidad tranquila durante años' });
+      }
+      if (dp.includes('preloaded') && ['emmabuntus', 'ubuntu-studio', 'biglinux', 'edubuntu'].includes(d.id)) {
+        pts += 28; reasons.push({ type: 'plus', text: '+ Muchos programas listos desde el inicio' });
+      }
+      if (dp.includes('central_panel') && ['mxlinux', 'mageia', 'opensuse'].includes(d.id)) {
+        pts += 32; reasons.push({ type: 'plus', text: '+ Panel central con ajustes por clics' });
+      }
+      if (dp.includes('max_speed') && ['cachyos', 'nobara', 'garuda', 'pikaos', 'manjaro'].includes(d.id)) {
+        pts += 30; reasons.push({ type: 'plus', text: '+ Enfocada en máxima rapidez' });
+      }
+      const lfMap = {
+        arch_diy: ['archlinux', 'endeavouros'],
+        no_systemd: ['artix', 'devuan'],
+        minimal_wm: ['archcraft', 'voidlinux'],
+        reproducible: ['nixos'],
+        compile: ['gentoo'],
+        tiny_server: ['alpine', 'tinycore'],
+        bsd_other: ['freebsd'],
+        sec_lab: ['parrot'],
+        win_mac_exp: ['libernt', 'xnulinux', 'pearos', 'vailuxos']
+      };
+      if (a.linuxFocus && lfMap[a.linuxFocus] && lfMap[a.linuxFocus].includes(d.id)) {
+        pts += 85; reasons.push({ type: 'plus', text: '+ Coincide con lo que quieres explorar en Linux' });
+      }
       if (a.hwOld32 || a.arch === 'i386') {
-        if (['q4os', 'antix', 'puppy'].includes(d.id)) {
+        if (['q4os', 'antix', 'puppy', 'sparkylinux', 'bodhi', 'tinycore'].includes(d.id)) {
           pts += 90;
           reasons.push({ type: 'plus', text: '+ Compatible con PC muy antigua / 32 bits' });
         } else {
@@ -6743,9 +7547,12 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     }
 
     function mapDistroToFamily(distroId) {
-      if (['bazzite', 'nobara'].includes(distroId)) return 'rpm';
-      if (['pearos', 'endeavouros', 'cachyos'].includes(distroId)) return 'arch';
+      if (['bazzite', 'nobara', 'fedora', 'sugar', 'mageia'].includes(distroId)) return 'rpm';
+      if (['pearos', 'endeavouros', 'cachyos', 'archlinux', 'manjaro', 'garuda', 'biglinux', 'artix', 'archcraft'].includes(distroId)) return 'arch';
       if (distroId === 'opensuse') return 'suse';
+      if (distroId === 'alpine') return 'alpine';
+      if (distroId === 'voidlinux') return 'void';
+      if (distroId === 'nixos') return 'nixos';
       if (distroId === 'freebsd') return 'freebsd';
       if (distroId === 'xnulinux') return 'xnulinux';
       if (distroId === 'libernt') return 'libernt';
@@ -6783,16 +7590,21 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         modeLabel = 'Dual Boot recomendado (conservar Windows)';
         modeClass = 'strategy-warn';
         modeReason = `Marcaste ${hardBlockers.length} bloqueo(s) real(es) (${hardBlockers.map(b => BLOCKER_META[b].label).join(', ')}). Mejor no borres Windows todavía.`;
-      } else if (answers.riskLevel === 'clean_install' && !hasPropRisk) {
-        mode = 'clean_install';
-        modeLabel = 'Reemplazo limpio en un solo paso';
-        modeClass = '';
-        modeReason = 'Elegiste PC lenta sin datos críticos y sin bloqueos reales: instalar limpio aprovecha todo el disco.';
-      } else if (answers.riskLevel === 'dual_boot' || hasPropRisk) {
+      } else if (answers.privacyUsb === 'usb_pocket' || answers.privacyUsb === 'private_tor') {
+        mode = 'try_safe';
+        modeLabel = 'Usar desde memoria USB (sin tocar el disco)';
+        modeClass = 'strategy-safe';
+        modeReason = 'Como elegiste portabilidad o privacidad máxima, lo ideal es arrancarlo desde USB sin modificar tu disco duro.';
+      } else if (hasPropRisk) {
         mode = 'dual_boot';
         modeLabel = 'Dual Boot recomendado (conserva Windows)';
         modeClass = 'strategy-warn';
-        modeReason = 'Tienes dudas o usas programas de Windows: mantener ambos sistemas reduce el riesgo a cero.';
+        modeReason = 'Usas programas de Windows: mantener ambos sistemas en el arranque evita quedarte sin trabajar.';
+      } else if (answers.pc === 'old' && !hasPropRisk) {
+        mode = 'clean_install';
+        modeLabel = 'Reemplazo limpio recomendado (PC antigua)';
+        modeClass = '';
+        modeReason = 'Tu equipo es antiguo y no marcaste bloqueos reales de Windows: instalar limpio libera todo el rendimiento.';
       }
 
       // BIOS / Secure Boot rules
@@ -6800,7 +7612,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       let biosText = 'Crea tu USB con Ventoy/Rufus en modo UEFI. Si el instalador no arranca o el Wi-Fi/NVIDIA no carga, desactiva Secure Boot temporalmente.';
       if (hasFortnite) {
         biosTitle = 'Secure Boot + TPM 2.0 ACTIVOS (Fortnite beta)';
-        biosText = 'Fortnite EAC v2 beta exige mantener <strong>Secure Boot</strong> y <strong>TPM 2.0</strong> activados en BIOS, además de kernel y drivers firmados.';
+        biosText = 'Fortnite EAC v2 beta exige mantener <strong>Secure Boot</strong> y <strong>TPM 2.0</strong> activados en el menú de encendido. La mayoría de los equipos desde <strong>2016</strong> (y todos los hechos para Windows 11 desde <strong>2021</strong>) ya lo incluyen integrado como <em>AMD fTPM</em> o <em>Intel PTT</em> (no hace falta chip aparte).';
       } else if (top && top.id === 'linuxlite') {
         biosTitle = 'Desactivar Secure Boot (Linux Lite)';
         biosText = '<strong>Linux Lite</strong> requiere entrar a la BIOS y <strong>desactivar Secure Boot</strong> antes de iniciar la USB instaladora.';
@@ -6817,20 +7629,37 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (answers.env === 'business') {
         profileNotes.push('<strong>Oficina / negocio:</strong> activamos firewall (<strong>UFW</strong>), gestor de contraseñas (<strong>Bitwarden / KeePassXC</strong>) y <strong>OnlyOffice</strong> compatible con .docx / .xlsx.');
       }
-      if (answers.privacyPref || (top && top.id === 'tails')) {
+      const _lsS = Array.isArray(answers.lifestyles) ? answers.lifestyles : [];
+      const _pfS = Array.isArray(answers.professions) ? answers.professions : [];
+      if (answers.privacyPref || _lsS.includes('travel') || (top && top.id === 'tails')) {
         profileNotes.push('<strong>Privacidad alta / viajes:</strong> sugiere usar <strong>Tails en USB</strong>, VPN (<strong>ProtonVPN / Mullvad</strong>) y cifrado de disco completo (<strong>LUKS</strong>).');
+      }
+      if (_lsS.includes('remote')) {
+        profileNotes.push('<strong>Trabajo remoto:</strong> activamos firewall (<strong>UFW</strong>), VPN y gestor de contraseñas para proteger tus sesiones en redes Wi-Fi externas.');
+      }
+      if (_pfS.includes('health') || _pfS.includes('accounting') || _pfS.includes('retail')) {
+        profileNotes.push('<strong>Salud / contabilidad / comercio:</strong> priorizamos <strong>OnlyOffice</strong> (.docx/.xlsx), <strong>Bitwarden/KeePassXC</strong> y <strong>GnuCash</strong> si marcas contabilidad.');
+      }
+      if (_pfS.includes('music')) {
+        profileNotes.push('<strong>Audio / música:</strong> incluimos Audacity, Ardour, MuseScore y Easy Effects.');
+      }
+      if (_pfS.includes('eng')) {
+        profileNotes.push('<strong>Ingeniería / arquitectura:</strong> incluimos FreeCAD, LibreCAD, KiCad, Octave, QGIS y Sweet Home 3D.');
+      }
+      if (_pfS.includes('dev')) {
+        profileNotes.push('<strong>Programación / datos / IA:</strong> incluimos VS Code, Git, Python, Node.js, DBeaver y Podman.');
       }
 
       // Hardware auto-options summary
       const hwChips = [];
-      if (answers.hwLaptop) hwChips.push('🔋 TLP (Laptop)');
-      if (answers.hwDisk === 'ssd') hwChips.push('💾 fstrim (SSD)');
-      if (answers.hwDisk === 'hdd') hwChips.push('💿 preload + BFQ (HDD)');
-      if (isLowRamProfile()) hwChips.push('🧠 ZRAM + EarlyOOM');
-      if (answers.gpu === 'nvidia') hwChips.push('🖥️ Drivers NVIDIA');
-      if (answers.hwPrinter) hwChips.push('🖨️ CUPS / HPLIP + BT');
-      if (answers.env === 'business') hwChips.push('🛡️ Firewall UFW');
-      if (answers.env === 'school' || (answers.uses || []).includes('school')) hwChips.push('🛡️ Timeshift + Edubuntu');
+      if (answers.hwLaptop) hwChips.push('🔋 Ahorro de batería');
+      if (answers.hwDisk === 'ssd') hwChips.push('💾 Cuidado de disco rápido');
+      if (answers.hwDisk === 'hdd') hwChips.push('💿 Agilizar disco antiguo');
+      if (isLowRamProfile()) hwChips.push('🧠 Más fluidez con poca memoria');
+      if (answers.gpu === 'nvidia') hwChips.push('🖥️ Gráficos NVIDIA listos');
+      if (answers.hwPrinter) hwChips.push('🖨️ Impresora y Bluetooth');
+      if (answers.env === 'business') hwChips.push('🛡️ Protección de red activa');
+      if (answers.env === 'school' || (answers.uses || []).includes('school')) hwChips.push('🛡️ Copias seguras + educación');
 
       // Custom checklist
       const checklist = [];
@@ -6873,7 +7702,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         ids.add('onlyoffice');
         ids.add('remmina');
       }
-      if (answers.privacyPref || (top && top.id === 'tails')) {
+      if (answers.privacyPref || answers.privacyUsb === 'private_tor' || (top && top.id === 'tails')) {
         ids.add('protonvpn');
         ids.add('mullvad');
       }
@@ -6883,6 +7712,19 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (answers.hwPrinter) {
         ids.add('printers');
         ids.add('hp_hplip');
+      }
+      const _pf = Array.isArray(answers.professions) ? answers.professions : [];
+      const _ls = Array.isArray(answers.lifestyles) ? answers.lifestyles : [];
+      if (_pf.includes('music')) ['audacity', 'ardour', 'musescore', 'easyeffects'].forEach(x => ids.add(x));
+      if (_pf.includes('eng')) ['freecad', 'librecad', 'kicad', 'octave', 'qgis', 'sweethome'].forEach(x => ids.add(x));
+      if (_pf.includes('dev')) ['vscode', 'git', 'python', 'nodejs', 'dbeaver', 'podman'].forEach(x => ids.add(x));
+      if (_pf.includes('health') || _pf.includes('accounting') || _pf.includes('retail')) {
+        ['onlyoffice', 'libreoffice', 'pdfarranger', 'thunderbird', 'bitwarden', 'keepassxc'].forEach(x => ids.add(x));
+      }
+      if (_pf.includes('accounting')) ids.add('gnucash');
+      if (_ls.includes('travel') || _ls.includes('remote')) {
+        ids.add('protonvpn');
+        ids.add('bitwarden');
       }
       if (answers.env === 'school' || uses.includes('school') || (answers.eduLevels && answers.eduLevels.length)) {
         ids.add('libreoffice');
@@ -6940,8 +7782,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (answers.hwDisk === 'ssd') { setCb('scr-opt-fstrim', true); setCb('scr-opt-hdd', false); }
       if (answers.hwDisk === 'hdd') { setCb('scr-opt-hdd', true); setCb('scr-opt-fstrim', false); }
       if (isLowRamProfile()) setCb('scr-opt-zram', true);
-      if (isSchool) setCb('scr-opt-snapshot', true);
-      if (answers.env === 'business') setCb('scr-opt-ufw', true);
+      if (isSchool || answers.netBackup === 'safe_copy') setCb('scr-opt-snapshot', true);
+      if (answers.env === 'business' || (answers.lifestyles || []).includes('remote') || (answers.lifestyles || []).includes('travel')) setCb('scr-opt-ufw', true);
 
       const strategy = buildMigrationStrategy(top);
       window.__currentScriptFilename = strategy.scriptFilename;
@@ -6967,7 +7809,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       DISTROS.forEach(d => {
         const meta = RULE_MATRIX[d.id] || { tags: [], blocks: d.experimental ? ['experimental'] : [] };
         const blockReasons = [];
-        if (nogoRules.experimental && (d.experimental || meta.blocks.includes('experimental'))) {
+        if (nogoRules.experimental && answers.origin !== 'linux' && d.id !== answers.tieBreak && (d.experimental || meta.blocks.includes('experimental'))) {
           blockReasons.push('Oculta porque marcaste “Descartar pruebas o experimentos” (son sistemas avanzados o no recomendados para empezar)');
         }
         if (nogoRules.noNvidia && meta.blocks.includes('noNvidia')) {
@@ -7026,7 +7868,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           </div>
           <div class="strategy-grid">
             <div class="strategy-box">
-              <strong>🔐 BIOS / Secure Boot</strong><br />
+              <strong>🔐 Menú de encendido (BIOS / Secure Boot)</strong><br />
               <span style="font-weight:700;">${escapeHtml(strategy.biosTitle)}</span><br />
               ${strategy.biosText}
             </div>
@@ -7520,6 +8362,9 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     document.getElementById('btn-next').addEventListener('click', () => {
       clearTimeout(window.__autoAdvanceTimer);
       const curKey = SIMPLE_STEPS[step]?.key;
+      if (curKey === 'style' && answers.origin !== 'linux' && answers.style !== 'learn_deep') {
+        answers.linuxFocus = '';
+      }
       if (curKey === 'origin_pc') {
         if (!answers.origin) answers.origin = 'windows';
         if (!answers.pc) answers.pc = 'normal';
@@ -8779,7 +9624,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       step = 0;
       showWizardBody(true);
       renderQuestion();
-      showToast('Responde estos 4 pasos para la otra PC');
+      showToast('Responde estas preguntas sencillas para la otra PC');
     });
 
     // 5C. Generador de comandos de post-instalación
@@ -8900,7 +9745,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       // Inteligencia Artificial, LLMs y control de PC
       { id: 'alpaca', group: 'ai', name: 'Alpaca (ChatGPT local para Ollama)', apt: '', flatpak: 'com.jeffser.Alpaca', checked: false },
       { id: 'ollama', group: 'ai', name: 'Ollama (motor LLM local: Llama/Qwen/Gemma)', apt: '', flatpak: '', customCmd: 'curl -fsSL https://ollama.com/install.sh | sh', checked: false },
-      { id: 'openinterpreter', group: 'ai', name: 'Open Interpreter (agente IA para controlar PC)', apt: '', flatpak: '', customCmd: 'pip3 install --user open-interpreter', checked: false },
+      { id: 'openinterpreter', group: 'ai', name: 'Open Interpreter (agente visual para controlar PC)', apt: '', flatpak: '', customCmd: 'if command -v apt >/dev/null 2>&1; then curl -fsSL https://openinterpreter.com/download/linux/deb -o Interpreter-linux-amd64.deb && sudo apt install -y ./Interpreter-linux-amd64.deb && rm -f Interpreter-linux-amd64.deb; else curl -fsSL https://openinterpreter.com/download/linux/appimage -o Interpreter-latest.AppImage && chmod +x Interpreter-latest.AppImage; fi', checked: false },
 
       // Arquitectura, SIG, finanzas, salud y música
       { id: 'qgis', group: 'pro', name: 'QGIS (ArcGIS / mapas y topografía)', apt: 'qgis', flatpak: 'org.qgis.qgis', checked: false },
@@ -9170,7 +10015,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       { name: 'Claude (Anthropic)', cat: 'oficina', status: 'web', label: 'Web oficial / CLI', note: 'Interfaz web completa en navegador; para programación también existe Claude Code en terminal.', url: 'https://claude.ai/', urlText: 'Abrir Claude' },
       { name: 'Ollama + Alpaca (LLMs locales)', cat: 'oficina', status: 'native', label: 'Nativo oficial', note: 'Corre Llama, Qwen, Gemma o Mistral 100% offline en tu PC con interfaz gráfica (Alpaca en Flathub) o LM Studio / Jan.', url: 'https://ollama.com/', urlText: 'Ollama' },
       { name: 'LM Studio / Jan (IA local GUI)', cat: 'oficina', status: 'native', label: 'AppImage / Nativo', note: 'Alternativas gráficas locales y privadas estilo ChatGPT con soporte oficial en Linux.', url: 'https://lmstudio.ai/', urlText: 'LM Studio' },
-      { name: 'Open Interpreter (IA para controlar la PC)', cat: 'oficina', status: 'native', label: 'CLI Python nativo', note: 'Agente open-source que ejecuta comandos y automatiza tareas en Linux desde la terminal (requiere revisar antes de ejecutar).', url: 'https://github.com/OpenInterpreter/open-interpreter', urlText: 'GitHub' },
+      { name: 'Open Interpreter (agente visual IA para la PC)', cat: 'oficina', status: 'native', label: 'App visual (.deb / AppImage) o pipx', note: 'Agente visual oficial para escritorio (.deb en Debian/Ubuntu o .AppImage en otras distros) que automatiza tareas en Linux. Para modo terminal usa pipx install open-interpreter (seguro, sin romper Python del sistema).', url: 'https://www.openinterpreter.com/es/download/linux', urlText: 'Descargar' },
       { name: 'Logitech G Hub / Razer Synapse (RGB)', cat: 'juegos', status: 'native', label: 'Alternativas libres', note: 'Usa Piper (ratones Logitech), Solaar (receptores Unifying/Bolt) y OpenRGB (iluminación RGB multi-marca).', url: 'https://openrgb.org/', urlText: 'OpenRGB' },
       { name: 'Tabletas Wacom / Huion / XP-Pen', cat: 'diseno', status: 'native', label: 'Nativo / OpenTabletDriver', note: 'Muchas Wacom funcionan directo al conectar; para Huion/XP-Pen o ajustes finos instala OpenTabletDriver.', url: 'https://opentabletdriver.net/', urlText: 'OpenTabletDriver' },
       { name: 'Mandos Xbox / PlayStation / 8BitDo', cat: 'juegos', status: 'native', label: 'Plug & play en Linux', note: 'Funcionan directo por USB o Bluetooth en Steam (Proton y mandos modernos soportados de fábrica).', url: 'https://store.steampowered.com/about/', urlText: 'Steam' },
@@ -10017,10 +10862,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
 
       if (family !== 'libernt') {
-        lines.push('# Limpieza final: eliminar paquetes huérfanos y caché obsoleta (autoremove / autopurge / autoclean)');
+        lines.push('# Limpieza final: eliminar paquetes huérfanos y caché obsoleta (autoremove --purge / autoclean)');
         lines.push('echo "==> Limpiando paquetes sobrantes y caché..."');
         if (family === 'deb' || family === 'xnulinux') {
-          lines.push('sudo apt autoremove -y && sudo apt autopurge -y && sudo apt autoclean -y');
+          lines.push('sudo apt autoremove --purge -y && sudo apt autoclean -y');
         } else if (family === 'rpm') {
           lines.push('sudo dnf autoremove -y && sudo dnf clean packages -y');
         } else if (family === 'arch') {
@@ -10142,7 +10987,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (doFstrim) directCmds.push('sudo systemctl enable --now fstrim.timer');
       if (family !== 'libernt') {
         if (family === 'deb' || family === 'xnulinux') {
-          directCmds.push('sudo apt autoremove -y && sudo apt autopurge -y && sudo apt autoclean -y');
+          directCmds.push('sudo apt autoremove --purge -y && sudo apt autoclean -y');
         } else if (family === 'rpm') {
           directCmds.push('sudo dnf autoremove -y && sudo dnf clean packages -y');
         } else if (family === 'arch') {
@@ -10877,29 +11722,95 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         { id: 'LVW32Q569tA', label: '7 días usando solo Linux Mint (Mazthertutoriales)' },
         { id: 'ek11Jn48x8A', label: 'Dual Boot Linux Mint sin formatear (Mazthertutoriales)' },
         { id: 'GdS7c5YXox8', label: 'Windows 11 vs Linux Mint (Mazthertutoriales)' },
-        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' },
+        { id: 'c0XIUkff0YE', label: 'Instalar Linux Mint paso a paso (Locos por Linux)' },
+        { id: '23cIo-E3YYc', label: 'Linux Mint 27 · Más Cinnamon (Locos por Linux)' }
       ],
-      'mint-xfce': { id: 'ek11Jn48x8A', label: 'Dual Boot Linux Mint Cinnamon/XFCE/MATE (Mazthertutoriales)', playlist: false },
+      'mint-xfce': [
+        { id: 'ek11Jn48x8A', label: 'Dual Boot Linux Mint Cinnamon/XFCE/MATE (Mazthertutoriales)' },
+        { id: 'G6EDRJdBeDI', label: 'Linux Mint 27 Xfce ligera (Locos por Linux)' }
+      ],
       'ubuntu-lts': [
         { id: 'VPNegd_biQc', label: 'Ep. 38 · Ubuntu LTS y Linux Mint (Sec2john)' },
         { id: 'GlvBU7bzlQo', label: 'Ep. 34 · Ubuntu (Sec2john)' },
         { id: '3Z6wGknAmP0', label: 'Ep. 51 · Ubuntu y diseño (Sec2john)' },
         { id: 'MQzydE54Gjk', label: 'Análisis de Ubuntu Linux (Mazthertutoriales)' },
         { id: 'FHDdoZMWjBU', label: 'Consumo de RAM en Ubuntu 26.04 LTS (Mazthertutoriales)' },
-        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' },
+        { id: 'W48qc0dcEb8', label: 'Ubuntu 22.10 Kinetic Kudu (Locos por Linux)' },
+        { id: 'LpLPNkeR7KU', label: 'Ubuntu 23.04 Lunar Lobster (Locos por Linux)' }
+      ],
+      'ubuntu-budgie': { id: 'T_mdulya4l0', label: 'Ubuntu Budgie 22.04 LTS (Locos por Linux)', playlist: false },
+      'kubuntu':       { id: 'jsflah4TcPQ', label: 'Kubuntu 22.10 · Novedades (Locos por Linux)', playlist: false },
+      'ubuntu-studio': [
+        { id: 'jwiB8FD6B2M', label: 'Ubuntu Studio 22.04 LTS (Locos por Linux)' },
+        { id: 't5dK_fIkt0A', label: 'Ubuntu Studio 20.04 (Locos por Linux)' }
       ],
       'zorin': [
         { id: '_wogcnxcREw', label: 'Ep. 79 · Zorin OS (Sec2john)' },
         { id: 'XKW36o-SKjY', label: 'Zorin OS al estilo Windows (Mazthertutoriales)' },
-        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' },
+        { id: '6J9TOu2a5OA', label: 'Zorin 18 ¿mejor reemplazo a Windows? (Locos por Linux)' },
+        { id: 'orzx_D6cRBU', label: 'Zorin OS Lite 18.1 (Locos por Linux)' }
       ],
       'elementary':    { id: 'ZWIHt7DlicA', label: 'Ventanilla de Linux 30 (elementary OS)', playlist: false },
+      'sugar':         { id: 'G5dpu364vrE', label: 'Short · Sugar, Edubuntu, Endless y Raspberry Pi', playlist: false },
+      'edubuntu':      { id: 'G5dpu364vrE', label: 'Short · Sugar, Edubuntu, Endless y Raspberry Pi', playlist: false },
+      'endless':       { id: 'G5dpu364vrE', label: 'Short · Sugar, Edubuntu, Endless y Raspberry Pi', playlist: false },
+      'raspberrypi':   { id: 'G5dpu364vrE', label: 'Short · Sugar, Edubuntu, Endless y Raspberry Pi', playlist: false },
+      'mxlinux': [
+        { id: 'h8c0ECtWBE8', label: 'MX Linux 25 con SysV init (Locos por Linux)' },
+        { id: 'N9p0jYUuv3E', label: 'MX Linux 25 Infinity · KDE Plasma 6 (Locos por Linux)' },
+        { id: 'gdRo15kV2rs', label: 'MX Linux con Xfce 4.20 (Locos por Linux)' }
+      ],
+      'garuda': [
+        { id: 'ByC9cyn1Fes', label: 'Ep. 55 · Garuda / Nobara / Bazzite (Sec2john)' },
+        { id: 'nUXHymiBa4w', label: 'Garuda Dragonized KDE Plasma (Locos por Linux)' },
+        { id: '5vyro7MHCLk', label: 'Garuda Linux Mokka (Locos por Linux)' }
+      ],
+      'lmde': [
+        { id: 'pZDWZycLcIo', label: 'LMDE 7 Gigi (Locos por Linux)' },
+        { id: '4Dt6HjKZnFA', label: 'LMDE 6 MATE (Locos por Linux)' },
+        { id: 'j7qKz2NoiYw', label: 'LMDE 6 Xfce (Locos por Linux)' }
+      ],
+      'ubuntu-mate':   { id: '6Gzk0oLUQ2o', label: 'Ubuntu MATE 22.10 · Novedades (Locos por Linux)', playlist: false },
+      'biglinux': [
+        { id: 'meWZVq7Uhw8', label: 'Todo lo bueno de BigLinux (Locos por Linux)' },
+        { id: 'rx04AQwTtYY', label: 'Entrevista con creadores de BigLinux (Locos por Linux)' }
+      ],
+      'emmabuntus':    { id: 'woSaV63MdMg', label: 'Emmabuntüs 6 Debian (Locos por Linux)', playlist: false },
+      'sparkylinux': [
+        { id: 'lmeBcur_Bhc', label: 'SparkyLinux 8.4 · 32 bits (Locos por Linux)' },
+        { id: 's-TCqXTM1ns', label: 'SparkyLinux 8.1 LXQt (Locos por Linux)' }
+      ],
+      'peppermint': [
+        { id: 'zXLQeTPFe8g', label: 'Peppermint OS · Debian 13 Trixie (Locos por Linux)' },
+        { id: 'pEm-v7u9j6A', label: 'Peppermint OS · Debian + Xfce (Locos por Linux)' }
+      ],
+      'bodhi':         { id: 'rplj6aIuxBY', label: 'Bodhi Linux 7.0 · Ubuntu ligero (Locos por Linux)', playlist: false },
+      'slax':          { id: '-7vtcrr_wEs', label: 'Slax 2026.11 · Distro de bolsillo (Locos por Linux)', playlist: false },
+      'tinycore': [
+        { id: 'vK7Um8Bmk3k', label: '¿Tiny Core es realmente útil? (Locos por Linux)' },
+        { id: 'hY0u_9QNZo8', label: '¿Cuál es la distro más ligera? (Locos por Linux)' }
+      ],
+      'devuan': [
+        { id: 'IkZK84ZApt4', label: 'Instalar Devuan paso a paso (Locos por Linux)' },
+        { id: 'OlF8olJz5pw', label: 'Devuan 6 Excalibur sin systemd (Locos por Linux)' }
+      ],
+      'artix':         { id: 'eCDl_sn1QeU', label: 'Artix Linux · Arch sin systemd (Locos por Linux)', playlist: false },
+      'archcraft':     { id: 'Podklb33CRo', label: 'Archcraft (Locos por Linux)', playlist: false },
+      'mageia': [
+        { id: 'W0Zg3jgOFFs', label: 'Mageia 10 · Review (Locos por Linux)' },
+        { id: 'U76XSS1aU5s', label: 'Mageia 9 KDE Plasma (Locos por Linux)' }
+      ],
+      'alpine':        { id: '8jCpRGJAba4', label: 'Alpine Linux sin GNU (Locos por Linux)', playlist: false },
       'lubuntu':       { id: '5GS3JmJnOeY', label: 'Ventanilla de Linux 40 (Lubuntu / equipos modestos)', playlist: false },
       'popos': [
         { id: 'NTlHIgnnOM8', label: 'Ep. 83 · Pop!_OS (Sec2john)' },
         { id: 'xHs4Gxf3CGU', label: 'Ep. 74 · Gaming en Pop!_OS / Bazzite (Sec2john)' },
         { id: 'b-Suq-PEEl4', label: 'Ep. 46 · Comparativa distros (Sec2john)' },
-        { id: '24HFk9ARWog', label: 'Pop!_OS Gaming vs Bazzite (Mazthertutoriales)' }
+        { id: '24HFk9ARWog', label: 'Pop!_OS Gaming vs Bazzite (Mazthertutoriales)' },
+        { id: '-JtAwXkxvfg', label: 'Pop!_OS 24.04 escritorio COSMIC (Locos por Linux)' }
       ],
       'nobara': [
         { id: 'M30prM7l9VY', label: 'Ep. 77 · Nobara Project (Sec2john)' },
@@ -10930,7 +11841,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       ],
       'debian': [
         { id: 'Xf3Fs-K8iNI', label: 'Ep. 57 · Debian (Sec2john)' },
-        { id: 'YloozbuiV_4', label: 'Debian 7 días en laptop modesta (Mazthertutoriales)' }
+        { id: 'YloozbuiV_4', label: 'Debian 7 días en laptop modesta (Mazthertutoriales)' },
+        { id: 'mpHBijrD2CY', label: 'Instalar Debian 13 paso a paso (Locos por Linux)' }
       ],
       'cachyos': [
         { id: '6t-oC4r3afQ', label: 'Ep. 84 · CachyOS y Arch Linux (Sec2john)' },
@@ -10939,13 +11851,17 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       ],
       'manjaro': [
         { id: '3Euf2IJ4FJk', label: 'Ep. 76 · Manjaro y AUR (Sec2john)' },
-        { id: 'b-Suq-PEEl4', label: 'Ep. 46 · Manjaro / Fedora / Arch (Sec2john)' }
+        { id: 'b-Suq-PEEl4', label: 'Ep. 46 · Manjaro / Fedora / Arch (Sec2john)' },
+        { id: 'FTFiJR9xehE', label: 'Manjaro Linux 26.1.0 (Locos por Linux)' },
+        { id: 'Pgj-yGANdn0', label: 'Manjaro Linux XFCE 4.20 (Locos por Linux)' },
+        { id: 'kpIdLjfjIhk', label: 'Comandos básicos de Manjaro / pacman (Locos por Linux)' }
       ],
       'pikaos':        { id: '-BIlU4a_66U', label: 'Ventanilla de Linux 89 (PikaOS)', playlist: false },
       'archlinux': [
         { id: 'l1cHTrFA_wQ', label: 'Ep. 37 · Arch Linux y Void Linux (Sec2john)' },
         { id: 'TvyGNM00EHk', label: 'Ep. 50 · Arch Linux (Sec2john)' },
-        { id: 'q6s_CYyApB8', label: 'Ep. 88 · Arch / Hyprland (Sec2john)' }
+        { id: 'q6s_CYyApB8', label: 'Ep. 88 · Arch / Hyprland (Sec2john)' },
+        { id: 'lGFQGtlqN9c', label: 'Instalar Arch Linux más fácil que nunca (Locos por Linux)' }
       ],
       'nixos':         { id: 'YZHVlh66X2o', label: 'Ventanilla de Linux 48 (NixOS)', playlist: false },
       'voidlinux': [
@@ -10954,11 +11870,14 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       ],
       'gentoo': [
         { id: 'IM36LSMQpcM', label: 'Ep. 68 · Gentoo Linux (Sec2john)' },
-        { id: 'uj6WRi5kuck', label: 'Ep. 23 · Gentoo Linux (Sec2john)' }
+        { id: 'uj6WRi5kuck', label: 'Ep. 23 · Gentoo Linux (Sec2john)' },
+        { id: 'NmJidwh1xyM', label: 'Calculate Linux basada en Gentoo (Locos por Linux)' }
       ],
       'antix': [
         { id: '5GS3JmJnOeY', label: 'Ep. 40 · antiX / Lubuntu / Xubuntu (Sec2john)' },
-        { id: 'E79OXAzmGLw', label: 'antiX en laptops viejas — 92 MB RAM (Mazthertutoriales)' }
+        { id: 'E79OXAzmGLw', label: 'antiX en laptops viejas — 92 MB RAM (Mazthertutoriales)' },
+        { id: 'tzH5DifdnUo', label: 'antiX 26 súper ligero · Debian 13 (Locos por Linux)' },
+        { id: 'h3vp4MJkC54', label: 'antiX Linux 26.1 (Locos por Linux)' }
       ],
       'xubuntu': [
         { id: '5GS3JmJnOeY', label: 'Ep. 40 · Xubuntu / Lubuntu / antiX (Sec2john)' },
@@ -10968,7 +11887,12 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       'xnulinux':      { id: 'KD48ahPWSJw', label: 'Video de XNULinux', playlist: false },
       'libernt':       { id: 'lq5zKhv_-H8', label: 'Video de LiberNT', playlist: false },
       'freebsd':       { id: '7skE_RxvOTI', label: 'Video de FreeBSD', playlist: false },
-      'puppy':         { id: 'LX17N8v6cL8', label: 'Video de Puppy Linux', playlist: false },
+      'puppy': [
+        { id: 'LX17N8v6cL8', label: 'Video de Puppy Linux' },
+        { id: '3iT70olobxM', label: 'Puppy Linux base Debian (Locos por Linux)' },
+        { id: 'i5-hnNAn4K4', label: 'Puppy Linux Debian 13 y 32 bit (Locos por Linux)' },
+        { id: 'wcg5L6VXKQ8', label: '¿Vale la pena instalar Puppy Linux? (Locos por Linux)' }
+      ],
       'parrot':        { id: '6OmOBd9I-9U', label: 'Video de Parrot OS', playlist: false },
       'vailuxos':      { id: 'UlywzOyHlQY', label: 'Video de VailuxOS', playlist: false },
       'kde-neon':      { id: 'uuIE1RGBnak', label: 'Video de KDE neon', playlist: false },
@@ -10979,8 +11903,16 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       'pearos':        { id: 'Ugs4YWclWqA', label: 'Video de pearOS', playlist: false },
       'fydeos':        { id: 'dSAvHwfFBJA', label: 'Video de FydeOS', playlist: false },
       'anduinos':      { id: '8V3nJwR2yHg', label: 'AnduinOS (Mazthertutoriales)', playlist: false },
-      'q4os':          { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS', playlist: false },
-      'linuxlite':     { id: 'oS_-joFacZo', label: 'Linux Lite 6.0: rápido y ligero para dejar Windows (Mazthertutoriales)', playlist: false }
+      'q4os': [
+        { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS' },
+        { id: 'aSDFLrctLKc', label: 'Q4OS 6.1 Andromeda · Debian 13 (Locos por Linux)' },
+        { id: 'xZgnbt7hJIk', label: 'Q4OS: alternativa a Windows (Locos por Linux)' }
+      ],
+      'linuxlite': [
+        { id: 'oS_-joFacZo', label: 'Linux Lite 6.0: rápido y ligero para dejar Windows (Mazthertutoriales)' },
+        { id: 'rY_ewL_Tf1M', label: 'Linux Lite 8 (Locos por Linux)' },
+        { id: 'gSEmDYwpXC4', label: 'Linux Lite 8 RC1 (Locos por Linux)' }
+      ]
     };
 
    function openDistroVideoModal(distroId, distroName) {
@@ -11159,7 +12091,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       document.getElementById('btn-fb-copy')?.addEventListener('click', () => {
         const type = document.getElementById('fb-type')?.value || 'Reporte';
         const body = (document.getElementById('fb-text')?.value || '').trim();
-        const text = `[Cambia a Linux] ${type}\n${body || '(Describe aquí tu sugerencia o error)'}`;
+        const text = `[Migra Linux] ${type}\n${body || '(Describe aquí tu sugerencia o error)'}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(() => showToast('Reporte copiado al portapapeles')).catch(() => fallbackCopy(text));
         } else { fallbackCopy(text); }
