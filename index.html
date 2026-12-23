@@ -722,6 +722,12 @@
     }
     a.ext-link:hover { text-decoration: underline; }
 
+    @media (max-width: 480px) {
+      .dock { padding: 6px 6px !important; gap: 2px !important; max-width: calc(100vw - 12px) !important; }
+      .dock-btn { padding: 6px 7px !important; font-size: 10.5px !important; min-width: 0 !important; flex: 1 1 0; }
+      .dock-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-size: 10px !important; }
+      .dock-btn svg { width: 18px !important; height: 18px !important; }
+    }
     @media (max-width: 640px) {
       .window-content { padding: 15px; }
       .hero-banner { padding: 18px 16px; }
@@ -1408,13 +1414,16 @@
     body[data-theme="dark"] .btn-secondary { background: #32323D; color: #F3F4F6; }
     body[data-theme="dark"] .btn-secondary:hover { background: #3F3F4C; }
 
-    /* === Tipografía base inspirada en GNOME / Ubuntu (Híbrido y Oscuro) === */
+    /* === Tipografía Ubuntu + iconografía Adwaita para Híbrido (light) y Oscuro (dark) === */
     body, body[data-theme="light"], body[data-theme="dark"] {
+      --font: 'Ubuntu', 'Inter', system-ui, -apple-system, sans-serif;
       --font-ui: 'Ubuntu', 'Inter', system-ui, -apple-system, sans-serif;
-      font-family: var(--font-ui);
+      font-family: var(--font);
     }
-    body button, body input, body select, body textarea {
-      font-family: var(--font-ui);
+    body button, body input, body select, body textarea,
+    .live-modal, .live-modal button, .live-modal input, .live-modal select, .live-modal textarea,
+    .win-start-menu, .win-start-menu input, .win-start-menu button {
+      font-family: var(--font);
     }
     .dock-ico svg {
       width: 18px;
@@ -1422,8 +1431,240 @@
       display: block;
     }
 
+    /* === Posición y estilo auténtico de botones de ventana (Minimizar · Maximizar · Cerrar) === */
+    /* Híbrido (light) y Oscuro (dark): GNOME / Ubuntu Adwaita — derecha, orden − □ × */
+    body[data-theme="light"] .window-titlebar,
+    body[data-theme="dark"] .window-titlebar {
+      display: flex;
+      align-items: center;
+    }
+    body[data-theme="light"] .window-title,
+    body[data-theme="dark"] .window-title {
+      order: 1;
+      text-align: left;
+      padding-left: 4px;
+    }
+    body[data-theme="light"] .titlebar-right,
+    body[data-theme="dark"] .titlebar-right {
+      order: 2;
+      margin-left: auto;
+      margin-right: 10px;
+    }
+    body[data-theme="light"] .traffic-lights,
+    body[data-theme="dark"] .traffic-lights {
+      order: 3;
+      margin-left: 0;
+      gap: 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+    body[data-theme="light"] .traffic-lights .dot,
+    body[data-theme="dark"] .traffic-lights .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.08);
+      border: 0;
+      color: #2E3436;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    body[data-theme="dark"] .traffic-lights .dot {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+    body[data-theme="light"] .traffic-lights .dot:hover {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    body[data-theme="dark"] .traffic-lights .dot:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    body[data-theme="light"] .traffic-lights .dot:active,
+    body[data-theme="dark"] .traffic-lights .dot:active {
+      transform: scale(0.92);
+    }
+    body[data-theme="light"] .traffic-lights .dot-r::after,
+    body[data-theme="dark"] .traffic-lights .dot-r::after { content: '−'; font-size: 13px; }
+    body[data-theme="light"] .traffic-lights .dot-y::after,
+    body[data-theme="dark"] .traffic-lights .dot-y::after { content: '□'; font-size: 11px; }
+    body[data-theme="light"] .traffic-lights .dot-g::after,
+    body[data-theme="dark"] .traffic-lights .dot-g::after { content: '×'; font-size: 15px; }
+
+    /* macOS: semáforo a la izquierda (× − +) y botón cerrar a la izquierda en ventanas emergentes */
+    body[data-theme="macos"] .live-modal-head {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    body[data-theme="macos"] .live-modal-head > div {
+      flex: 1;
+    }
+
+    /* Botón cerrar estilo Adwaita (Híbrido & Oscuro) */
+    .live-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.08);
+      color: #2E3436;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+    .live-close-btn:hover { background: rgba(0, 0, 0, 0.14); }
+    .live-close-btn:active { transform: scale(0.94); }
+    .live-modal-head {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .live-modal {
+      background: #FAFAFA;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 16px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
+      color: var(--ink);
+    }
+    .live-modal .cmd-box {
+      border-radius: 10px;
+    }
+    .live-modal-backdrop {
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Tema Oscuro — Adwaita Dark + tipografía Ubuntu */
+    body[data-theme="dark"] .live-modal {
+      background: #242424 !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+      color: #FFFFFF !important;
+    }
+    body[data-theme="dark"] .live-modal-head {
+      border-bottom-color: rgba(255, 255, 255, 0.09);
+    }
+    body[data-theme="dark"] .live-modal-head h3 { color: #FFFFFF; }
+    body[data-theme="dark"] .live-modal-head p { color: #C0BFBC; }
+    body[data-theme="dark"] .live-close-btn {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+    body[data-theme="dark"] .live-close-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    body[data-theme="dark"] .live-status-grid th,
+    body[data-theme="dark"] .live-status-grid td {
+      border-bottom-color: rgba(255, 255, 255, 0.10);
+      color: #DEDDDA;
+    }
+    body[data-theme="dark"] .live-status-grid th {
+      background: #303030;
+      color: #F6F5F4;
+    }
+    body[data-theme="dark"] .live-custom-box,
+    body[data-theme="dark"] #video-modal-install-guide {
+      background: #303030 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      color: #DEDDDA !important;
+    }
+    body[data-theme="dark"] .live-custom-row input,
+    body[data-theme="dark"] .live-modal input[type="text"],
+    body[data-theme="dark"] .live-modal input[type="url"],
+    body[data-theme="dark"] .live-modal select,
+    body[data-theme="dark"] .live-modal textarea {
+      background: #383838 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    body[data-theme="dark"] .gloss-card {
+      background: #303030 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      color: #DEDDDA !important;
+    }
+    body[data-theme="dark"] .gloss-card strong { color: #FFFFFF !important; }
+    body[data-theme="dark"] .toast {
+      background: #303030;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Tema macOS — cristal translúcido + botón cerrar rojo estilo semáforo */
+    body[data-theme="macos"] .live-modal {
+      background: rgba(248, 249, 252, 0.90) !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22) !important;
+    }
+    body[data-theme="macos"] .live-modal-head {
+      border-bottom-color: rgba(0, 0, 0, 0.07);
+    }
+    body[data-theme="macos"] .live-close-btn {
+      width: 24px;
+      height: 24px;
+      background: #FF5F57;
+      border: 1px solid #E0443E;
+      color: rgba(77, 0, 0, 0.72);
+    }
+    body[data-theme="macos"] .live-close-btn svg {
+      width: 11px;
+      height: 11px;
+      stroke-width: 2.2;
+    }
+    body[data-theme="macos"] .live-close-btn:hover {
+      background: #FF4B42;
+      color: #4D0000;
+    }
+    body[data-theme="macos"] .toast {
+      background: rgba(29, 29, 31, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 12px;
+    }
+
+    /* Tema Windows — superficie Fluent Mica + botón cerrar cuadrado rojo al hover */
+    body[data-theme="windows"] .live-modal {
+      background: rgba(249, 249, 249, 0.97) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 0, 0, 0.14) !important;
+      border-radius: 8px !important;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.20) !important;
+    }
+    body[data-theme="windows"] .live-modal-head {
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+    body[data-theme="windows"] .live-close-btn {
+      width: 34px;
+      height: 28px;
+      border-radius: 4px;
+      background: transparent;
+      color: #1F2937;
+    }
+    body[data-theme="windows"] .live-close-btn:hover {
+      background: #E81123;
+      color: #FFFFFF;
+    }
+    body[data-theme="windows"] .toast {
+      background: #202020;
+      color: #FFFFFF;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
     /* === Tema macOS (tipografía SF Pro / Inter, menu bar translúcida, dock flotante intacto) === */
     body[data-theme="macos"] {
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif;
       --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', sans-serif;
       font-family: var(--font-ui);
       --ubuntu-orange: #007AFF;
@@ -1473,6 +1714,7 @@
 
     /* === Tema Windows 11 (Fluent Design, Segoe UI, barra de tareas inferior completa) === */
     body[data-theme="windows"] {
+      --font: 'Segoe UI Variable', 'Segoe UI', 'Inter', system-ui, sans-serif;
       --font-ui: 'Segoe UI Variable', 'Segoe UI', 'Inter', system-ui, sans-serif;
       font-family: var(--font-ui);
       --ubuntu-orange: #0067C0;
@@ -1519,9 +1761,14 @@
       font-weight: 600;
       color: #1A1A1A;
     }
-    body[data-theme="windows"] .traffic-lights {
+    body[data-theme="windows"] .titlebar-right {
       order: 2;
       margin-left: auto;
+      margin-right: 8px;
+    }
+    body[data-theme="windows"] .traffic-lights {
+      order: 3;
+      margin-left: 0;
       gap: 2px;
       display: inline-flex;
       align-items: center;
@@ -2907,6 +3154,81 @@
       background: rgba(0, 103, 192, 0.10);
       color: #005499;
     }
+
+    .strategy-card {
+      margin: 14px 0 6px;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(233, 84, 32, 0.35);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(233, 84, 32, 0.06), rgba(119, 33, 111, 0.05));
+    }
+    .strategy-card.strategy-warn {
+      border-color: rgba(217, 119, 6, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.09), rgba(233, 84, 32, 0.05));
+    }
+    .strategy-card.strategy-safe {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.04));
+    }
+    .strategy-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .strategy-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--card, #fff);
+      border: 1px solid var(--border, rgba(0,0,0,0.08));
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .strategy-box strong { color: var(--ink); }
+    .strategy-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .strategy-chip {
+      font-size: 11.4px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(119, 33, 111, 0.1);
+      color: var(--ink);
+      border: 1px solid rgba(119, 33, 111, 0.22);
+    }
+    .strategy-checklist {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .blocker-section {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(217, 119, 6, 0.5);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .blocker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -2942,7 +3264,7 @@
           <button type="button" class="mac-menu-trigger" data-mac-menu="ir" aria-expanded="false">Ir</button>
           <div class="mac-dropdown" id="mac-dd-ir" role="menu">
             <button type="button" role="menuitem" data-os-tab="quiz">Asistente</button>
-            <button type="button" role="menuitem" data-os-tab="catalog">Explorar (28 sistemas)</button>
+            <button type="button" role="menuitem" data-os-tab="catalog" id="mac-ir-catalog-btn">Explorar (41 sistemas)</button>
             <button type="button" role="menuitem" data-os-tab="translator">Equivalentes y ArtCraft</button>
             <button type="button" role="menuitem" data-os-tab="script">Terminal y scripts</button>
             <button type="button" role="menuitem" data-os-tab="checklist">Pasos de instalación</button>
@@ -3090,6 +3412,9 @@
               <button class="filter-chip" data-filter="business">Empresa / oficina</button>
               <button class="filter-chip" data-filter="android">Apps Android</button>
               <button class="filter-chip" data-filter="gaming">Gaming</button>
+              <button class="filter-chip" data-filter="privacy">Privacidad / Tor</button>
+              <button class="filter-chip" data-filter="demo">Probable en DistroSea</button>
+              <button class="filter-chip" data-filter="video">Con video guía</button>
               <button class="filter-chip" data-filter="experimental">Experimentos / No Linux</button>
             </div>
             <div class="catalog-controls">
@@ -3410,11 +3735,14 @@
               <span class="prio-step">4. AppImage</span>
             </div>
 
-            <div class="hw-extra-grid" style="margin-top:0;">
+            <div class="hw-extra-grid" style="margin-top:0; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));">
               <label>
-                Familia de tu distribución Linux
+                <span style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:2px;">
+                  <span>¿Qué sistema Linux vas a usar?</span>
+                  <span style="font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(233,84,32,0.14); color:var(--ubuntu-orange);">Necesario</span>
+                </span>
                 <select id="scr-distro-family" class="sort-select">
-                  <option value="deb">Debian / Ubuntu / Linux Mint / Zorin / Pop!_OS (APT / .deb)</option>
+                  <option value="deb">Debian / Ubuntu / Linux Mint / Zorin / Pop!_OS / Linux Lite (APT / .deb)</option>
                   <option value="rpm">Fedora / Nobara / Bazzite / RHEL (DNF / .rpm)</option>
                   <option value="arch">Arch Linux / Manjaro / EndeavourOS / CachyOS (pacman)</option>
                   <option value="suse">openSUSE Tumbleweed / Leap (zypper / .rpm)</option>
@@ -3426,31 +3754,46 @@
                   <option value="gentoo">Gentoo Linux (emerge)</option>
                   <option value="nixos">NixOS (Flatpak / nix-env / declarativo)</option>
                 </select>
+                <small style="display:block; margin-top:3px; font-size:11.5px; font-weight:400; color:var(--mute);">Elige tu sistema; si vienes del cuestionario ya viene puesto.</small>
               </label>
               <label>
-                Buscar app o software que reemplaza
+                <span style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:2px;">
+                  <span>Buscar un programa</span>
+                  <span style="font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(127,127,127,0.15); color:var(--mute);">Opcional</span>
+                </span>
                 <input id="scr-search" class="altto-input" type="text" placeholder="Ej. Photoshop, AutoCAD, SPSS, VS Code, Steam..." style="flex:0 0 auto; width:100%; height:38px; box-sizing:border-box; padding:7px 11px; font-size:13px; border-radius:9px;" />
-              </label>
-              <label>
-                RAM / VRAM real para modelo IA (Ollama)
-                <div style="display:flex; gap:6px; align-items:center;">
-                  <select id="scr-ai-hw" class="sort-select" style="flex:1 1 auto; min-width:0;">
-                    <option value="">— Selecciona o detecta primero —</option>
-                    <option value="auto" id="scr-ai-opt-auto" disabled>Usar hardware detectado (aún no detectado)</option>
-                    <option value="low">4 GB RAM o menos → llama3.2:1b (~1 GB)</option>
-                    <option value="mid">8 GB RAM (CPU / básica) → llama3.2:3b (~2 GB)</option>
-                    <option value="high">16 GB RAM o GPU 6–8 GB VRAM → llama3.1:8b (~4.7 GB)</option>
-                    <option value="pro">16–32 GB RAM + GPU 12 GB VRAM → qwen2.5:14b (~9 GB)</option>
-                    <option value="ultra">32–64 GB RAM + GPU 24 GB VRAM → qwen2.5:32b (~19 GB)</option>
-                  </select>
-                  <button id="btn-scr-detect-hw" type="button" class="btn btn-secondary" style="padding:7px 10px; font-size:12px; white-space:nowrap;">✨ Detectar</button>
-                  <button id="btn-scr-unlock-ai" type="button" class="btn btn-secondary" style="display:none; padding:7px 10px; font-size:12px; white-space:nowrap;" title="Desbloquear selector para elegir otro perfil manualmente">🔓 Cambiar</button>
-                </div>
+                <small style="display:block; margin-top:3px; font-size:11.5px; font-weight:400; color:var(--mute);">Déjalo vacío para ver toda la lista de programas.</small>
               </label>
             </div>
 
-            <div id="scr-ai-hw-warn" class="compat-box" style="display:none; margin:10px 0 0; padding:9px 12px; font-size:12.6px;">
-              <strong>🔒 Bloqueo activo por hardware:</strong> primero selecciona tu RAM / VRAM o pulsa <strong>✨ Detectar</strong>. La guía y el script generado solo permiten descargar el único modelo apto para tu equipo.
+            <details id="scr-ai-hw-details" class="adv-options" style="margin-top:10px; padding:8px 12px;">
+              <summary style="font-size:12.6px; cursor:pointer;">
+                <span>🤖 ¿Vas a instalar IA sin internet (Ollama / Alpaca)?</span>
+                <span style="font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(127,127,127,0.15); color:var(--mute);">Solo si usarás IA</span>
+              </summary>
+              <div style="margin-top:8px;">
+                <label style="display:block; font-size:12.6px;">
+                  Memoria de tu PC para elegir el modelo adecuado
+                  <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+                    <select id="scr-ai-hw" class="sort-select" style="flex:1 1 auto; min-width:0;">
+                      <option value="">No usaré IA / Elegir después</option>
+                      <option value="auto" id="scr-ai-opt-auto" disabled>Usar hardware detectado (aún no detectado)</option>
+                      <option value="low">4 GB RAM o menos → llama3.2:1b (~1 GB)</option>
+                      <option value="mid">8 GB RAM (CPU / básica) → llama3.2:3b (~2 GB)</option>
+                      <option value="high">16 GB RAM o GPU 6–8 GB VRAM → llama3.1:8b (~4.7 GB)</option>
+                      <option value="pro">16–32 GB RAM + GPU 12 GB VRAM → qwen2.5:14b (~9 GB)</option>
+                      <option value="ultra">32–64 GB RAM + GPU 24 GB VRAM → qwen2.5:32b (~19 GB)</option>
+                    </select>
+                    <button id="btn-scr-detect-hw" type="button" class="btn btn-secondary" style="padding:7px 10px; font-size:12px; white-space:nowrap;">✨ Detectar</button>
+                    <button id="btn-scr-unlock-ai" type="button" class="btn btn-secondary" style="display:none; padding:7px 10px; font-size:12px; white-space:nowrap;" title="Desbloquear selector para elegir otro perfil manualmente">🔓 Cambiar</button>
+                  </div>
+                </label>
+                <small style="display:block; margin-top:5px; font-size:11.6px; color:var(--mute);">Ignóralo si no planeas instalar inteligencia artificial en tu equipo. Si no sabes cuánta memoria tienes, pulsa <strong>✨ Detectar</strong>.</small>
+              </div>
+            </details>
+
+            <div id="scr-ai-hw-warn" class="compat-box" style="display:none; margin:8px 0 0; padding:9px 12px; font-size:12.6px;">
+              <strong>ℹ️ Para instalar IA local (Ollama / Alpaca):</strong> primero abre la sección de arriba y elige cuánta memoria tiene tu PC o pulsa <strong>✨ Detectar</strong>, así descargamos un modelo que no trabe tu equipo.
             </div>
             <div class="script-options-row">
               <label class="dc-toggle"><input type="checkbox" id="scr-opt-update" checked /><span>Actualizar sistema primero</span></label>
@@ -3468,6 +3811,22 @@
               <label class="dc-toggle"><input type="checkbox" id="scr-opt-dryrun" /><span>👁️ Simulación (no ejecuta)</span></label>
               <label class="dc-toggle"><input type="checkbox" id="scr-opt-defaults" checked /><span>⭐ Fijar apps instaladas como predeterminadas</span></label>
               <label class="dc-toggle"><input type="checkbox" id="scr-opt-official-only" /><span>🟢 Solo nativo / soporte oficial</span></label>
+            </div>
+
+            <div id="scr-edu-modules-panel" style="display:none; margin:10px 0 12px; padding:12px 14px; border:1px solid rgba(233,84,32,0.4); border-radius:12px; background:rgba(233,84,32,0.06);">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:13.2px; color:var(--ink);">🎓 Módulos de Edubuntu a instalar</strong>
+                  <span id="scr-edu-compat-badge" style="margin-left:8px; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;"></span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button type="button" class="q-chip" id="btn-scr-edu-all" style="font-size:11.5px; padding:3px 9px;">Marcar todos</button>
+                  <button type="button" class="q-chip" id="btn-scr-edu-core" style="font-size:11.5px; padding:3px 9px;">Básicos (Primaria–Univ.)</button>
+                  <button type="button" class="q-chip" id="btn-scr-edu-none" style="font-size:11.5px; padding:3px 9px;">Limpiar</button>
+                </div>
+              </div>
+              <p style="margin:0 0 8px; font-size:12px; color:var(--mute);">Marca solo los niveles o materias que necesites (si no marcas ninguno, se usan Primaria, Secundaria y Universidad por defecto).</p>
+              <div id="scr-edu-modules-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:7px;"></div>
             </div>
 
             <div class="script-preset-row">
@@ -3500,9 +3859,12 @@
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <button id="btn-scr-copy" type="button" class="btn btn-primary">Copiar para terminal</button>
               <button id="btn-scr-download" type="button" class="btn btn-secondary">Descargar instalar-linux.sh</button>
+              <button id="btn-scr-maint-only" type="button" class="btn btn-secondary" title="Generar comando para reparar, actualizar nativos + Flatpak + Snap y limpiar sin instalar apps nuevas">🧹 Solo mantenimiento</button>
               <button id="btn-scr-open-term" type="button" class="btn btn-secondary" title="Ver cómo abrir la terminal y pegar tu comando">💻 Abrir terminal</button>
               <span id="scr-run-hint" style="font-size:12.2px; color:var(--mute);">Pégalo directamente en tu terminal (Ctrl+Shift+V) y pulsa Enter.</span>
             </div>
+
+            <div id="scr-how-to-box" style="margin-top:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2, rgba(127,127,127,0.06)); font-size:12.8px; line-height:1.55; color:var(--ink);"></div>
 
             <details class="adv-options" style="margin-top:16px;">
               <summary><span>⚡ Elementos rescatados de FlyTux Linux Optimizer (Safe Edition v26.2)</span><span style="font-size:11.5px; color:var(--mute);">Ver detalles</span></summary>
@@ -3549,7 +3911,7 @@
               <span id="checklist-counter" class="badge badge-plum">0 de 6 completados</span>
             </div>
             <div id="checklist-container"></div>
-            <p id="save-status-hint" style="margin:8px 0 0; font-size:12.2px; color:var(--mute);">💾 Tu progreso (checklist, resultado del asistente, apps y script) se guarda automáticamente en este navegador.</p>
+            <p id="save-status-hint" style="margin:8px 0 0; font-size:12.2px; color:var(--mute);">🔒 Por privacidad, tus respuestas no se guardan en el navegador (<code>localStorage</code> desactivado). Si quieres conservar tu plan, usa <strong>Copiar enlace compartible</strong> o descarga tu script <code>.sh</code>.</p>
 
             <div class="post-card" style="margin-top:16px;">
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -3756,7 +4118,7 @@
           <h3 id="live-modal-title">Actualización en vivo (100% HTML5)</h3>
           <p id="live-modal-subtitle">Consulta APIs públicas HTTPS directamente desde tu navegador y guarda caché por 24 horas.</p>
         </div>
-        <button id="live-modal-close" class="live-close-btn" type="button" aria-label="Cerrar">×</button>
+        <button id="live-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:6px;">
         <span id="live-last-sync" style="font-size:12.5px; font-weight:600; color:var(--ink-2);">Última sincronización: pendiente</span>
@@ -3800,7 +4162,7 @@
           <h3 id="glossary-modal-title">📘 Glosario en palabras simples</h3>
           <p>Significado rápido de los términos que podrías ver durante la guía.</p>
         </div>
-        <button id="glossary-modal-close" class="live-close-btn" type="button" aria-label="Cerrar">×</button>
+        <button id="glossary-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div class="glossary-grid">
         <div class="gloss-card"><strong>ISO (.iso)</strong>Es el archivo único que contiene todo el sistema Linux, como un “disco digital” listo para grabarse en una memoria USB.</div>
@@ -3847,7 +4209,7 @@
           <h3 id="de-lightbox-title">Vista previa del escritorio</h3>
           <p>Captura de referencia del entorno de escritorio</p>
         </div>
-        <button id="de-lightbox-close" class="live-close-btn" type="button" aria-label="Cerrar imagen">×</button>
+        <button id="de-lightbox-close" class="live-close-btn" type="button" aria-label="Cerrar imagen"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div style="border-radius:12px; overflow:hidden; background:#0f172a; text-align:center;">
         <img id="de-lightbox-img" src="" alt="" referrerpolicy="no-referrer" style="width:100%; max-height:72vh; object-fit:contain; display:block; margin:0 auto;" />
@@ -3863,8 +4225,9 @@
           <h3 id="video-modal-title">▶ Video de la distribución</h3>
           <p id="video-modal-subtitle">Playlist: Ventanilla de Linux (Sec2john)</p>
         </div>
-        <button id="video-modal-close" class="live-close-btn" type="button" aria-label="Cerrar video">×</button>
+        <button id="video-modal-close" class="live-close-btn" type="button" aria-label="Cerrar video"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
+      <div id="video-modal-tabs" style="display:none; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
       <div id="video-modal-player-wrap" style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000;">
         <iframe id="video-modal-iframe" src="" title="Video de YouTube — Ventanilla de Linux" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
@@ -3887,7 +4250,7 @@
           <h3 id="feedback-modal-title">🐛 Reportar error o sugerir un programa</h3>
           <p id="feedback-repo-note">Ayuda a mantener esta guía actualizada para la comunidad en español.</p>
         </div>
-        <button id="feedback-modal-close" class="live-close-btn" type="button" aria-label="Cerrar">×</button>
+        <button id="feedback-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div style="display:grid; gap:10px;">
         <label style="font-size:13px; font-weight:600; color:var(--ink-2);">
@@ -3919,7 +4282,7 @@
           <h3 id="open-terminal-modal-title">💻 Abrir la terminal de tu sistema</h3>
           <p id="open-term-detected-note">Por seguridad, los navegadores no pueden abrir la terminal directamente. Usa el atajo de tu sistema y pega el comando copiado.</p>
         </div>
-        <button id="open-terminal-modal-close" class="live-close-btn" type="button" aria-label="Cerrar">×</button>
+        <button id="open-terminal-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div class="glossary-grid" style="grid-template-columns:1fr; gap:8px;">
         <div class="gloss-card" id="term-card-linux">
@@ -3943,6 +4306,20 @@
         <button id="btn-modal-copy-cmd" type="button" class="btn btn-primary" style="padding:8px 14px; font-size:13px;">Copiar comando actual</button>
         <button id="btn-modal-copy-sh-run" type="button" class="btn btn-secondary" style="padding:8px 14px; font-size:13px;">Copiar ejecución de .sh</button>
       </div>
+    </div>
+  </div>
+
+    <!-- Modal Comparar con mi sistema actual -->
+  <div id="compare-os-modal-backdrop" class="live-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compare-os-modal-title">
+    <div class="live-modal" style="max-width:740px;">
+      <div class="live-modal-head">
+        <div>
+          <h3 id="compare-os-modal-title">⚖️ Comparar con mi sistema actual</h3>
+          <p id="compare-os-modal-subtitle">Resumen lado a lado en palabras simples.</p>
+        </div>
+        <button id="compare-os-modal-close" class="live-close-btn" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+      <div id="compare-os-modal-body"></div>
     </div>
   </div>
 
@@ -3977,7 +4354,20 @@
       'ubuntu-studio': 'https://distrosea.com/es/select/ubuntustudio/',
       'endeavouros':   'https://distrosea.com/es/select/endeavouros/',
       'puppy':         'https://distrosea.com/es/select/puppylinux/',
-      'freebsd':       'https://distrosea.com/es/select/freebsd/'
+      'freebsd':       'https://distrosea.com/es/select/freebsd/',
+      'tails':         'https://distrosea.com/es/select/tails/',
+      'fedora':        'https://distrosea.com/es/select/fedora/',
+      'debian':        'https://distrosea.com/es/select/debian/',
+      'cachyos':       'https://distrosea.com/es/select/cachyos/',
+      'manjaro':       'https://distrosea.com/es/select/manjaro/',
+      'pikaos':        'https://distrosea.com/es/select/pikaos/',
+      'archlinux':     'https://distrosea.com/es/select/archlinux/',
+      'nixos':         'https://distrosea.com/es/select/nixos/',
+      'voidlinux':     'https://distrosea.com/es/select/void/',
+      'gentoo':        'https://distrosea.com/es/select/gentoo/',
+      'antix':         'https://distrosea.com/es/select/antix/',
+      'xubuntu':       'https://distrosea.com/es/select/xubuntu/',
+      'linuxlite':     'https://distrosea.com/es/select/linuxlite/'
     };
 
 
@@ -4446,7 +4836,7 @@
         tagline: 'El camino más sencillo para probar Arch Linux sin instalarlo todo a mano.',
         categories: ['gaming', 'experimental'],
         badge: 'Arch amigable',
-        experimental: true,
+        experimental: false,
         minSpecs: 'Estimado práctico: 2–4 GB RAM · 20 GB disco · x86-64',
         optSpecs: 'Estimado: 8–16 GB RAM · SSD 64 GB+',
         why: 'Presentada en Ventanilla de Linux para quienes quieren saltar a Arch Linux (AUR, actualizaciones rolling) con un instalador gráfico limpio.',
@@ -4539,6 +4929,300 @@
           if (a.env === 'business' || a.env === 'school') s -= 25;
           return s;
         }
+      },
+      {
+        id: 'tails',
+        name: 'Tails',
+        edition: 'Tails Stable (AMD64 · Live USB)',
+        tagline: 'Sistema portátil de privacidad y anonimato que se ejecuta desde USB sin dejar rastro.',
+        categories: ['privacy', 'oldpc'],
+        badge: 'Privacidad · Tor USB',
+        experimental: false,
+        minSpecs: '2 GB RAM · CPU 64 bits (x86_64) · Memoria USB de 8 GB o más',
+        optSpecs: '4 GB RAM o más · USB 3.0 rápida para arranque fluido',
+        why: 'Basado en Debian. Todo el tráfico sale por la red Tor y al apagarlo no escribe nada en el disco duro de la computadora.',
+        apps: 'Tor Browser, KeePassXC, Thunderbird, OnionShare y herramientas de cifrado listas en la memoria USB.',
+        caveat: 'Está pensado para ejecutarse desde USB en sesiones temporales; no es ideal para juegos ni para instalar programas pesados de uso diario.',
+        url: 'https://tails.net/',
+        score(a) {
+          let s = 18;
+          if (a.uses && a.uses.includes('privacy')) s += 46;
+          if (a.privacyPref === 'tor_usb') s += 115;
+          if (a.priorities && a.priorities.includes('offline')) s += 10;
+          if (a.uses && a.uses.includes('gaming')) s -= 35;
+          if (a.uses && a.uses.includes('creative')) s -= 25;
+          if (a.uses && a.uses.includes('stream')) s -= 20;
+          if (a.env === 'school') s -= 15;
+          return s;
+        }
+      },
+      {
+        id: 'fedora',
+        name: 'Fedora Linux',
+        edition: 'Fedora Workstation (GNOME)',
+        tagline: 'Equilibrio moderno entre estabilidad, innovación e inteligencia artificial local.',
+        categories: ['modern', 'dev', 'ai'],
+        badge: 'Moderna · Red Hat',
+        experimental: false,
+        minSpecs: '4 GB RAM · 20 GB disco · 64 bits',
+        optSpecs: '8–16 GB RAM · SSD NVMe',
+        why: 'Respaldada por Red Hat, incluye kernels y librerías recientes sin sacrificar estabilidad. Excelente para desarrollo, GNOME puro y Ollama.',
+        apps: 'GNOME, Firefox, LibreOffice, Podman y Flatpak/Flathub.',
+        caveat: 'Cada versión recibe soporte unos 13 meses, por lo que actualizarás de versión mayor una o dos veces al año.',
+        url: 'https://fedoraproject.org/workstation/',
+        score(a) {
+          let s = 22;
+          if (a.origin === 'linux') s += 20;
+          if (a.uses && a.uses.includes('dev')) s += 30;
+          if (a.uses && a.uses.includes('ai')) s += 32;
+          if (a.advFocus === 'fedora') s += 105;
+          if (a.pc === 'modern') s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'debian',
+        name: 'Debian',
+        edition: 'Debian Stable (AMD64)',
+        tagline: 'El estándar clásico de estabilidad extrema y software libre puro.',
+        categories: ['stable', 'server'],
+        badge: 'Clásica · Ultra estable',
+        experimental: false,
+        minSpecs: '2 GB RAM · 15 GB disco · 64 bits',
+        optSpecs: '4–8 GB RAM · cualquier disco',
+        why: 'Base de Ubuntu, Mint, Tails y cientos de distros. Ideal para servidores, oficinas o equipos donde quieres cero sorpresas durante años.',
+        apps: 'Permite elegir GNOME, Xfce, KDE, Cinnamon o MATE durante la instalación.',
+        caveat: 'Sus paquetes son más antiguos para priorizar estabilidad; si quieres lo último en juegos o drivers, conviene usar Flatpak o Fedora.',
+        url: 'https://www.debian.org/download',
+        score(a) {
+          let s = 20;
+          if (a.priorities && a.priorities.includes('stable')) s += 32;
+          if (a.uses && a.uses.includes('server')) s += 32;
+          if (a.advFocus === 'debian') s += 110;
+          if (a.origin === 'linux') s += 15;
+          return s;
+        }
+      },
+      {
+        id: 'cachyos',
+        name: 'CachyOS',
+        edition: 'CachyOS Desktop (KDE / Hyprland)',
+        tagline: 'Base Arch Linux optimizada para máxima velocidad de CPU y videojuegos.',
+        categories: ['gaming', 'modern'],
+        badge: 'Arch · Alto rendimiento',
+        experimental: false,
+        minSpecs: '4 GB RAM · 20 GB disco · 64 bits',
+        optSpecs: '16 GB RAM · SSD NVMe · GPU moderna',
+        why: 'Compila paquetes optimizados para CPUs modernas e incluye kernels ajustados para baja latencia y gaming fluido.',
+        apps: 'Instalador gráfico Calamares, kernel CachyOS, Proton, Steam y acceso a AUR.',
+        caveat: 'Al ser rolling release basada en Arch, conviene actualizar con frecuencia y usar copias Btrfs/Snapper.',
+        url: 'https://cachyos.org/download/',
+        score(a) {
+          let s = 14;
+          if (a.uses && a.uses.includes('gaming')) s += 30;
+          if (a.gamingPref === 'cachy') s += 115;
+          if (a.priorities && a.priorities.includes('fresh')) s += 20;
+          if (a.origin === 'linux') s += 18;
+          return s;
+        }
+      },
+      {
+        id: 'manjaro',
+        name: 'Manjaro Linux',
+        edition: 'Manjaro KDE / Xfce / GNOME',
+        tagline: 'Acceso sencillo al ecosistema Arch y AUR con pruebas previas.',
+        categories: ['modern', 'windows'],
+        badge: 'Arch amigable',
+        experimental: false,
+        minSpecs: '4 GB RAM · 30 GB disco · 64 bits',
+        optSpecs: '8–16 GB RAM · SSD',
+        why: 'Retiene las actualizaciones unos días para filtrar fallos antes de llegar a tu PC, facilitando el mundo Arch para usuarios intermedios.',
+        apps: 'Pamac (tienda gráfica con soporte AUR/Flatpak), herramientas de drivers y kernels.',
+        caveat: 'A veces las actualizaciones grandes en AUR pueden requerir atención; mantén tu sistema al día.',
+        url: 'https://manjaro.org/products',
+        score(a) {
+          let s = 16;
+          if (a.advFocus === 'manjaro') s += 115;
+          if (a.origin === 'linux') s += 14;
+          if (a.priorities && a.priorities.includes('fresh')) s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'pikaos',
+        name: 'PikaOS',
+        edition: 'PikaOS 4 (KDE / GNOME / COSMIC / Hyprland)',
+        tagline: 'Estabilidad Debian con optimizaciones modernas para videojuegos.',
+        categories: ['gaming', 'modern'],
+        badge: 'Debian · Gaming',
+        experimental: false,
+        minSpecs: '8 GB RAM · 30 GB disco · 64 bits',
+        optSpecs: '16 GB RAM · GPU dedicada · SSD',
+        why: 'Inspirada en Nobara, combina base Debian/Ubuntu con drivers recientes, parches de kernel para juegos y varios escritorios modernos.',
+        apps: 'Steam, Lutris, Heroic, MangoHud y gestores gráficos de controladores.',
+        caveat: 'Es un proyecto joven enfocado principalmente en gaming y usuarios que disfrutan probar configuraciones nuevas.',
+        url: 'https://wiki.pika-os.com/en/home',
+        score(a) {
+          let s = 12;
+          if (a.uses && a.uses.includes('gaming')) s += 24;
+          if (a.gamingPref === 'pika') s += 120;
+          return s;
+        }
+      },
+      {
+        id: 'archlinux',
+        name: 'Arch Linux',
+        edition: 'Arch Linux (Rolling Release)',
+        tagline: 'Control total del sistema para construir exactamente lo que necesitas.',
+        categories: ['advanced', 'experimental'],
+        badge: 'Avanzado · Control total',
+        experimental: false,
+        minSpecs: '2 GB RAM · 15 GB disco · 64 bits',
+        optSpecs: '8 GB RAM+ · experiencia con terminal',
+        why: 'La mejor escuela para entender Linux por dentro, con la Wiki más completa del ecosistema y paquetes siempre al día.',
+        apps: 'Base mínima con Pacman; tú instalas solo los programas y el escritorio que quieras.',
+        caveat: 'Se instala desde terminal (o con archinstall) y exige lectura ocasional de noticias antes de actualizar.',
+        url: 'https://archlinux.org/download/',
+        score(a) {
+          let s = 8;
+          if (a.style === 'learn_deep') s += 22;
+          if (a.advFocus === 'archpure') s += 125;
+          if (a.origin === 'linux') s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'nixos',
+        name: 'NixOS',
+        edition: 'NixOS Graphical / Minimal',
+        tagline: 'Sistema declarativo y 100 % reproducible desde un archivo de configuración.',
+        categories: ['advanced', 'experimental', 'dev'],
+        badge: 'Avanzado · Declarativo',
+        experimental: false,
+        minSpecs: '4 GB RAM · 30 GB disco · 64 bits',
+        optSpecs: '8–16 GB RAM · SSD',
+        why: 'Permite revertir cualquier actualización al instante y clonar exactamente el mismo entorno de trabajo en otra computadora.',
+        apps: 'Nixpkgs (uno de los catálogos de paquetes más grandes del mundo) con entornos reproducibles.',
+        caveat: 'Curva de aprendizaje alta: requiere aprender el lenguaje Nix para sacar provecho al sistema.',
+        url: 'https://nixos.org/download/',
+        score(a) {
+          let s = 6;
+          if (a.advFocus === 'nixos') s += 130;
+          if (a.uses && a.uses.includes('dev')) s += 14;
+          if (a.origin === 'linux') s += 12;
+          return s;
+        }
+      },
+      {
+        id: 'voidlinux',
+        name: 'Void Linux',
+        edition: 'Void Linux (Xfce / Base · glibc o musl)',
+        tagline: 'Distribución independiente, ligera y rápida sin systemd.',
+        categories: ['advanced', 'experimental', 'oldpc'],
+        badge: 'Avanzado · Sin systemd',
+        experimental: false,
+        minSpecs: '1 GB RAM · 10 GB disco · 64 bits',
+        optSpecs: '4 GB RAM · cualquier equipo',
+        why: 'Construida desde cero con runit y XBPS: arranca en segundos, consume poquísima memoria y se actualiza de forma continua y estable.',
+        apps: 'XBPS para paquetes nativos rápidos; opción de imagen mínima o con escritorio Xfce.',
+        caveat: 'Comunidad más pequeña que Debian o Arch; requiere comodidad con la línea de comandos.',
+        url: 'https://voidlinux.org/download/',
+        score(a) {
+          let s = 6;
+          if (a.advFocus === 'void') s += 130;
+          if (a.style === 'learn_deep') s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'gentoo',
+        name: 'Gentoo Linux',
+        edition: 'Gentoo LiveGUI / Minimal',
+        tagline: 'Compilación a la medida para máximo control de hardware y aprendizaje extremo.',
+        categories: ['advanced', 'experimental'],
+        badge: 'Experto · Portage',
+        experimental: false,
+        minSpecs: '4 GB RAM · 30 GB disco · CPU rápida recomendada',
+        optSpecs: '16 GB RAM+ · CPU multinúcleo · SSD',
+        why: 'Te permite elegir cada bandera de compilación (USE flags) para ajustar cada paquete a tu procesador y tus necesidades exactas.',
+        apps: 'Portage (gestor de paquetes basado en fuentes y binarios opcionales).',
+        caveat: 'Compilar programas grandes lleva tiempo; solo recomendable si te apasiona administrar Linux a bajo nivel.',
+        url: 'https://www.gentoo.org/downloads/',
+        score(a) {
+          let s = 4;
+          if (a.advFocus === 'gentoo') s += 135;
+          if (a.style === 'learn_deep') s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'antix',
+        name: 'antiX Linux',
+        edition: 'antiX 26 (Full / Base · SysV)',
+        tagline: 'Resucita computadoras muy antiguas con Debian ligero y sin systemd.',
+        categories: ['oldpc'],
+        badge: 'Ultra ligera · 32/64 bits',
+        experimental: false,
+        minSpecs: '512 MB–1 GB RAM · 8 GB disco · 32 o 64 bits',
+        optSpecs: '2–4 GB RAM · HDD o SSD antiguo',
+        why: 'Consume muy poca memoria al arrancar (incluso menos de 250 MB) y no depende de systemd, ideal para laptops veteranas.',
+        apps: 'IceWM/Fluxbox, herramientas ligeras de oficina, navegación y utilidades live USB.',
+        caveat: 'Su estética es funcional y clásica; si buscas algo más pulido y tienes 4 GB de RAM, mira Lubuntu o Mint Xfce.',
+        url: 'https://antixlinux.com/download/',
+        score(a) {
+          let s = 14;
+          if (a.pc === 'old') s += 30;
+          if (a.ramTier === 'lte2') s += 40;
+          if (a.advFocus === 'antix') s += 120;
+          if (a.priorities && a.priorities.includes('light')) s += 20;
+          return s;
+        }
+      },
+      {
+        id: 'xubuntu',
+        name: 'Xubuntu',
+        edition: 'Xubuntu (LTS · Xfce)',
+        tagline: 'La base oficial y confiable de Ubuntu con el clásico y veloz escritorio Xfce.',
+        categories: ['oldpc', 'windows'],
+        badge: 'Ubuntu oficial · Xfce',
+        experimental: false,
+        minSpecs: '2–4 GB RAM · 20 GB disco · 64 bits',
+        optSpecs: '4–8 GB RAM · SSD',
+        why: 'Combina todo el soporte y compatibilidad de Ubuntu LTS con un escritorio rápido, ordenado y muy fácil de usar en equipos modestos.',
+        apps: 'Xfce, Firefox, LibreOffice, Thunderbird y tienda de software compatible con Ubuntu.',
+        caveat: 'No ofrece 32 bits; para PCs de hace más de 12–15 años conviene Q4OS o antiX.',
+        url: 'https://xubuntu.org/download/',
+        score(a) {
+          let s = 18;
+          if (a.ramTier === '4gb') s += 32;
+          if (a.desktopPref === 'xfce') s += 135;
+          if (a.priorities && a.priorities.includes('light')) s += 14;
+          return s;
+        }
+      },
+      {
+        id: 'linuxlite',
+        name: 'Linux Lite',
+        edition: 'Linux Lite 8.2 (Ubuntu 26.04.1 LTS · Xfce)',
+        tagline: 'Ligera, directa y pensada para usuarios de Windows que buscan rapidez sin complicaciones.',
+        categories: ['windows', 'oldpc'],
+        badge: 'Ligera · Ex-Windows',
+        experimental: false,
+        minSpecs: '4 GB RAM (2 GB mínimo) · CPU dual-core 1.5 GHz · 40 GB disco · 64 bits',
+        optSpecs: '4–8 GB RAM · SSD · 1366×768 o superior',
+        why: 'Basada en Ubuntu 26.04.1 LTS con escritorio Xfce familiar y kernel propio (desktop o gaming opcional con menor latencia). Incluye herramientas propias simples (Lite Updates, Lite Software) para facilitar el salto desde Windows.',
+        apps: 'Xfce, Firefox, LibreOffice, Thunderbird, VLC, GIMP, Timeshift y Lite Game Center.',
+        caveat: 'No soporta Secure Boot (hay que desactivarlo en la BIOS para instalar) y solo ofrece 64 bits.',
+        url: 'https://www.linuxliteos.com/download.php',
+        score(a) {
+          let s = 20;
+          if (a.origin === 'windows') s += 16;
+          if (a.pc === 'old' || a.ramTier === '4gb') s += 26;
+          if (a.priorities && a.priorities.includes('light')) s += 18;
+          if (a.desktopPref === 'lite_fast') s += 145;
+          if (a.desktopPref === 'xfce') s += 38;
+          return s;
+        }
       }
     ];
 
@@ -4568,7 +5252,7 @@
       cad: '<strong>Ingeniería, CAD y simulación (AutoCAD, SolidWorks, FlexSim, MATLAB):</strong> MATLAB tiene versión Linux oficial; para CAD/FlexSim prueba FreeCAD, LibreCAD, <em>CADCraft</em> o SimPy/AnyLogic, o conserva <em>doble arranque con Windows</em> para proyectos .dwg/.fsm/.sldprt.',
       automation: '<strong>Automatización industrial y electrónica (TIA Portal, Studio 5000, RSLogix, Proteus):</strong> la mayoría exige Windows por drivers USB/PLC. Mantén Windows en doble arranque o máquina virtual; en Linux nativo existen KiCad, OpenPLC y Beremiz.',
       stats: '<strong>Estadística y análisis de datos (SPSS, Minitab, Stata, SAS, Power BI):</strong> muchas herramientas tienen excelentes reemplazos nativos en Linux como <em>R/RStudio</em>, <em>Python (Jupyter)</em>, <em>jamovi</em>, <em>JASP</em> y <em>GNU PSPP</em>; Power BI Desktop requiere Windows.',
-      anticheat: '<strong>Juegos con anti-cheat de kernel (Valorant, Fortnite, etc.):</strong> varios no corren en Linux. Revisa compatibilidad antes de borrar Windows.',
+      anticheat: '<strong>Juegos con anti-cheat estricto:</strong> Valorant, League of Legends y Call of Duty siguen sin correr en Linux. <strong>Fortnite</strong> sí es jugable en <strong>beta</strong> (desde dic 2026) vía Proton + nuevo iniciador de Epic Games con EAC Linux v2 (exige TPM 2.0, Secure Boot, Measured Boot, kernel/drivers firmados, lockdown en integrity, BPF LSM, IOMMU y kexec deshabilitado; probado por Epic en Bazzite, CachyOS, Fedora, Omarchy y Ubuntu; Steam Deck aún no es compatible y torneos deshabilitados).',
       winonly: '<strong>Software contable, ERP o específico solo Windows (CONTPAQi, Aspel, SAT):</strong> algunos corren con Wine/Bottles, pero lo más seguro es una máquina virtual o doble arranque con Windows.'
     };
 
@@ -4638,7 +5322,7 @@
           { value: 'msoffice', emoji: '📊', label: 'Microsoft Office de escritorio', desc: 'Word, Excel o PowerPoint instalados.' },
           { value: 'adobe', emoji: '🎨', label: 'Adobe Creative Cloud', desc: 'Photoshop, Illustrator, Premiere, After Effects o Acrobat.' },
           { value: 'cad', emoji: '📐', label: 'AutoCAD / SolidWorks / CAD', desc: 'Diseño técnico o ingeniería 3D.' },
-          { value: 'anticheat', emoji: '🛡️', label: 'Juegos con anti-cheat', desc: 'Valorant, Fortnite, Call of Duty, etc.' },
+          { value: 'anticheat', emoji: '🛡️', label: 'Juegos con anti-cheat', desc: 'Valorant, Call of Duty, LoL (Fortnite ya tiene beta).' },
           { value: 'winonly', emoji: '🧾', label: 'Software contable/específico Windows', desc: 'Facturación, nómina o drivers exclusivos.' }
         ]
       },
@@ -4911,14 +5595,36 @@
     /* =====================================================================
        BLOQUE 2: ESTADO DEL ASISTENTE (equivalente a wizard-state.js)
        ===================================================================== */
-    const answers = { uses: [], extras: [], prop: [], eduLevels: [], priorities: [], arch: 'x86_64', disk: '60+', ramTier: '', desktopPref: '', gamingPref: '', advFocus: '' };
+    const answers = { uses: [], extras: [], prop: [], blockers: [], eduLevels: [], priorities: [], arch: 'x86_64', disk: '60+', ramTier: '', desktopPref: '', gamingPref: '', advFocus: '', privacyPref: '', riskLevel: '', hwLaptop: false, hwDisk: '', hwPrinter: false, hwOld32: false };
+
+    // Compatibilidad real para apps/juegos Android (Google Play / APK / Waydroid)
+    const ANDROID_SUPPORT = {
+      // Integrado de fábrica (no soporta NVIDIA)
+      'fydeos': 'native',
+      // Wayland + soporte directo o pre-integrado para Waydroid
+      'bazzite': 'great', 'fedora': 'great', 'nobara': 'great', 'cachyos': 'great',
+      'archlinux': 'great', 'endeavouros': 'great', 'manjaro': 'great', 'pikaos': 'great',
+      'popos': 'great', 'ubuntu-lts': 'great', 'kubuntu': 'great', 'kde-neon': 'great',
+      'ubuntu-budgie': 'great', 'ubuntu-studio': 'great', 'edubuntu': 'great',
+      'debian': 'great', 'opensuse': 'great',
+      // Requiere sesión Wayland adicional, Weston/Cage o ajustes avanzados
+      'zorin': 'limited', 'elementary': 'limited', 'deepin': 'limited', 'anduinos': 'limited',
+      'pearos': 'limited', 'vailuxos': 'limited', 'voidlinux': 'limited', 'nixos': 'limited',
+      'gentoo': 'limited', 'parrot': 'limited',
+      // No recomendadas de fábrica para Google Play / APK (X11 clásico, BSD, USB live o kernel especial)
+      'mint-cinnamon': 'no', 'mint-xfce': 'no', 'linuxlite': 'no', 'xubuntu': 'no',
+      'lubuntu': 'no', 'q4os': 'no', 'antix': 'no', 'puppy': 'no', 'endless': 'no',
+      'tails': 'no', 'freebsd': 'no', 'libernt': 'no', 'xnulinux': 'no'
+    };
+
     const EDU_MODULES = [
       { id: 'preschool', label: '🧸 Preescolar (< 5 años)', pkg: 'ubuntu-edu-preschool' },
       { id: 'primary', label: '📚 Primaria (6–12 años)', pkg: 'ubuntu-edu-primary' },
       { id: 'secondary', label: '🧪 Secundaria / Prepa (13–18)', pkg: 'ubuntu-edu-secondary' },
       { id: 'tertiary', label: '🎓 Universidad / Superior', pkg: 'ubuntu-edu-tertiary' },
       { id: 'teaching', label: '🍎 Docentes', pkg: 'ubuntu-edu-teaching' },
-      { id: 'music', label: '🎵 Música', pkg: 'ubuntu-edu-music' }
+      { id: 'music', label: '🎵 Música', pkg: 'ubuntu-edu-music' },
+      { id: 'fonts', label: '🔤 Fuentes educativas', pkg: 'edubuntu-fonts' }
     ];
     const importantQuestions = {};
     let blockExperimental = true;
@@ -4935,7 +5641,6 @@
       'zorin':      { tags: ['windows', 'macos', 'daily', 'business'], blocks: [] },
       'lubuntu':       { tags: ['oldpc', 'light'], blocks: [] },
       'edubuntu':      { tags: ['school', 'family'], blocks: [] },
-      'cachyos':       { tags: ['gaming', 'modern', 'rolling'], blocks: ['heavyRam'] },
       'fydeos':        { tags: ['android', 'chromeos'], blocks: ['noNvidia'] },
       'q4os':          { tags: ['oldpc', 'windows'], blocks: [] },
       'endless':       { tags: ['family', 'school', 'offline'], blocks: [] },
@@ -4954,7 +5659,20 @@
       'puppy':         { tags: ['oldpc', 'light', 'usb'], blocks: [] },
       'freebsd':       { tags: ['unix', 'bsd', 'servers'], blocks: ['experimental'] },
       'libernt':       { tags: ['nt', 'windows', 'experimental'], blocks: ['experimental'] },
-      'xnulinux':      { tags: ['xnu', 'macos', 'experimental'], blocks: ['experimental', 'heavyRam'] }
+      'xnulinux':      { tags: ['xnu', 'macos', 'experimental'], blocks: ['experimental', 'heavyRam'] },
+      'tails':         { tags: ['privacy', 'tor', 'usb', 'debian'], blocks: [] },
+      'fedora':        { tags: ['modern', 'dev', 'ai', 'gnome'], blocks: [] },
+      'debian':        { tags: ['stable', 'server', 'debian'], blocks: [] },
+      'cachyos':       { tags: ['gaming', 'arch', 'modern', 'rolling'], blocks: ['heavyRam'] },
+      'manjaro':       { tags: ['arch', 'modern'], blocks: [] },
+      'pikaos':        { tags: ['gaming', 'debian'], blocks: [] },
+      'archlinux':     { tags: ['arch', 'advanced', 'experimental'], blocks: ['experimental'] },
+      'nixos':         { tags: ['dev', 'advanced', 'experimental'], blocks: ['experimental'] },
+      'voidlinux':     { tags: ['oldpc', 'advanced', 'experimental'], blocks: ['experimental'] },
+      'gentoo':        { tags: ['advanced', 'experimental'], blocks: ['experimental'] },
+      'antix':         { tags: ['oldpc', 'light', '32bit'], blocks: [] },
+      'xubuntu':       { tags: ['oldpc', 'xfce', 'ubuntu'], blocks: [] },
+      'linuxlite':     { tags: ['windows', 'oldpc', 'xfce', 'ubuntu', 'light'], blocks: [] }
     };
 
     function encodeStateHash() {
@@ -5027,7 +5745,7 @@
       document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === target));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + target));
       if (title) document.getElementById('win-title').textContent = title;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTopInstant();
     }
 
 document.querySelectorAll('.dock-btn').forEach(btn => {
@@ -5144,21 +5862,41 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             ¿No conoces las piezas de tu PC? Abre <a href="https://antonsimal.github.io/Select-PC/" target="_blank" rel="noopener noreferrer" class="ext-link">Select-PC ↗</a>.
           </div>
         `;
-      } else if (stepKey === 'env_uses' && hasEnv && hasGaming) {
+      } else if (stepKey === 'env_uses' && hasEnv && (hasGaming || (Array.isArray(answers.uses) && answers.uses.includes('privacy')))) {
+        const hasPrivacy = Array.isArray(answers.uses) && answers.uses.includes('privacy');
+        if (hasPrivacy) {
+          html += `
+          <div class="compact-group" style="margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025));">
+            <label style="display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600;">
+              <span>🕵️ ¿Qué nivel de privacidad o anonimato buscas?</span>
+              <select id="route-privacy-sel" class="sort-select">
+                <option value="" ${!answers.privacyPref ? 'selected' : ''}>Sin preferencia</option>
+                <option value="daily" ${answers.privacyPref === 'daily' ? 'selected' : ''}>Uso diario privado, sin anuncios ni rastreo</option>
+                <option value="tor_usb" ${answers.privacyPref === 'tor_usb' ? 'selected' : ''}>Navegar sin dejar rastro en la PC (se usa desde una memoria USB)</option>
+                <option value="audit" ${answers.privacyPref === 'audit' ? 'selected' : ''}>Aprender seguridad informática o revisar redes</option>
+              </select>
+              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">La opción de memoria USB no instala nada en el disco duro y borra todo al apagar la computadora.</span>
+            </label>
+          </div>`;
+        }
+        if (hasGaming) {
         html += `
           <div class="compact-group" style="margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025));">
             <label style="display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:600;">
               <span>🎮 ¿Cómo prefieres jugar?</span>
               <select id="route-gaming-sel" class="sort-select">
                 <option value="" ${!answers.gamingPref ? 'selected' : ''}>Sin preferencia</option>
-                <option value="console" ${answers.gamingPref === 'console' ? 'selected' : ''}>Estilo consola (Bazzite)</option>
-                <option value="perf" ${answers.gamingPref === 'perf' ? 'selected' : ''}>Máximo rendimiento / streaming (Nobara)</option>
-                <option value="hybrid" ${answers.gamingPref === 'hybrid' ? 'selected' : ''}>Trabajo diario + juegos NVIDIA (Pop!_OS)</option>
+                <option value="console" ${answers.gamingPref === 'console' ? 'selected' : ''}>Parecido a una consola de videojuegos (fácil y difícil de romper)</option>
+                <option value="perf" ${answers.gamingPref === 'perf' ? 'selected' : ''}>Pensado para jugar y transmitir en vivo con buen rendimiento</option>
+                <option value="hybrid" ${answers.gamingPref === 'hybrid' ? 'selected' : ''}>Para trabajar de día y jugar de noche (ideal si tienes NVIDIA)</option>
+                <option value="cachy" ${answers.gamingPref === 'cachy' ? 'selected' : ''}>Que exprime al máximo la velocidad de una PC reciente</option>
+                <option value="pika" ${answers.gamingPref === 'pika' ? 'selected' : ''}>Estable pero preparado con extras para juegos modernos</option>
               </select>
               <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;"><b>Estilo consola</b> se actualiza solo y es difícil de romper (parecido a Steam Deck).</span>
             </label>
           </div>
         `;
+        }
       } else if (stepKey === 'style' && hasStyle) {
         html += `
           <div class="hw-extra-grid visible-route-grid" style="margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2, rgba(0,0,0,0.025)); display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
@@ -5166,38 +5904,40 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
               <span>Estilo de escritorio preferido</span>
               <select id="route-de-sel" class="sort-select">
                 <option value="" ${!answers.desktopPref ? 'selected' : ''}>Sin preferencia</option>
-                <option value="win11" ${answers.desktopPref === 'win11' ? 'selected' : ''}>Clásico con barra abajo (tipo Windows)</option>
-                <option value="mac" ${answers.desktopPref === 'mac' ? 'selected' : ''}>Dock limpio centrado (tipo macOS)</option>
-                <option value="kde" ${answers.desktopPref === 'kde' ? 'selected' : ''}>KDE Plasma (muy personalizable)</option>
-                <option value="chrome" ${answers.desktopPref === 'chrome' ? 'selected' : ''}>Tipo Chromebook / Android</option>
-                <option value="studio" ${answers.desktopPref === 'studio' ? 'selected' : ''}>Enfocado en audio y video</option>
-                <option value="edu" ${answers.desktopPref === 'edu' ? 'selected' : ''}>Educativo y para niños</option>
+                <option value="win11" ${answers.desktopPref === 'win11' ? 'selected' : ''}>Barra abajo y menú de inicio (parecido a Windows)</option>
+                <option value="mac" ${answers.desktopPref === 'mac' ? 'selected' : ''}>Barra de íconos limpia al centro (parecido a Mac)</option>
+                <option value="kde" ${answers.desktopPref === 'kde' ? 'selected' : ''}>Que me deje cambiar colores, paneles y casi todo</option>
+                <option value="chrome" ${answers.desktopPref === 'chrome' ? 'selected' : ''}>Sencillo tipo tableta, Chromebook o celular Android</option>
+                <option value="studio" ${answers.desktopPref === 'studio' ? 'selected' : ''}>Preparado para editar música, fotos y video</option>
+                <option value="edu" ${answers.desktopPref === 'edu' ? 'selected' : ''}>Pensado para tareas escolares y niños</option>
+                <option value="xfce" ${answers.desktopPref === 'xfce' ? 'selected' : ''}>Muy simple, clásico y rápido para ahorrar memoria</option>
+                    <option value="lite_fast" ${answers.desktopPref === 'lite_fast' ? 'selected' : ''}>Ligero, directo y parecido a Windows (sin programas extra ni complicaciones)</option>
               </select>
               <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">Define cómo se ve la pantalla principal (menú de inicio, barra de tareas o dock).</span>
             </label>
             ${showAdvFocus ? `
             <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
-              <span>¿Te interesa algún enfoque especial?</span>
+              <span>¿Qué te gustaría que priorice tu sistema?</span>
               <select id="route-adv-sel" class="sort-select">
-                <option value="" ${!answers.advFocus ? 'selected' : ''}>Ninguno (opciones seguras)</option>
-                <option value="arch" ${answers.advFocus === 'arch' ? 'selected' : ''}>Siempre actualizado / Arch (EndeavourOS)</option>
-                <option value="opensuse" ${answers.advFocus === 'opensuse' ? 'selected' : ''}>Control total + copias automáticas (openSUSE)</option>
-                <option value="bsd" ${answers.advFocus === 'bsd' ? 'selected' : ''}>Unix clásico / servidor (FreeBSD)</option>
-                <option value="nt" ${answers.advFocus === 'nt' ? 'selected' : ''}>Compatibilidad experimental Windows NT (LiberNT)</option>
-                <option value="arm" ${answers.advFocus === 'arm' ? 'selected' : ''}>Experimental ARM64 (XNULinux)</option>
+                <option value="" ${!answers.advFocus ? 'selected' : ''}>Lo más recomendable para mí (sin complicarme)</option>
+                <option value="fedora" ${answers.advFocus === 'fedora' ? 'selected' : ''}>Novedades frecuentes pero con buen respaldo y estabilidad</option>
+                <option value="debian" ${answers.advFocus === 'debian' ? 'selected' : ''}>Que casi nunca cambie y dure años sin fallar</option>
+                <option value="opensuse" ${answers.advFocus === 'opensuse' ? 'selected' : ''}>Volver atrás fácilmente si una actualización sale mal</option>
+                <option value="manjaro" ${answers.advFocus === 'manjaro' ? 'selected' : ''}>Tener programas muy nuevos con una tienda fácil de usar</option>
+                <option value="arch" ${answers.advFocus === 'arch' ? 'selected' : ''}>Programas siempre al día con instalación guiada</option>
+                <option value="archpure" ${answers.advFocus === 'archpure' ? 'selected' : ''}>Armar mi sistema desde cero y aprender cómo funciona todo</option>
+                <option value="nixos" ${answers.advFocus === 'nixos' ? 'selected' : ''}>Guardar toda mi configuración en un archivo para repetirla en otra PC</option>
+                <option value="void" ${answers.advFocus === 'void' ? 'selected' : ''}>Un sistema mínimo, muy rápido y diferente a lo común</option>
+                <option value="gentoo" ${answers.advFocus === 'gentoo' ? 'selected' : ''}>Adaptar y compilar cada programa a la medida de mi equipo</option>
+                <option value="antix" ${answers.advFocus === 'antix' ? 'selected' : ''}>Rescatar una computadora muy vieja con muy poca memoria</option>
+                <option value="bsd" ${answers.advFocus === 'bsd' ? 'selected' : ''}>Probar una alternativa clásica muy usada en servidores</option>
+                <option value="nt" ${answers.advFocus === 'nt' ? 'selected' : ''}>Probar un experimento para correr programas antiguos de Windows</option>
+                <option value="vailux" ${answers.advFocus === 'vailux' ? 'selected' : ''}>Probar un sistema nuevo de diseño moderno parecido a Windows 11</option>
+                <option value="arm" ${answers.advFocus === 'arm' ? 'selected' : ''}>Probar un experimento técnico en procesadores tipo Mac M1–M4</option>
               </select>
-              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">Opcional, pensado para usuarios con experiencia o curiosidad técnica.</span>
+              <span style="font-size:11.5px; font-weight:400; color:var(--mute); line-height:1.35;">Opcional: elige solo cómo te gustaría que se comporte, nosotros te decimos qué sistema encaja.</span>
             </label>` : ''}
-            ${hasGaming ? `
-            <label style="display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600;">
-              <span>🎮 ¿Cómo prefieres jugar?</span>
-              <select id="route-gaming-sel" class="sort-select">
-                <option value="" ${!answers.gamingPref ? 'selected' : ''}>Sin preferencia</option>
-                <option value="console" ${answers.gamingPref === 'console' ? 'selected' : ''}>Estilo consola (Bazzite)</option>
-                <option value="perf" ${answers.gamingPref === 'perf' ? 'selected' : ''}>Máximo rendimiento / streaming (Nobara)</option>
-                <option value="hybrid" ${answers.gamingPref === 'hybrid' ? 'selected' : ''}>Trabajo diario + juegos NVIDIA (Pop!_OS)</option>
-              </select>
-            </label>` : ''}
+
           </div>
         `;
       }
@@ -5231,9 +5971,25 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       document.getElementById('route-gaming-sel')?.addEventListener('change', (e) => {
         answers.gamingPref = e.target.value; updateLiveRanking(); showToast('Preferencia de juego actualizada');
       });
+      document.getElementById('route-privacy-sel')?.addEventListener('change', (e) => {
+        answers.privacyPref = e.target.value; updateLiveRanking(); showToast('Preferencia de privacidad actualizada');
+      });
       document.getElementById('route-adv-sel')?.addEventListener('change', (e) => {
         answers.advFocus = e.target.value; updateLiveRanking(); showToast('Enfoque especial actualizado');
       });
+    }
+
+    function scrollToTopInstant() {
+      const goTop = () => {
+        try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (_) { window.scrollTo(0, 0); }
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        const winEl = document.querySelector('.window-body, .mac-window, .app-window, main');
+        if (winEl && typeof winEl.scrollTop === 'number') winEl.scrollTop = 0;
+      };
+      goTop();
+      requestAnimationFrame(goTop);
+      setTimeout(goTop, 60);
     }
 
     function renderQuestion() {
@@ -5282,19 +6038,45 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 .map(([v,l]) => `<button type="button" class="pill-choice ${(answers.gpu||'integrated')===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
             </div>
           </div>` : `<div class="cascade-tip">Omitimos la pregunta de tarjeta gráfica porque no hace falta para este tipo de equipo.</div>`) : ''}
+          ${hasOrigin && hasPc ? `
+          <div class="compact-group" style="margin-top:10px; margin-bottom:2px;">
+            <p class="compact-group-title">Detalles rápidos del equipo (opcionales — auto-configuran tu script .sh y BIOS)</p>
+            <div class="pill-choice-row" style="margin-bottom:6px;" data-g="hwDisk">
+              ${[['ssd','⚡ Tiene SSD / NVMe'],['hdd','💿 Disco mecánico (HDD)'],['','❔ No sé qué disco tiene']]
+                .map(([v,l]) => `<button type="button" class="pill-choice ${(answers.hwDisk||'')===v?'selected':''}" data-v="${v}">${l}</button>`).join('')}
+            </div>
+            <div class="pill-choice-row" data-hw-flags="1">
+              <button type="button" class="pill-choice ${answers.hwLaptop?'selected':''}" data-hw-flag="hwLaptop">💻 Es laptop (TLP)</button>
+              <button type="button" class="pill-choice ${answers.hwPrinter?'selected':''}" data-hw-flag="hwPrinter">🖨️ Impresora / escáner / BT</button>
+              <button type="button" class="pill-choice ${answers.hwOld32?'selected':''}" data-hw-flag="hwOld32">🕰️ PC muy antigua (32 bits)</button>
+            </div>
+          </div>` : ''}
         `;
-        container.querySelectorAll('.pill-choice-row').forEach(row => {
+        container.querySelectorAll('.pill-choice-row[data-g]').forEach(row => {
           const g = row.getAttribute('data-g');
           row.querySelectorAll('.pill-choice').forEach(btn => {
             btn.addEventListener('click', () => {
               answers[g] = btn.getAttribute('data-v');
-              if (answers.pc === 'old' || answers.origin === 'chromeos' || answers.origin === 'none') {
+              if (g === 'hwDisk') {
+                if (answers.hwDisk === 'ssd') answers.disk = '60+';
+              } else if (answers.pc === 'old' || answers.origin === 'chromeos' || answers.origin === 'none') {
                 answers.gpu = 'integrated';
               } else if (!answers.gpu) {
                 answers.gpu = 'integrated';
               }
               renderQuestion();
             });
+          });
+        });
+        container.querySelectorAll('[data-hw-flag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const flag = btn.getAttribute('data-hw-flag');
+            answers[flag] = !answers[flag];
+            if (flag === 'hwOld32') {
+              answers.arch = answers.hwOld32 ? 'i386' : 'x86_64';
+              if (answers.hwOld32) answers.pc = 'old';
+            }
+            renderQuestion();
           });
         });
       } else if (q.key === 'env_uses') {
@@ -5305,7 +6087,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           ['school','🎓','Estudio o niños','Google Classroom, Canva, tareas y juegos educativos.'],
           ['creative','🎨','Diseño, ingeniería o datos','Photoshop, Premiere, AutoCAD, FlexSim, Minitab, MATLAB.'],
           ['gaming','🎮','Videojuegos','Steam, itch.io, Epic Games, Minecraft, Proton.'],
-          ['android','📱','Apps de Android','Apps y juegos de Google Play o APK en la PC.'],
+          ['android','📱','Juegos de Google Play / APK','Apps y juegos de Android en la PC (filtramos las compatibles).'],
           ['dev','💻','Programación y desarrollo','VS Code, Git, Docker, Python, bases de datos y terminal.'],
           ['stream','🎙️','Streaming, video y audio','OBS Studio, podcasts, música y edición multimedia.'],
           ['ai','🤖','Inteligencia artificial local','Ollama, notebooks de datos y herramientas de IA en tu PC.'],
@@ -5420,7 +6202,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           { v: 'cad', e: '📐', l: 'Ingeniería, CAD y simulación', d: 'AutoCAD, SolidWorks, Revit, FlexSim, Arena, MATLAB.', show: answers.uses.includes('creative') || answers.env === 'school' || answers.env === 'business' },
           { v: 'automation', e: '⚙️', l: 'Automatización industrial / PLC', d: 'TIA Portal, Studio 5000, RSLogix, LabVIEW, Proteus, SCADA.', show: answers.uses.includes('creative') || answers.env === 'school' || answers.env === 'business' },
           { v: 'stats', e: '📈', l: 'Estadística y análisis de datos', d: 'SPSS, Minitab, Stata, SAS, Power BI, JMP.', show: answers.uses.includes('creative') || answers.uses.includes('school') || answers.env === 'school' || answers.env === 'business' },
-          { v: 'anticheat', e: '🛡️', l: 'Juegos con anti-cheat', d: 'Valorant, Fortnite, Call of Duty, League of Legends, FIFA.', show: answers.uses.includes('gaming') },
+          { v: 'anticheat', e: '🛡️', l: 'Juegos con anti-cheat', d: 'Valorant, Call of Duty, League of Legends, FIFA (Fortnite ya corre en beta con requisitos extra).', show: answers.uses.includes('gaming') },
           { v: 'winonly', e: '🧾', l: 'Contabilidad, ERP o solo Windows', d: 'CONTPAQi, Aspel, SAP GUI, SAT o apps de oficina exclusivas.', show: answers.env === 'business' || answers.origin === 'windows' }
         ];
         const visibleProps = showAllPropOptions
@@ -5442,6 +6224,27 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
             }).join('')}
           </div>
           ${hiddenCount > 0 ? `<button type="button" id="btn-show-all-props" class="cascade-show-all-btn">Ver las ${hiddenCount} categorías ocultas</button>` : (showAllPropOptions ? `<button type="button" id="btn-hide-extra-props" class="cascade-show-all-btn">Mostrar solo las relevantes para mí</button>` : '')}
+          <div class="blocker-section">
+            <strong style="font-size:13.2px; color:var(--ink);">⚠️ ¿Hay algún programa o juego que necesites sí o sí (bloqueo real)?</strong>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--mute);">Si marcas alguno incompatible en Linux, te avisaremos antes de instalar y recomendaremos <strong>Dual Boot</strong> (conservar Windows para ese programa) más el equivalente más cercano.</p>
+            <div class="blocker-grid">
+              ${[
+                ['excel_macros', '📊 Excel con macros / VBA'],
+                ['adobe_cc', '🎨 Adobe Photoshop / Premiere'],
+                ['cad_3d', '📐 AutoCAD / SolidWorks'],
+                ['valorant', '🎯 Valorant'],
+                ['lol', '⚔️ League of Legends'],
+                ['eafc', '⚽ FIFA / EA FC'],
+                ['fortnite', '🏝️ Fortnite (EAC v2 beta)']
+              ].map(([bv, bl]) => {
+                const bchk = (answers.blockers || []).includes(bv);
+                return `<label class="check-card ${bchk?'checked':''}" style="padding:7px 10px; font-size:12.2px;">
+                  <input type="checkbox" data-blocker="${bv}" ${bchk?'checked':''} />
+                  <div><span class="opt-label" style="font-size:12.2px;">${bl}</span></div>
+                </label>`;
+              }).join('')}
+            </div>
+          </div>
         `;
         document.getElementById('btn-show-all-props')?.addEventListener('click', () => {
           showAllPropOptions = true; renderQuestion();
@@ -5449,7 +6252,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         document.getElementById('btn-hide-extra-props')?.addEventListener('click', () => {
           showAllPropOptions = false; renderQuestion();
         });
-        container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        container.querySelectorAll('input[type="checkbox"]:not([data-blocker])').forEach(cb => {
           cb.addEventListener('change', () => {
             const val = cb.value;
             let list = Array.isArray(answers.prop) ? [...answers.prop] : [];
@@ -5460,6 +6263,16 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
               else list = list.filter(x => x !== val);
             }
             answers.prop = list;
+            renderQuestion();
+          });
+        });
+        container.querySelectorAll('input[data-blocker]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const bv = cb.getAttribute('data-blocker');
+            let blist = Array.isArray(answers.blockers) ? [...answers.blockers] : [];
+            if (cb.checked) { if (!blist.includes(bv)) blist.push(bv); }
+            else blist = blist.filter(x => x !== bv);
+            answers.blockers = blist;
             renderQuestion();
           });
         });
@@ -5488,7 +6301,23 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
               </button>
             `).join('')}
           </div>
+          <div class="compact-group" style="margin-top:14px; margin-bottom:2px;">
+            <p class="compact-group-title">¿Cuánto riesgo quieres tomar hoy? (Define tu estrategia de migración)</p>
+            <div class="pill-choice-row" data-risk-row="1">
+              ${[
+                ['try_safe', '🧪 Solo probar sin riesgo (DistroSea / USB Live)'],
+                ['dual_boot', '⚖️ Tengo dudas o dependo de Windows (Dual Boot)'],
+                ['clean_install', '🧹 PC lenta sin datos críticos (reemplazo limpio)']
+              ].map(([rv, rl]) => `<button type="button" class="pill-choice ${(answers.riskLevel||'')===rv?'selected':''}" data-risk="${rv}">${rl}</button>`).join('')}
+            </div>
+          </div>
         `;
+        container.querySelectorAll('[data-risk]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            answers.riskLevel = btn.getAttribute('data-risk');
+            renderQuestion();
+          });
+        });
         container.querySelectorAll('.opt-card').forEach(card => {
           card.addEventListener('click', () => {
             answers.style = card.getAttribute('data-value');
@@ -5538,10 +6367,18 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         items.push(`<strong>Módulos Edubuntu:</strong> ${lvTxt} (además de <a class="ext-link" href="https://www.gcompris.net/downloads-es.html" target="_blank" rel="noopener noreferrer">GCompris</a>, <a class="ext-link" href="https://godotengine.org/download/linux/" target="_blank" rel="noopener noreferrer">Godot</a> y <a class="ext-link" href="https://veyon.io/en/download/" target="_blank" rel="noopener noreferrer">Veyon</a>).`);
       }
       if (answers.extras.includes('android')) {
-        if (top.id === 'fydeos') {
-          items.push('<strong>Apps Android:</strong> integradas directamente en el subsistema de <a class="ext-link" href="https://fydeos.io/" target="_blank" rel="noopener noreferrer">FydeOS</a>.');
+        const aSup = ANDROID_SUPPORT[top.id] || 'limited';
+        if (aSup === 'native') {
+          items.push('<strong>Juegos Google Play / APK:</strong> integrados de fábrica en el subsistema Android de <a class="ext-link" href="https://fydeos.io/" target="_blank" rel="noopener noreferrer">FydeOS</a> (sin NVIDIA).');
+        } else if (top.id === 'bazzite') {
+          items.push('<strong>Juegos Google Play / APK:</strong> ejecuta <code>ujust setup-waydroid</code> en terminal para activar <a class="ext-link" href="https://docs.waydro.id/usage/install-on-desktops" target="_blank" rel="noopener noreferrer">Waydroid</a> ya preparado en Bazzite.');
+        } else if (aSup === 'great') {
+          const nvNote = answers.gpu === 'nvidia' ? ' Con NVIDIA requiere renderizado por software.' : '';
+          items.push(`<strong>Juegos Google Play / APK:</strong> compatible mediante <a class="ext-link" href="https://docs.waydro.id/usage/install-on-desktops" target="_blank" rel="noopener noreferrer">Waydroid</a> en sesión Wayland.${nvNote}`);
+        } else if (aSup === 'limited') {
+          items.push('<strong>Juegos Google Play / APK:</strong> este sistema requiere pasos extra (sesión Wayland / Weston o configuración avanzada) para usar Waydroid.');
         } else {
-          items.push('<strong>Apps Android:</strong> instala <a class="ext-link" href="https://docs.waydro.id/usage/install-on-desktops" target="_blank" rel="noopener noreferrer">Waydroid</a> (contenedor Android para Linux; mejor con Intel/AMD).');
+          items.push('<strong>Juegos Google Play / APK:</strong> ⚠️ este sistema <strong>no es recomendable de fábrica</strong> para apps Android/APK. Para eso conviene <strong>FydeOS</strong> (Intel/AMD) o <strong>Bazzite / Fedora / Ubuntu</strong> con Waydroid.');
         }
       }
       const aiRec = getRecommendedAiModel();
@@ -5702,9 +6539,15 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           }
         }
         if (a.uses.includes('privacy')) {
-          if (['mint-cinnamon','elementary','freebsd','parrot','opensuse','endless'].includes(d.id)) {
-            pts += 16; reasons.push({ type: 'plus', text: '+ Respetuosa con tu privacidad y sin telemetría' });
+          if (['tails','mint-cinnamon','elementary','freebsd','parrot','opensuse','endless'].includes(d.id)) {
+            pts += d.id === 'tails' ? 28 : 16;
+            reasons.push({ type: 'plus', text: '+ Respetuosa con tu privacidad y sin telemetría' });
           }
+        }
+        if (a.privacyPref === 'tor_usb' && d.id === 'tails') {
+          pts += 90; reasons.push({ type: 'plus', text: '+ Navegación anónima con Tor desde USB sin dejar rastro' });
+        } else if (a.privacyPref === 'audit' && d.id === 'parrot') {
+          pts += 95; reasons.push({ type: 'plus', text: '+ Enfocada en ciberseguridad y auditoría' });
         }
       }
       if (a.priorities && a.priorities.length) {
@@ -5717,14 +6560,14 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         if (a.priorities.includes('beauty') && ['zorin','elementary','deepin','pearos','ubuntu-budgie','kubuntu'].includes(d.id)) {
           pts += 22; reasons.push({ type: 'plus', text: '+ Interfaz visual muy cuidada' });
         }
-        if (a.priorities.includes('light') && ['puppy','q4os','lubuntu','mint-xfce'].includes(d.id)) {
+        if (a.priorities.includes('light') && ['puppy','q4os','lubuntu','mint-xfce','linuxlite'].includes(d.id)) {
           pts += 26; reasons.push({ type: 'plus', text: '+ Muy ligera y rápida' });
         }
         if (a.priorities.includes('custom') && ['kubuntu','kde-neon','endeavouros','opensuse'].includes(d.id)) {
           pts += 24; reasons.push({ type: 'plus', text: '+ Altamente personalizable' });
         }
         if (a.priorities.includes('offline') && ['endless','mint-cinnamon','ubuntu-lts','puppy'].includes(d.id)) {
-          pts += d.id === 'endless' ? 30 : (d.id === 'puppy' ? 28 : 14);
+          pts += d.id === 'endless' ? (a.env === 'school' ? 72 : 34) : (d.id === 'puppy' ? 28 : 14);
           reasons.push({ type: 'plus', text: '+ Funciona muy bien con poco o sin internet' });
         }
       }
@@ -5734,7 +6577,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         if (d.id === 'puppy') { pts += 68; reasons.push({ type: 'plus', text: '+ Ruta ideal para ≤ 2 GB RAM / 32 bits' }); }
         else if (d.id === 'q4os') { pts += 60; reasons.push({ type: 'plus', text: '+ Ruta ligera compatible con 32 bits' }); }
       } else if (a.ramTier === '4gb') {
-        if (d.id === 'lubuntu') { pts += 56; reasons.push({ type: 'plus', text: '+ Ruta equilibrada para 4 GB RAM' }); }
+        if (d.id === 'lubuntu') { pts += (a.disk === 'lt30' ? 84 : 56); reasons.push({ type: 'plus', text: '+ Ruta equilibrada para 4 GB RAM' }); }
         else if (d.id === 'mint-xfce') { pts += 48; reasons.push({ type: 'plus', text: '+ Escritorio Xfce ligero para 4 GB RAM' }); }
       } else if (a.ramTier === '8gb') {
         if (['mint-cinnamon', 'zorin', 'ubuntu-lts', 'anduinos', 'elementary', 'ubuntu-budgie'].includes(d.id)) {
@@ -5752,12 +6595,15 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           reasons.push({ type: 'plus', text: '+ Escritorio clásico tipo Windows' });
         }
         if (d.id === 'anduinos' && (a.style === 'rolling_new' || (a.priorities && a.priorities.includes('fresh')))) {
-          pts += 24;
+          pts += 40;
         }
       } else if (a.desktopPref === 'mac') {
         if (['elementary', 'pearos', 'deepin', 'ubuntu-budgie', 'vailuxos'].includes(d.id)) {
           pts += (d.id === 'elementary' || d.id === 'deepin' || d.id === 'pearos') ? 48 : 38;
           reasons.push({ type: 'plus', text: '+ Estética dock tipo macOS' });
+        }
+        if (d.id === 'elementary' && a.origin === 'macos' && a.priorities && a.priorities.includes('beauty') && a.priorities.includes('stable')) {
+          pts += 20;
         }
         if (d.id === 'pearos' && a.priorities && a.priorities.includes('beauty') && a.priorities.includes('custom')) {
           pts += 32;
@@ -5773,10 +6619,14 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         else if (d.id === 'kde-neon') { pts += 52; reasons.push({ type: 'plus', text: '+ KDE Plasma siempre al día' }); }
         else if (d.id === 'opensuse') { pts += 38; reasons.push({ type: 'plus', text: '+ Excelente integración con KDE Plasma' }); }
       } else if (a.desktopPref === 'chrome') {
+        if (d.id === 'fydeos') { pts += 38; reasons.push({ type: 'plus', text: '+ Ruta directa estilo Chromebook / apps Android' }); }
         if (d.id === 'fydeos') { pts += 72; reasons.push({ type: 'plus', text: '+ Experiencia Chromebook / apps Android' }); }
         else if (d.id === 'endless') { pts += 36; reasons.push({ type: 'plus', text: '+ Interfaz simple tipo aplicación' }); }
       } else if (a.desktopPref === 'studio') {
         if (d.id === 'ubuntu-studio') { pts += 74; reasons.push({ type: 'plus', text: '+ Suite de producción audio/video lista' }); }
+      } else if (a.desktopPref === 'lite_fast') {
+        if (d.id === 'linuxlite') { pts += 90; reasons.push({ type: 'plus', text: '+ Ligera, directa y familiar para usuarios de Windows' }); }
+        else if (['mint-xfce', 'xubuntu', 'zorin'].includes(d.id)) { pts += 24; }
       } else if (a.desktopPref === 'edu') {
         if (d.id === 'edubuntu') { pts += 68; reasons.push({ type: 'plus', text: '+ Apps educativas oficiales listas' }); }
         else if (d.id === 'endless') { pts += 56; reasons.push({ type: 'plus', text: '+ Seguridad y contenido offline para niños' }); }
@@ -5795,6 +6645,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       else if (a.advFocus === 'opensuse' && d.id === 'opensuse') { pts += 80; reasons.push({ type: 'plus', text: '+ Ruta directa YaST / Snapper' }); }
       else if (a.advFocus === 'bsd' && d.id === 'freebsd') { pts += 98; reasons.push({ type: 'plus', text: '+ Ruta directa Unix clásico (FreeBSD)' }); }
       else if (a.advFocus === 'nt' && d.id === 'libernt') { pts += 108; reasons.push({ type: 'plus', text: '+ Ruta directa NT experimental' }); }
+      else if (a.advFocus === 'vailux' && d.id === 'vailuxos') { pts += 130; reasons.push({ type: 'plus', text: '+ Ruta directa diseño experimental moderno' }); }
       else if (a.advFocus === 'arm' && d.id === 'xnulinux') { pts += 112; reasons.push({ type: 'plus', text: '+ Ruta directa experimental ARM64' }); }
       else if (a.advFocus === 'edubuntu' && d.id === 'edubuntu') { pts += 80; reasons.push({ type: 'plus', text: '+ Ruta directa suite educativa oficial' }); }
       else if (a.advFocus === 'endless' && d.id === 'endless') { pts += 84; reasons.push({ type: 'plus', text: '+ Ruta directa sistema inmutable offline' }); }
@@ -5803,6 +6654,14 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (importantQuestions.origin && d.categories.includes(a.origin)) {
         pts += 22;
         reasons.push({ type: 'plus', text: '+ Interfaz familiar prioritaria (×2)' });
+      }
+      if (a.hwOld32 || a.arch === 'i386') {
+        if (['q4os', 'antix', 'puppy'].includes(d.id)) {
+          pts += 90;
+          reasons.push({ type: 'plus', text: '+ Compatible con PC muy antigua / 32 bits' });
+        } else {
+          pts -= 60;
+        }
       }
       if (importantQuestions.pc && a.pc === 'old' && d.categories.includes('oldpc')) {
         pts += 24;
@@ -5822,20 +6681,39 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           reasons.push({ type: 'plus', text: '+ Buena para estudio/niños' });
         }
       }
-      if (importantQuestions.extras && a.extras.includes('android') && d.categories.includes('android')) {
-        pts += 24;
-        reasons.push({ type: 'plus', text: '+ Apps Android integradas (×2)' });
+      if (a.extras && a.extras.includes('android')) {
+        const aSup = ANDROID_SUPPORT[d.id] || 'limited';
+        if (aSup === 'native') {
+          if (a.gpu === 'nvidia') {
+            pts -= 120;
+            reasons.push({ type: 'minus', text: '✗ FydeOS no soporta tarjetas gráficas NVIDIA' });
+          } else {
+            pts += 70;
+            reasons.push({ type: 'plus', text: '+ Google Play y APK integrados de fábrica' });
+            if (importantQuestions.extras) pts += 24;
+          }
+        } else if (aSup === 'great') {
+          pts += (d.id === 'bazzite' ? 48 : 34);
+          reasons.push({ type: 'plus', text: d.id === 'bazzite' ? '+ Waydroid pre-integrado (ujust setup-waydroid)' : '+ Compatible con Waydroid (Wayland nativo)' });
+          if (a.gpu === 'nvidia' && d.id === 'bazzite') pts += 12;
+        } else if (aSup === 'limited') {
+          pts -= 18;
+          reasons.push({ type: 'warn', text: '! Apps Android/APK requieren ajustes extra' });
+        } else if (aSup === 'no') {
+          pts -= 95;
+          reasons.push({ type: 'minus', text: '✗ No recomendada de fábrica para Google Play / APK' });
+        }
       }
 
       if (a.style === 'stable_easy' && ['mint-cinnamon', 'mint-xfce', 'zorin', 'endless'].includes(d.id)) {
         pts += 16;
         reasons.push({ type: 'plus', text: '+ Muy estable para uso diario' });
       }
-      if (a.style === 'rolling_new' && ['cachyos', 'popos', 'bazzite'].includes(d.id)) {
+      if (a.style === 'rolling_new' && ['popos', 'bazzite', 'nobara'].includes(d.id)) {
         pts += 16;
         reasons.push({ type: 'plus', text: '+ Actualizaciones frecuentes / modernas' });
       }
-      if (a.style === 'learn_deep' && ['cachyos', 'freebsd', 'libernt', 'xnulinux'].includes(d.id)) {
+      if (a.style === 'learn_deep' && ['freebsd', 'libernt', 'xnulinux', 'endeavouros'].includes(d.id)) {
         pts += 18;
         reasons.push({ type: 'plus', text: '+ Ideal para aprender a fondo' });
       }
@@ -5874,6 +6752,108 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       return 'deb';
     }
 
+    const BLOCKER_META = {
+      excel_macros: { label: 'Excel con macros avanzadas / VBA', equiv: 'OnlyOffice (buena compatibilidad .xlsx) o Microsoft 365 Web', forceDualBoot: true, reason: 'Las macros VBA complejas no funcionan al 100% fuera de Windows.' },
+      adobe_cc:     { label: 'Adobe Photoshop / Premiere', equiv: 'GIMP, Krita, Photopea o Kdenlive / DaVinci Resolve', forceDualBoot: true, reason: 'Adobe no ofrece versión nativa para Linux.' },
+      cad_3d:       { label: 'AutoCAD / SolidWorks', equiv: 'FreeCAD, LibreCAD o CADCraft', forceDualBoot: true, reason: 'AutoCAD y SolidWorks requieren Windows para proyectos nativos .dwg/.sldprt.' },
+      valorant:     { label: 'Valorant', equiv: 'Sin equivalente Linux (anti-cheat Vanguard)', forceDualBoot: true, reason: 'Riot Vanguard bloquea Linux a nivel de kernel.' },
+      lol:          { label: 'League of Legends', equiv: 'Sin equivalente Linux (anti-cheat Vanguard)', forceDualBoot: true, reason: 'Riot Vanguard impide ejecutar LoL en Linux.' },
+      eafc:         { label: 'FIFA / EA FC', equiv: 'Sin equivalente Linux (EA Anticheat)', forceDualBoot: true, reason: 'EA Anticheat bloquea Linux actualmente.' },
+      fortnite:     { label: 'Fortnite (EAC v2 beta)', equiv: 'Nativo vía Proton + Epic Games (beta dic 2026)', forceDualBoot: false, reason: 'Funciona en beta pero exige Secure Boot + TPM 2.0 activos y kernel/drivers firmados.' }
+    };
+
+    function isLowRamProfile() {
+      return answers.pc === 'old' || answers.pc === 'normal' || ['<=4', '4', '6', '8'].includes(String(answers.ramTier || ''));
+    }
+
+    function buildMigrationStrategy(top) {
+      const blockers = (answers.blockers || []).filter(b => BLOCKER_META[b]);
+      const prop = Array.isArray(answers.prop) ? answers.prop : [];
+      const hardBlockers = blockers.filter(b => BLOCKER_META[b].forceDualBoot);
+      const hasFortnite = blockers.includes('fortnite');
+      const hasPropRisk = prop.some(p => ['adobe', 'cad', 'automation', 'anticheat', 'winonly'].includes(p));
+
+      let mode = 'try_safe';
+      let modeLabel = 'Solo probar sin riesgo (DistroSea / USB Live)';
+      let modeClass = 'strategy-safe';
+      let modeReason = 'Ideal para explorar sin modificar tu disco duro ni tus archivos actuales.';
+
+      if (hardBlockers.length > 0) {
+        mode = 'dual_boot';
+        modeLabel = 'Dual Boot recomendado (conservar Windows)';
+        modeClass = 'strategy-warn';
+        modeReason = `Marcaste ${hardBlockers.length} bloqueo(s) real(es) (${hardBlockers.map(b => BLOCKER_META[b].label).join(', ')}). Mejor no borres Windows todavía.`;
+      } else if (answers.riskLevel === 'clean_install' && !hasPropRisk) {
+        mode = 'clean_install';
+        modeLabel = 'Reemplazo limpio en un solo paso';
+        modeClass = '';
+        modeReason = 'Elegiste PC lenta sin datos críticos y sin bloqueos reales: instalar limpio aprovecha todo el disco.';
+      } else if (answers.riskLevel === 'dual_boot' || hasPropRisk) {
+        mode = 'dual_boot';
+        modeLabel = 'Dual Boot recomendado (conserva Windows)';
+        modeClass = 'strategy-warn';
+        modeReason = 'Tienes dudas o usas programas de Windows: mantener ambos sistemas reduce el riesgo a cero.';
+      }
+
+      // BIOS / Secure Boot rules
+      let biosTitle = 'UEFI estándar (sin cambios urgentes)';
+      let biosText = 'Crea tu USB con Ventoy/Rufus en modo UEFI. Si el instalador no arranca o el Wi-Fi/NVIDIA no carga, desactiva Secure Boot temporalmente.';
+      if (hasFortnite) {
+        biosTitle = 'Secure Boot + TPM 2.0 ACTIVOS (Fortnite beta)';
+        biosText = 'Fortnite EAC v2 beta exige mantener <strong>Secure Boot</strong> y <strong>TPM 2.0</strong> activados en BIOS, además de kernel y drivers firmados.';
+      } else if (top && top.id === 'linuxlite') {
+        biosTitle = 'Desactivar Secure Boot (Linux Lite)';
+        biosText = '<strong>Linux Lite</strong> requiere entrar a la BIOS y <strong>desactivar Secure Boot</strong> antes de iniciar la USB instaladora.';
+      } else if (answers.hwOld32 || answers.arch === 'i386') {
+        biosTitle = 'PC antigua / 32 bits (BIOS Legacy)';
+        biosText = 'Tu equipo parece muy antiguo (32 bits): usa modo <strong>Legacy / CSM</strong> y prioriza <strong>Q4OS, antiX o Puppy Linux</strong>.';
+      }
+
+      // Profile advice
+      const profileNotes = [];
+      if (answers.env === 'school' || (answers.uses || []).includes('school') || (answers.eduLevels && answers.eduLevels.length)) {
+        profileNotes.push('<strong>Casa con niños / escuela:</strong> crea 1 cuenta administrador y 1 cuenta estándar, activa puntos de restauración (<strong>Timeshift</strong>) e incluye los módulos de <strong>Edubuntu</strong> según la edad.');
+      }
+      if (answers.env === 'business') {
+        profileNotes.push('<strong>Oficina / negocio:</strong> activamos firewall (<strong>UFW</strong>), gestor de contraseñas (<strong>Bitwarden / KeePassXC</strong>) y <strong>OnlyOffice</strong> compatible con .docx / .xlsx.');
+      }
+      if (answers.privacyPref || (top && top.id === 'tails')) {
+        profileNotes.push('<strong>Privacidad alta / viajes:</strong> sugiere usar <strong>Tails en USB</strong>, VPN (<strong>ProtonVPN / Mullvad</strong>) y cifrado de disco completo (<strong>LUKS</strong>).');
+      }
+
+      // Hardware auto-options summary
+      const hwChips = [];
+      if (answers.hwLaptop) hwChips.push('🔋 TLP (Laptop)');
+      if (answers.hwDisk === 'ssd') hwChips.push('💾 fstrim (SSD)');
+      if (answers.hwDisk === 'hdd') hwChips.push('💿 preload + BFQ (HDD)');
+      if (isLowRamProfile()) hwChips.push('🧠 ZRAM + EarlyOOM');
+      if (answers.gpu === 'nvidia') hwChips.push('🖥️ Drivers NVIDIA');
+      if (answers.hwPrinter) hwChips.push('🖨️ CUPS / HPLIP + BT');
+      if (answers.env === 'business') hwChips.push('🛡️ Firewall UFW');
+      if (answers.env === 'school' || (answers.uses || []).includes('school')) hwChips.push('🛡️ Timeshift + Edubuntu');
+
+      // Custom checklist
+      const checklist = [];
+      checklist.push('1. Haz respaldo de tus archivos importantes antes de tocar el disco.');
+      if (hasFortnite) checklist.push('2. Verifica en BIOS que Secure Boot y TPM 2.0 estén ACTIVOS.');
+      else if (top && top.id === 'linuxlite') checklist.push('2. Entra a la BIOS y desactiva Secure Boot antes de arrancar la USB.');
+      else if (answers.hwOld32 || answers.arch === 'i386') checklist.push('2. Prepara la USB en modo Legacy/MBR con Q4OS, antiX o Puppy Linux.');
+      else checklist.push('2. Crea la USB Live con Ventoy, Rufus o balenaEtcher.');
+      if (mode === 'try_safe') checklist.push('3. Prueba primero en DistroSea o en modo USB Live (sin instalar).');
+      else if (mode === 'dual_boot') checklist.push('3. En el instalador elige "Instalar junto a Windows" (Dual Boot).');
+      else checklist.push('3. Arranca desde la USB y elige instalación limpia en el disco.');
+      checklist.push(`4. Ya en ${top ? top.name : 'Linux'}, ejecuta tu script .sh pre-configurado desde la pestaña Terminal.`);
+
+      const slug = `${(top ? top.id : 'linux')}-${mode.replace('_', '-')}`.replace(/[^a-z0-9-]/gi, '').toLowerCase();
+      return {
+        mode, modeLabel, modeClass, modeReason,
+        blockers: blockers.map(b => ({ id: b, ...BLOCKER_META[b] })),
+        biosTitle, biosText, profileNotes, hwChips, checklist,
+        scriptFilename: `instalar-${slug}.sh`,
+        nvidiaWaydroidWarn: answers.gpu === 'nvidia' && (answers.extras || []).includes('android')
+      };
+    }
+
     function getRecommendedScriptAppIds(top) {
       // Base priorizada (Brave + VLC + visor PDF ArtCraft)
       const ids = new Set(['brave', 'vlc', 'ac_pdf']);
@@ -5889,7 +6869,20 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (answers.env === 'business' || prop.includes('winonly')) {
         ids.add('thunderbird');
         ids.add('bitwarden');
+        ids.add('keepassxc');
+        ids.add('onlyoffice');
         ids.add('remmina');
+      }
+      if (answers.privacyPref || (top && top.id === 'tails')) {
+        ids.add('protonvpn');
+        ids.add('mullvad');
+      }
+      if (answers.gpu === 'nvidia') {
+        ids.add('drivers');
+      }
+      if (answers.hwPrinter) {
+        ids.add('printers');
+        ids.add('hp_hplip');
       }
       if (answers.env === 'school' || uses.includes('school') || (answers.eduLevels && answers.eduLevels.length)) {
         ids.add('libreoffice');
@@ -5940,15 +6933,27 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (famSel && top && top.id) {
         famSel.value = mapDistroToFamily(top.id);
       }
-      const eduCb = document.getElementById('scr-opt-edu');
-      if (eduCb) {
-        eduCb.checked = (answers.env === 'school' || answers.uses.includes('school') || (answers.eduLevels && answers.eduLevels.length > 0));
-      }
+      const isSchool = (answers.env === 'school' || answers.uses.includes('school') || (answers.eduLevels && answers.eduLevels.length > 0));
+      const setCb = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+      setCb('scr-opt-edu', isSchool);
+      if (answers.hwLaptop) setCb('scr-opt-tlp', true);
+      if (answers.hwDisk === 'ssd') { setCb('scr-opt-fstrim', true); setCb('scr-opt-hdd', false); }
+      if (answers.hwDisk === 'hdd') { setCb('scr-opt-hdd', true); setCb('scr-opt-fstrim', false); }
+      if (isLowRamProfile()) setCb('scr-opt-zram', true);
+      if (isSchool) setCb('scr-opt-snapshot', true);
+      if (answers.env === 'business') setCb('scr-opt-ufw', true);
+
+      const strategy = buildMigrationStrategy(top);
+      window.__currentScriptFilename = strategy.scriptFilename;
+      const dlBtn = document.getElementById('btn-scr-download');
+      if (dlBtn) dlBtn.textContent = `Descargar ${strategy.scriptFilename}`;
+
       const banner = document.getElementById('scr-sync-banner');
       if (banner) {
         const famLabel = famSel?.options[famSel.selectedIndex]?.text || 'Linux';
+        const hwInfo = strategy.hwChips.length ? ` · Ajustes auto: ${strategy.hwChips.join(', ')}` : '';
         banner.style.display = 'block';
-        banner.innerHTML = `<strong>✨ Preseleccionado desde tu respuesta en el Asistente:</strong> marcamos <strong>${recIds.length} apps</strong> recomendadas para <strong>${escapeHtml(top.name)}</strong> (${escapeHtml(famLabel)}). Puedes ajustar las casillas abajo antes de copiar o descargar el script.`;
+        banner.innerHTML = `<strong>✨ Paquete listo para ${escapeHtml(top.name)}:</strong> marcamos <strong>${recIds.length} apps</strong> (${escapeHtml(famLabel)})${escapeHtml(hwInfo)}. Revisa tus opciones antes de copiar o descargar <code>${escapeHtml(strategy.scriptFilename)}</code>.`;
       }
       if (typeof renderScriptBuilder === 'function') {
         renderScriptBuilder();
@@ -6007,8 +7012,42 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       ` : '';
 
       const androidWarn = (answers.extras.includes('android') && answers.gpu === 'nvidia')
-        ? `<div class="compat-box"><strong>Nota importante sobre NVIDIA + Android:</strong> FydeOS no soporta tarjetas gráficas NVIDIA, por eso priorizamos una distro Linux estándar. Podrás probar emulación o contenedores compatibles.</div>`
+        ? `<div class="compat-box"><strong>Nota importante sobre NVIDIA + Android:</strong> FydeOS y Waydroid tienen limitaciones fuertes con tarjetas gráficas NVIDIA, por eso priorizamos una distro Linux estándar. Podrás probar emulación o contenedores compatibles.</div>`
         : '';
+      const strategy = buildMigrationStrategy(top);
+      const strategyHtml = `
+        <div class="strategy-card ${strategy.modeClass}">
+          <div class="strategy-head">
+            <div>
+              <strong style="font-size:14.5px; color:var(--ink);">🧭 Estrategia automática: ${escapeHtml(strategy.modeLabel)}</strong>
+              <div style="font-size:12.4px; color:var(--mute); margin-top:2px;">${escapeHtml(strategy.modeReason)}</div>
+            </div>
+            <button id="btn-strategy-to-terminal" type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12.4px;">⚡ Ir a Terminal con todo listo →</button>
+          </div>
+          <div class="strategy-grid">
+            <div class="strategy-box">
+              <strong>🔐 BIOS / Secure Boot</strong><br />
+              <span style="font-weight:700;">${escapeHtml(strategy.biosTitle)}</span><br />
+              ${strategy.biosText}
+            </div>
+            <div class="strategy-box">
+              <strong>📋 Checklist personalizada</strong>
+              <ol class="strategy-checklist" style="list-style:none; padding-left:0;">
+                ${strategy.checklist.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+              </ol>
+            </div>
+          </div>
+          ${strategy.blockers.length ? `
+            <div class="strategy-box" style="margin-bottom:8px; border-color:rgba(217,119,6,0.45);">
+              <strong>⚠️ Bloqueos reales detectados:</strong>
+              <ul style="margin:5px 0 0; padding-left:18px;">
+                ${strategy.blockers.map(b => `<li><strong>${escapeHtml(b.label)}:</strong> ${escapeHtml(b.reason)} <em>Equivalente cercano:</em> ${escapeHtml(b.equiv)}.</li>`).join('')}
+              </ul>
+            </div>` : ''}
+          ${strategy.profileNotes.length ? `<div class="strategy-box" style="margin-bottom:8px;">${strategy.profileNotes.join('<br />')}</div>` : ''}
+          ${strategy.hwChips.length ? `<div class="strategy-chips">${strategy.hwChips.map(c => `<span class="strategy-chip">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
+        </div>
+      `;
 
       const swList = buildSoftwareList(top);
 
@@ -6016,10 +7055,11 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const rp = document.getElementById('result-panel');
       rp.style.display = 'block';
       rp.innerHTML = `
-        <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <button id="btn-back-to-quiz" type="button" class="btn btn-secondary" style="padding:6px 13px; font-size:12.5px;">← Regresar a las preguntas</button>
           <label class="dc-toggle ${!nogoRules.experimental ? 'active-imp' : ''}" style="font-size:12.5px; padding:6px 12px; cursor:pointer;">
             <input type="checkbox" id="res-toggle-exp" ${!nogoRules.experimental ? 'checked' : ''} />
-            <span>Mostrar también sistemas experimentales (7)</span>
+            <span>Mostrar también sistemas experimentales (6)</span>
           </label>
         </div>
         <div class="winner-box">
@@ -6050,17 +7090,21 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           <div class="reason-list">
             ${(top.reasons || []).map(r => `<span class="reason-pill reason-${r.type}">${r.text}</span>`).join('')}
           </div>
+          ${strategyHtml}
           ${compatHtml}
           ${androidWarn}
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
             <a href="${top.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Descargar ${top.name} ↗</a>
             ${DISTROSEA_MAP[top.id] ? `<a href="${DISTROSEA_MAP[top.id]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Pruébalo en tu navegador sin instalar nada">🖥 Probar sistema ↗</a>` : ''}
-            ${DISTRO_VIDEO_MAP[top.id] ? `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">▶ Ver video en ventana</button>` : `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">📘 Guía de instalación</button>`}
+            ${DISTRO_VIDEO_MAP[top.id] ? `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">▶ ${Array.isArray(DISTRO_VIDEO_MAP[top.id]) ? `Ver videos (${DISTRO_VIDEO_MAP[top.id].length})` : 'Ver video en ventana'}</button>` : `<button id="btn-watch-distro-video" type="button" class="btn btn-secondary">📘 Guía de instalación</button>`}
             <button id="btn-copy-result" type="button" class="btn btn-secondary">Copiar guía completa</button>
+            <button id="btn-download-plan" type="button" class="btn btn-secondary">📄 Descargar resumen (.txt)</button>
+            <button id="btn-compare-current-os" type="button" class="btn btn-secondary">⚖️ Comparar con mi sistema actual</button>
             <button id="btn-share-link" type="button" class="btn btn-secondary">Copiar enlace compartible</button>
             <button id="btn-print-guide" type="button" class="btn btn-secondary">Imprimir / Guardar PDF</button>
             ${isOverridden ? `<button id="btn-back-to-top" type="button" class="btn btn-secondary">Volver a ${autoTop.name}</button>` : ''}
+            <button id="btn-back-to-quiz-inline" type="button" class="btn btn-secondary">← Regresar</button>
             <button id="btn-restart" type="button" class="btn btn-secondary">Volver a empezar</button>
           </div>
         </div>
@@ -6237,6 +7281,105 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         renderResults();
       });
 
+      document.getElementById('btn-download-plan')?.addEventListener('click', () => {
+        const tryUrl = DISTROSEA_MAP[top.id] || '';
+        const vidEntry = DISTRO_VIDEO_MAP[top.id];
+        const firstVid = Array.isArray(vidEntry) ? vidEntry[0] : vidEntry;
+        const vidUrl = firstVid?.id ? 'https://www.youtube.com/watch?v=' + firstVid.id : '';
+        const termCmd = (typeof generateBashScript === 'function') ? generateBashScript().oneLiner : '';
+        const lines = [
+          'MIGRA LINUX — RESUMEN DE TU PLAN DE MIGRACIÓN',
+          '==============================================',
+          `Sistema recomendado: ${top.name} (${matchPct}% de afinidad)`,
+          `Edición: ${top.edition}`,
+          `Descripción: ${top.tagline}`,
+          `Requisitos mínimos: ${top.minSpecs}`,
+          `Requisitos óptimos: ${top.optSpecs}`,
+          `Descarga oficial: ${top.url}`,
+          tryUrl ? `Prueba en línea (DistroSea): ${tryUrl}` : 'Prueba en línea (DistroSea): no disponible',
+          vidUrl ? `Video guía: ${vidUrl}` : 'Video guía: no disponible',
+          '',
+          'Por qué encaja contigo:',
+          `  ${top.why}`,
+          '',
+          'Comando de mantenimiento / instalación:',
+          `  ${termCmd}`,
+          '',
+          'Generado en https://antonsimal.github.io/migra-linux/'
+        ];
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `mi-plan-${top.id}.txt`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast('Resumen descargado como .txt');
+      });
+
+      const goBackToQuiz = () => {
+        rp.style.display = 'none';
+        document.getElementById('quiz-panel').style.display = 'block';
+        const idxs = getActiveStepIndexes();
+        step = idxs[idxs.length - 1];
+        renderQuestion();
+        scrollToTopInstant();
+      };
+      document.getElementById('btn-back-to-quiz')?.addEventListener('click', goBackToQuiz);
+      document.getElementById('btn-back-to-quiz-inline')?.addEventListener('click', goBackToQuiz);
+
+      document.getElementById('btn-compare-current-os')?.addEventListener('click', () => {
+        const originMap = {
+          windows: { label: 'Windows (10 / 11)', speed: 'Medio: suele volverse más lento con el tiempo por procesos en segundo plano y actualizaciones pesadas.', privacy: 'Baja–media: incluye telemetría, sugerencias y anuncios integrados por defecto.', games: 'Muy alta: compatibilidad nativa con casi todos los juegos, incluidos Valorant, LoL y Call of Duty.', apps: 'Nativa para Office de escritorio, Adobe y AutoCAD; muchas herramientas de pago.' },
+          macos: { label: 'macOS', speed: 'Rápido en Mac recientes; puede frenarse en modelos Intel antiguos cuando dejan de recibir soporte.', privacy: 'Media–alta: buena protección local, aunque muy ligado al ecosistema iCloud y Apple ID.', games: 'Limitada: menos títulos nativos y sin soporte directo de Proton para la mayoría de juegos de Windows.', apps: 'Excelente en audio/video (Logic, Final Cut); software profesional mayormente de pago.' },
+          linux: { label: 'Tu Linux actual', speed: 'Depende de tu escritorio actual; cambiar a una opción más ligera o moderna mejora fluidez.', privacy: 'Alta: sin telemetría invasiva ni anuncios del sistema.', games: 'Alta con Steam/Proton; Fortnite ya cuenta con beta vía EAC Linux v2 en distros compatibles.', apps: 'Mismo ecosistema Linux (Flatpak, paquetes nativos, ArtCraft y herramientas abiertas).' }
+        };
+        const cur = originMap[answers.origin] || originMap.windows;
+        const fnTested = ['bazzite', 'cachyos', 'fedora', 'ubuntu-lts'].includes(top.id);
+        const fnCompat = fnTested
+          ? 'Probado oficialmente por Epic Games para Fortnite beta (EAC Linux v2)'
+          : (['nobara', 'debian'].includes(top.id)
+              ? 'Compatible / feedback abierto para Fortnite beta (EAC Linux v2) si cumple los requisitos de arranque'
+              : 'Revisa los 8 requisitos de EAC Linux v2 (TPM 2.0, Secure Boot, kernel firmado) si planeas jugar Fortnite beta');
+        const linuxSpeed = top.experimental
+          ? 'Configurable al gusto: suele ser muy ligero y rápido porque instala solo lo necesario.'
+          : 'Ágil y estable: menos procesos en segundo plano y sin antivirus pesado obligatorio.';
+        const linuxPrivacy = top.id === 'tails'
+          ? 'Máxima: navega por Tor, no instala nada en el disco y borra todo al apagar.'
+          : 'Alta: sin anuncios en el menú ni telemetría invasiva; tú decides qué instalar y compartir.';
+        const linuxGames = top.id === 'tails'
+          ? 'No está pensado para jugar; su prioridad es la privacidad y el anonimato.'
+          : `Muy buena en Steam con Proton (Elden Ring, CS2, Cyberpunk, indie). ${fnCompat}. Valorant, LoL y Call of Duty siguen requiriendo Windows.`;
+        const appsSummary = 'LibreOffice / OnlyOffice (.docx, .xlsx, .pptx), Firefox / Chrome, GIMP / Krita / DaVinci Resolve, suite ArtCraft, OBS, Blender, VS Code y Discord.';
+        const bd = document.getElementById('compare-os-modal-backdrop');
+        const sub = document.getElementById('compare-os-modal-subtitle');
+        const body = document.getElementById('compare-os-modal-body');
+        if (sub) sub.textContent = `${cur.label} frente a ${top.name}`;
+        if (body) {
+          body.innerHTML = `
+            <div class="table-wrap" style="margin-top:6px;">
+              <table class="live-status-grid">
+                <thead>
+                  <tr>
+                    <th style="width:18%;">Área</th>
+                    <th style="width:41%;">${cur.label}</th>
+                    <th style="width:41%;">${escapeHtml(top.name)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Velocidad</strong></td><td>${cur.speed}</td><td>${linuxSpeed}</td></tr>
+                  <tr><td><strong>Privacidad</strong></td><td>${cur.privacy}</td><td>${linuxPrivacy}</td></tr>
+                  <tr><td><strong>Juegos</strong></td><td>${cur.games}</td><td>${linuxGames}</td></tr>
+                  <tr><td><strong>Apps equivalentes</strong></td><td>${cur.apps}</td><td>${appsSummary}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:10px 0 0; font-size:12px; color:var(--mute);">
+              Consejo: si dependes de programas exclusivos de Windows (Adobe, AutoCAD, Valorant o LoL), conserva Windows en <strong>doble arranque</strong> y prueba Linux sin borrar tus archivos.
+            </p>`;
+        }
+        if (bd) bd.classList.add('open');
+      });
+
       document.getElementById('btn-restart').addEventListener('click', () => {
         step = 0;
         autoDetectedMode = false;
@@ -6247,6 +7390,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         answers.eduLevels = [];
         if (typeof clearAppProgress === 'function') clearAppProgress();
         hideInstantHwSuggestion();
+        scrollToTopInstant();
         const resEl = document.getElementById('detect-pc-result');
         if (resEl) resEl.style.display = 'none';
         rp.style.display = 'none';
@@ -6259,7 +7403,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       document.getElementById('btn-back-to-top')?.addEventListener('click', () => {
         manualWinnerOverrideId = null;
         renderResults();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTopInstant();
         showToast('Volviste a tu recomendación principal');
       });
 
@@ -6270,17 +7414,19 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           if (!id) return;
           manualWinnerOverrideId = id;
           renderResults();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToTopInstant();
           const chosen = DISTROS.find(d => d.id === id);
           showToast(`Guía actualizada para ${chosen ? chosen.name : 'la alternativa elegida'}`);
         });
       });
 
-      document.getElementById('btn-go-terminal-synced')?.addEventListener('click', () => {
+      const goTerminalSynced = () => {
         if (typeof syncScriptFromQuiz === 'function') syncScriptFromQuiz(top);
         switchTab('script', 'Instalador para terminal y script (.sh)');
-        showToast(`Selector listo con ${scriptSelectedIds.length} apps para ${top.name}`);
-      });
+        showToast(`Paquete listo (${scriptSelectedIds.length} apps) para ${top.name}`);
+      };
+      document.getElementById('btn-go-terminal-synced')?.addEventListener('click', goTerminalSynced);
+      document.getElementById('btn-strategy-to-terminal')?.addEventListener('click', goTerminalSynced);
 
       const shareBtn = document.getElementById('btn-share-link');
       if (shareBtn) {
@@ -6367,8 +7513,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       clearTimeout(window.__autoAdvanceTimer);
       const idxs = getActiveStepIndexes();
       const pos = idxs.indexOf(step);
-      if (pos > 0) { step = idxs[pos - 1]; renderQuestion(); }
-      else { showStartGate(); }
+      if (pos > 0) { step = idxs[pos - 1]; renderQuestion(); scrollToTopInstant(); }
+      else { showStartGate(); scrollToTopInstant(); }
     });
 
     document.getElementById('btn-next').addEventListener('click', () => {
@@ -6386,8 +7532,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
       const idxs = getActiveStepIndexes();
       const pos = idxs.indexOf(step);
-      if (pos >= 0 && pos < idxs.length - 1) { step = idxs[pos + 1]; renderQuestion(); }
-      else { renderResults(); }
+      if (pos >= 0 && pos < idxs.length - 1) { step = idxs[pos + 1]; renderQuestion(); scrollToTopInstant(); }
+      else { renderResults(); scrollToTopInstant(); }
     });
 
     // Catalog
@@ -6433,10 +7579,216 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
 
     let compareIds = [];
     let currentCatalogFilter = 'all';
+    let manualMyOsKey = '';
+
+    function detectCurrentOSKey() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+      if (ua.includes('windows') || plat.includes('win')) return 'windows';
+      if (ua.includes('mac os') || ua.includes('macintosh') || (plat.includes('mac') && !ua.includes('iphone') && !ua.includes('ipad'))) return 'macos';
+      if (ua.includes('cros')) return 'chromeos';
+      if (ua.includes('android')) return 'android';
+      if (ua.includes('iphone') || ua.includes('ipad')) return 'ios';
+      if (ua.includes('ubuntu')) return 'ubuntu';
+      if (ua.includes('fedora')) return 'fedora';
+      if (ua.includes('debian')) return 'debian';
+      if (ua.includes('mint')) return 'mint';
+      if (ua.includes('arch') || ua.includes('manjaro') || ua.includes('endeavour')) return 'arch';
+      if (ua.includes('suse') || ua.includes('opensuse')) return 'opensuse';
+      if (ua.includes('linux') || plat.includes('linux')) return 'linux';
+      return 'windows';
+    }
+
+    function getMySystemCard() {
+      const detectedKey = detectCurrentOSKey();
+      const key = manualMyOsKey || detectedKey;
+      const archGuess = (() => {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        if (ua.includes('arm64') || ua.includes('aarch64')) return 'arm64';
+        if (ua.includes('win64') || ua.includes('wow64') || ua.includes('x86_64') || ua.includes('x64')) return 'x86_64';
+        return 'x86_64';
+      })();
+      const profiles = {
+        windows: {
+          label: 'Windows (10 / 11)',
+          tagline: 'Sistema actual detectado en este equipo.',
+          why: 'Buen soporte para Office, Adobe, AutoCAD y juegos con anti-cheat de kernel; suele consumir más RAM y mostrar telemetría o anuncios.',
+          minSpecs: '4 GB RAM · 64 GB disco · TPM 2.0 (Win 11)',
+          optSpecs: '16 GB RAM · SSD NVMe',
+          speed: 'Medio (procesos en segundo plano y antivirus)',
+          privacy: 'Baja–media (telemetría y sugerencias)',
+          games: 'Muy alta (incluye Valorant, LoL, CoD y Fortnite)',
+          tahoe: 'No aplica',
+          url: 'https://www.microsoft.com/windows'
+        },
+        macos: {
+          label: 'macOS',
+          tagline: 'Sistema Apple detectado en este equipo.',
+          why: 'Muy fluido en Mac recientes y excelente para audio/video; limitado en juegos de Windows y ligado a ecosistema Apple.',
+          minSpecs: '8 GB RAM · Mac compatible',
+          optSpecs: '16 GB+ memoria unificada · SSD',
+          speed: 'Alto en equipos recientes',
+          privacy: 'Media–alta (vinculado a iCloud / Apple ID)',
+          games: 'Limitada (menos juegos nativos, sin Proton oficial)',
+          tahoe: 'Nativo en equipos recientes',
+          url: 'https://www.apple.com/macos/'
+        },
+        ubuntu: {
+          label: 'Ubuntu / Derivada',
+          tagline: 'Sistema GNU/Linux detectado en este navegador.',
+          why: 'Gran soporte de comunidad, tienda amplia y compatible con pruebas oficiales de Fortnite beta (EAC Linux v2) si cumples los 8 checks.',
+          minSpecs: '4 GB RAM · 25 GB disco',
+          optSpecs: '8–16 GB RAM · SSD',
+          speed: 'Ágil y estable',
+          privacy: 'Alta (sin anuncios del sistema)',
+          games: 'Alta (Steam/Proton + Fortnite beta EAC v2)',
+          tahoe: 'Compatible vía GNOME',
+          url: 'https://ubuntu.com/download'
+        },
+        fedora: {
+          label: 'Fedora Linux',
+          tagline: 'Sistema Fedora detectado en este navegador.',
+          why: 'Paquetes recientes con gran estabilidad; probada oficialmente por Epic Games para Fortnite beta (EAC Linux v2).',
+          minSpecs: '4 GB RAM · 25 GB disco',
+          optSpecs: '8–16 GB RAM · SSD',
+          speed: 'Muy ágil y moderna',
+          privacy: 'Alta (sin telemetría invasiva)',
+          games: 'Alta (Steam/Proton + Fortnite beta EAC v2)',
+          tahoe: 'Compatible vía GNOME',
+          url: 'https://fedoraproject.org/'
+        },
+        debian: {
+          label: 'Debian Linux',
+          tagline: 'Sistema Debian detectado en este navegador.',
+          why: 'Estabilidad clásica para uso continuo y servidores; puedes compararla con opciones más modernas o ligeras.',
+          minSpecs: '2 GB RAM · 15 GB disco',
+          optSpecs: '4–8 GB RAM · SSD',
+          speed: 'Muy ligero y estable',
+          privacy: 'Alta',
+          games: 'Buena (Steam/Proton)',
+          tahoe: 'Compatible con ajustes',
+          url: 'https://www.debian.org/'
+        },
+        mint: {
+          label: 'Linux Mint',
+          tagline: 'Sistema Linux Mint detectado en este navegador.',
+          why: 'Muy amigable para venir de Windows; compárala con otras opciones si buscas gaming más reciente o look macOS.',
+          minSpecs: '2–4 GB RAM · 20 GB disco',
+          optSpecs: '8 GB RAM · SSD',
+          speed: 'Muy ágil',
+          privacy: 'Alta',
+          games: 'Buena (Steam/Proton)',
+          tahoe: 'Compatible (Cinnamon/Xfce)',
+          url: 'https://linuxmint.com/'
+        },
+        arch: {
+          label: 'Arch / Derivada',
+          tagline: 'Sistema familia Arch detectado en este navegador.',
+          why: 'Paquetes siempre al día y control total; CachyOS cuenta con pruebas oficiales de Fortnite beta (EAC Linux v2).',
+          minSpecs: '2 GB RAM · 20 GB disco',
+          optSpecs: '8–16 GB RAM · SSD',
+          speed: 'Muy rápido y personalizable',
+          privacy: 'Alta',
+          games: 'Muy alta (Proton + kernel reciente)',
+          tahoe: 'Compatible con ajustes',
+          url: 'https://archlinux.org/'
+        },
+        opensuse: {
+          label: 'openSUSE',
+          tagline: 'Sistema openSUSE detectado en este navegador.',
+          why: 'Excelente administración con YaST y restauración instantánea con Snapper.',
+          minSpecs: '4 GB RAM · 40 GB disco',
+          optSpecs: '8–16 GB RAM · SSD',
+          speed: 'Ágil y confiable',
+          privacy: 'Alta',
+          games: 'Buena (Steam/Proton)',
+          tahoe: 'No especificado',
+          url: 'https://www.opensuse.org/'
+        },
+        chromeos: {
+          label: 'ChromeOS',
+          tagline: 'Sistema Chromebook detectado en este navegador.',
+          why: 'Rápido y centrado en navegador + apps Android; compáralo con FydeOS o Linux ligero para apps de escritorio completas.',
+          minSpecs: '4 GB RAM · 16 GB',
+          optSpecs: '8 GB RAM · SSD',
+          speed: 'Muy rápido en web',
+          privacy: 'Media (ligado a cuenta Google)',
+          games: 'Limitada (nube / Android)',
+          tahoe: 'No aplica',
+          url: 'https://chromeos.google/'
+        },
+        android: {
+          label: 'Android (móvil / tablet)',
+          tagline: 'Estás visitando desde un dispositivo Android.',
+          why: 'Elige arriba el sistema operativo de tu computadora para compararlo lado a lado con las distribuciones Linux.',
+          minSpecs: 'Variable (equipo móvil)',
+          optSpecs: 'PC / laptop para instalar Linux',
+          speed: 'Variable',
+          privacy: 'Depende del fabricante',
+          games: 'Juegos móviles / nube',
+          tahoe: 'No aplica',
+          url: 'https://www.android.com/'
+        },
+        ios: {
+          label: 'iOS / iPadOS',
+          tagline: 'Estás visitando desde un iPhone o iPad.',
+          why: 'Elige arriba el sistema operativo de tu computadora para compararlo lado a lado con las distribuciones Linux.',
+          minSpecs: 'Dispositivo móvil Apple',
+          optSpecs: 'PC / laptop para instalar Linux',
+          speed: 'Alto en móvil',
+          privacy: 'Alta en dispositivo',
+          games: 'Juegos móviles / Apple Arcade',
+          tahoe: 'No aplica',
+          url: 'https://www.apple.com/ios/'
+        },
+        linux: {
+          label: 'Linux (otra distribución)',
+          tagline: 'Sistema GNU/Linux detectado en este navegador.',
+          why: 'El navegador no siempre revela el nombre exacto de la distro por privacidad; puedes ajustarlo arriba para comparar.',
+          minSpecs: '2–4 GB RAM · 20 GB disco',
+          optSpecs: '8–16 GB RAM · SSD',
+          speed: 'Ágil y personalizable',
+          privacy: 'Alta (sin telemetría invasiva)',
+          games: 'Alta (Steam/Proton)',
+          tahoe: 'Según tu escritorio',
+          url: 'https://distrosea.com/es/'
+        }
+      };
+      const p = profiles[key] || profiles.windows;
+      return {
+        id: '__my_os__',
+        isMyOs: true,
+        osKey: key,
+        detectedKey,
+        name: `Mi sistema: ${p.label}`,
+        badge: manualMyOsKey ? 'Seleccionado por ti' : 'Detectado automáticamente',
+        tagline: p.tagline,
+        why: p.why,
+        minSpecs: p.minSpecs,
+        optSpecs: p.optSpecs,
+        speed: p.speed,
+        privacy: p.privacy,
+        games: p.games,
+        arch: [archGuess],
+        tahoe: p.tahoe,
+        url: p.url
+      };
+    }
+
+    function getDistroOrMyOs(id) {
+      if (id === '__my_os__') return getMySystemCard();
+      return DISTROS.find(d => d.id === id) || null;
+    }
     function renderCatalog(filter = currentCatalogFilter) {
       currentCatalogFilter = filter;
       const sortBy = document.getElementById('catalog-sort')?.value || 'default';
-      let list = filter === 'all' ? [...DISTROS] : DISTROS.filter(d => d.categories.includes(filter));
+      let list = filter === 'all'
+        ? [...DISTROS]
+        : (filter === 'demo'
+            ? DISTROS.filter(d => Boolean(DISTROSEA_MAP[d.id]))
+            : (filter === 'video'
+                ? DISTROS.filter(d => Boolean(DISTRO_VIDEO_MAP[d.id]))
+                : DISTROS.filter(d => d.categories.includes(filter))));
       if (sortBy === 'ram') {
         list.sort((a, b) => (RAM_FLOOR_MAP[a.id] ?? 4) - (RAM_FLOOR_MAP[b.id] ?? 4));
       } else if (sortBy === 'name') {
@@ -6444,7 +7796,44 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
       const countEl = document.getElementById('catalog-count');
       if (countEl) countEl.textContent = String(list.length);
-      document.getElementById('catalog-grid').innerHTML = list.map(d => `
+      const myOsCard = getMySystemCard();
+      const myOsHtml = `
+        <article class="item-card" style="border:2px solid var(--ubuntu-orange); background:color-mix(in srgb, var(--ubuntu-orange) 5%, transparent);">
+          <div class="badge-row" style="margin-bottom:2px;">
+            <span class="badge badge-orange">💻 ${escapeHtml(myOsCard.badge)}</span>
+            <span class="badge badge-plum">${escapeHtml(myOsCard.arch[0])}</span>
+          </div>
+          <h3>${escapeHtml(myOsCard.name)}</h3>
+          <p>${escapeHtml(myOsCard.tagline)}</p>
+          <p style="color:var(--mute); font-size:12.6px;">${escapeHtml(myOsCard.why)}</p>
+          <label style="display:flex; flex-direction:column; gap:4px; margin:8px 0 4px; font-size:12px; font-weight:600; color:var(--ink-2);">
+            <span>Ajustar si el navegador no mostró tu sistema exacto:</span>
+            <select id="my-os-catalog-sel" class="sort-select" style="width:100%; font-size:12.5px;">
+              <option value="" ${!manualMyOsKey ? 'selected' : ''}>Automático (${escapeHtml(myOsCard.detectedKey)})</option>
+              <option value="windows" ${manualMyOsKey === 'windows' ? 'selected' : ''}>Windows (10 / 11)</option>
+              <option value="macos" ${manualMyOsKey === 'macos' ? 'selected' : ''}>macOS</option>
+              <option value="ubuntu" ${manualMyOsKey === 'ubuntu' ? 'selected' : ''}>Ubuntu / Derivada</option>
+              <option value="fedora" ${manualMyOsKey === 'fedora' ? 'selected' : ''}>Fedora Linux</option>
+              <option value="debian" ${manualMyOsKey === 'debian' ? 'selected' : ''}>Debian Linux</option>
+              <option value="mint" ${manualMyOsKey === 'mint' ? 'selected' : ''}>Linux Mint</option>
+              <option value="arch" ${manualMyOsKey === 'arch' ? 'selected' : ''}>Arch / Derivada</option>
+              <option value="opensuse" ${manualMyOsKey === 'opensuse' ? 'selected' : ''}>openSUSE</option>
+              <option value="chromeos" ${manualMyOsKey === 'chromeos' ? 'selected' : ''}>ChromeOS</option>
+              <option value="linux" ${manualMyOsKey === 'linux' ? 'selected' : ''}>Otra distribución Linux</option>
+            </select>
+          </label>
+          <div class="item-foot">
+            <strong>Mín:</strong> ${escapeHtml(myOsCard.minSpecs)}<br />
+            <strong>Ópt:</strong> ${escapeHtml(myOsCard.optSpecs)}<br />
+            <div style="margin-top:8px;">
+              <label class="compare-toggle">
+                <input type="checkbox" class="cmp-cb" data-id="__my_os__" ${compareIds.includes('__my_os__') ? 'checked' : ''} />
+                <span>Comparar mi sistema (${compareIds.length}/3)</span>
+              </label>
+            </div>
+          </div>
+        </article>`;
+      document.getElementById('catalog-grid').innerHTML = myOsHtml + list.map(d => `
         <article class="item-card">
           <div class="badge-row" style="margin-bottom:2px;">
             <span class="badge ${d.experimental ? 'badge-exp' : 'badge-plum'}">${d.badge}</span>
@@ -6469,6 +7858,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
           </div>
         </article>
       `).join('');
+      document.getElementById('my-os-catalog-sel')?.addEventListener('change', (e) => {
+        manualMyOsKey = e.target.value;
+        renderCatalog(currentCatalogFilter);
+      });
       document.querySelectorAll('.btn-install-guide').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-id');
@@ -6504,13 +7897,13 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (compareIds.length < 2) {
         panel.style.display = compareIds.length === 1 ? 'block' : 'none';
         if (compareIds.length === 1) {
-          const one = DISTROS.find(d => d.id === compareIds[0]);
+          const one = getDistroOrMyOs(compareIds[0]);
           panel.innerHTML = `<div class="compare-head"><h3>Comparador: elegiste ${one?.name || ''} (1/3)</h3><button type="button" id="cmp-clear" class="btn btn-secondary" style="padding:6px 10px; font-size:12px;">Limpiar</button></div><p style="margin:0; font-size:13px; color:var(--ink-2);">Marca al menos <strong>1 sistema más</strong> en las tarjetas de abajo para ver la tabla lado a lado.</p>`;
           document.getElementById('cmp-clear')?.addEventListener('click', () => { compareIds = []; renderComparePanel(); renderCatalog(currentCatalogFilter); });
         }
         return;
       }
-      const sel = compareIds.map(id => DISTROS.find(d => d.id === id)).filter(Boolean);
+      const sel = compareIds.map(id => getDistroOrMyOs(id)).filter(Boolean);
       panel.style.display = 'block';
       panel.innerHTML = `
         <div class="compare-head">
@@ -6543,12 +7936,24 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
                 ${sel.map(d => `<td>${d.optSpecs}</td>`).join('')}
               </tr>
               <tr>
+                <td><strong>Velocidad / fluidez</strong></td>
+                ${sel.map(d => `<td>${d.isMyOs ? escapeHtml(d.speed) : (d.experimental ? 'Ligera / configurable' : 'Ágil y estable')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Privacidad</strong></td>
+                ${sel.map(d => `<td>${d.isMyOs ? escapeHtml(d.privacy) : (d.id === 'tails' ? 'Máxima (Tor en USB, sin rastro)' : 'Alta (sin anuncios ni telemetría)')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td><strong>Juegos (incl. Fortnite)</strong></td>
+                ${sel.map(d => `<td>${d.isMyOs ? escapeHtml(d.games) : (d.id === 'tails' ? 'No pensado para jugar' : (['bazzite','cachyos','fedora','ubuntu-lts'].includes(d.id) ? 'Alta · Probado por Epic (Fortnite beta EAC v2)' : (['nobara','debian'].includes(d.id) ? 'Alta · Compatible/feedback Fortnite beta EAC v2' : 'Buena con Steam/Proton (revisar EAC v2 para Fortnite)')))}</td>`).join('')}
+              </tr>
+              <tr>
                 <td><strong>Arquitectura</strong></td>
-                ${sel.map(d => `<td>${(HARDWARE_MATRIX[d.id]?.arch || ['x86_64']).join(', ')}</td>`).join('')}
+                ${sel.map(d => `<td>${d.isMyOs ? escapeHtml(d.arch.join(', ')) : (HARDWARE_MATRIX[d.id]?.arch || ['x86_64']).join(', ')}</td>`).join('')}
               </tr>
               <tr>
                 <td><strong>macOS Tahoe Installer</strong></td>
-                ${sel.map(d => `<td>${TAHOE_COMPAT[d.id] || 'No especificado'}</td>`).join('')}
+                ${sel.map(d => `<td>${d.isMyOs ? escapeHtml(d.tahoe) : (TAHOE_COMPAT[d.id] || 'No especificado')}</td>`).join('')}
               </tr>
               <tr>
                 <td><strong>Descarga oficial</strong></td>
@@ -7073,6 +8478,18 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       document.body.setAttribute('data-theme', valid);
       const sel = document.getElementById('theme-selector');
       if (sel) sel.value = valid;
+      const dR = document.querySelector('.traffic-lights .dot-r');
+      const dY = document.querySelector('.traffic-lights .dot-y');
+      const dG = document.querySelector('.traffic-lights .dot-g');
+      if (valid === 'macos') {
+        if (dR) { dR.title = 'Cerrar'; dR.setAttribute('aria-label', 'Cerrar'); }
+        if (dY) { dY.title = 'Minimizar'; dY.setAttribute('aria-label', 'Minimizar'); }
+        if (dG) { dG.title = 'Maximizar'; dG.setAttribute('aria-label', 'Maximizar'); }
+      } else {
+        if (dR) { dR.title = 'Minimizar'; dR.setAttribute('aria-label', 'Minimizar'); }
+        if (dY) { dY.title = 'Maximizar / Restaurar'; dY.setAttribute('aria-label', 'Maximizar o restaurar'); }
+        if (dG) { dG.title = 'Cerrar'; dG.setAttribute('aria-label', 'Cerrar'); }
+      }
       const iconSet = valid === 'windows' ? THEME_DOCK_ICONS.windows : (valid === 'macos' ? THEME_DOCK_ICONS.macos : THEME_DOCK_ICONS.gnome);
       document.querySelectorAll('.dock-btn[data-tab]').forEach(btn => {
         const tab = btn.getAttribute('data-tab');
@@ -7112,19 +8529,17 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       };
 
       const handleR = () => {
-        const theme = document.body.getAttribute('data-theme');
-        if (theme === 'windows') setMinimized(true); // Windows: — minimizar
-        else setMinimized(true); // macOS/GNOME: minimizar/ocultar suavemente
+        setMinimized(true); // macOS: cerrar/ocultar · GNOME/Windows: minimizar
       };
       const handleY = () => {
         const theme = document.body.getAttribute('data-theme');
-        if (theme === 'windows') toggleMaximize(); // Windows: □ maximizar
-        else setMinimized(true); // macOS/GNOME: amarillo minimizar
+        if (theme === 'macos') setMinimized(true); // macOS: amarillo minimizar
+        else toggleMaximize(); // GNOME/Windows: □ maximizar/restaurar
       };
       const handleG = () => {
         const theme = document.body.getAttribute('data-theme');
-        if (theme === 'windows') setMinimized(true); // Windows: × ocultar a la barra
-        else toggleMaximize(); // macOS/GNOME: verde maximizar
+        if (theme === 'macos') toggleMaximize(); // macOS: verde maximizar
+        else setMinimized(true); // GNOME/Windows: × cerrar (minimiza al dock)
       };
 
       dotR?.addEventListener('click', handleR);
@@ -7583,7 +8998,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const copyBtn = document.getElementById('btn-copy-post-cmd');
       if (!grid || !cmdOut) return;
 
-      const aptSupported = ['mint-cinnamon', 'mint-xfce', 'zorin', 'lubuntu', 'q4os', 'anduinos', 'elementary', 'ubuntu-budgie', 'ubuntu-lts', 'edubuntu', 'popos'].includes(top.id);
+      const aptSupported = ['mint-cinnamon', 'mint-xfce', 'zorin', 'lubuntu', 'q4os', 'anduinos', 'elementary', 'ubuntu-budgie', 'ubuntu-lts', 'edubuntu', 'popos', 'linuxlite'].includes(top.id);
       if (top.id === 'bazzite' || top.id === 'endless' || !aptSupported) postMode = 'flatpak';
 
       document.querySelectorAll('#post-install-card [data-pm]').forEach(btn => {
@@ -7718,7 +9133,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       { name: 'Minecraft (Java Edition)', cat: 'juegos', status: 'native', label: 'Nativo', note: 'Excelente rendimiento nativo con launchers como Prism Launcher.', url: 'https://prismlauncher.org/', urlText: 'Prism' },
       { name: 'Counter-Strike 2 / Dota 2 / TF2', cat: 'juegos', status: 'native', label: 'Nativo en Steam', note: 'Soporte oficial directo de Valve en Linux.', url: 'https://www.protondb.com/search?q=Counter-Strike%202', urlText: 'ProtonDB' },
       { name: 'Elden Ring / Cyberpunk 2077 / GTA V', cat: 'juegos', status: 'wine', label: 'Proton (Steam)', note: 'Funcionan muy bien activando Proton en Steam (revisa el reporte actual).', url: 'https://www.protondb.com/search?q=Cyberpunk%202077', urlText: 'ProtonDB' },
-      { name: 'Valorant / Fortnite / Call of Duty', cat: 'juegos', status: 'win', label: 'Incompatible (anti-cheat)', note: 'Sus sistemas anti-cheat de kernel bloquean Linux. Requieren doble arranque.', url: 'https://areweanticheatyet.com/', urlText: 'Ver lista' },
+      { name: 'Fortnite', cat: 'juegos', status: 'wine', label: 'Beta · Proton (EAC v2)', note: 'Jugable desde el 2 de dic de 2026 con el nuevo iniciador de Epic Games y EAC Linux v2 (eBPF + systemd). Probado por Epic en Bazzite, CachyOS, Fedora, Omarchy y Ubuntu (feedback abierto en Nobara; Debian y derivadas de Arch/Fedora pueden funcionar si firman el kernel). Exige 8 checks: TPM 2.0, Secure Boot, Measured Boot, kernel/drivers firmados (incl. NVIDIA), lockdown en integrity, BPF LSM, IOMMU y kexec deshabilitado. Steam Deck / Steam Machine no compatibles por ahora y torneos deshabilitados. Único juego actual con EAC v2 (los juegos con EAC v1 en Steam no requieren Secure Boot).', url: 'https://www.epicgames.com/help/fortnite-battle-royale-c-34254770/gameplay-c-33726977/can-i-play-fortnite-on-linux-a22610900?lang=es-ES', urlText: 'Guía oficial' },
+      { name: 'Valorant / Call of Duty', cat: 'juegos', status: 'win', label: 'Incompatible (anti-cheat)', note: 'Sus sistemas anti-cheat de kernel bloquean Linux. Requieren doble arranque.', url: 'https://areweanticheatyet.com/', urlText: 'Ver lista' },
       { name: 'League of Legends', cat: 'juegos', status: 'win', label: 'Incompatible (Vanguard)', note: 'Desde la llegada de Vanguard a nivel de kernel no corre en Linux.', url: 'https://areweanticheatyet.com/', urlText: 'Ver lista' },
       { name: 'itch.io (juegos indie)', cat: 'juegos', status: 'native', label: 'Nativo (Flathub)', note: 'App oficial de código abierto para descargar, actualizar y jugar títulos indie en Linux.', url: 'https://itch.io/app', urlText: 'itch.io' },
       { name: 'Dolby Atmos / Audio espacial', cat: 'diseno', status: 'native', label: 'Preset PipeWire', note: 'Sin app oficial de Dolby, pero Dolby-Atmos-Linux agrega perfiles espaciales para audífonos y altavoces en Easy Effects.', url: 'https://github.com/AntonSiMal/Dolby-Atmos-Linux', urlText: 'GitHub' },
@@ -7929,7 +9345,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       const doTlp = Boolean(document.getElementById('scr-opt-tlp')?.checked);
       const doFstrim = Boolean(document.getElementById('scr-opt-fstrim')?.checked);
       const doSnapshot = Boolean(document.getElementById('scr-opt-snapshot')?.checked);
-      const doDryRun = Boolean(document.getElementById('scr-opt-snapshot', 'scr-opt-dryrun')?.checked);
+      const doDryRun = Boolean(document.getElementById('scr-opt-dryrun')?.checked);
       const doDefaults = Boolean(document.getElementById('scr-opt-defaults')?.checked);
 
       const chosen = POST_APPS.filter(a => scriptSelectedIds.includes(a.id) && (isAiHardwareKnown() || (a.id !== 'ollama' && a.id !== 'alpaca')));
@@ -7962,7 +9378,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         const actions = [];
         if (family !== 'libernt') actions.push('reparar paquetes/repos previos');
         if (doSnapshot && family !== 'libernt' && family !== 'freebsd' && family !== 'nixos') actions.push('crear punto de restauración (Timeshift/Snapper)');
-        if (doUpdate) actions.push('actualizar el sistema base');
+        if (doUpdate) actions.push('actualizar el sistema base, Flatpak y Snap');
         if (chosen.length) actions.push(`instalar ${chosen.length} app${chosen.length === 1 ? '' : 's'} (${flatpaks.length + flatpakRefs.length} Flatpak, ${natives.length} nativas, ${tars.length} tar.gz, ${appimages.length} AppImage)`);
         const extras = [];
         if (doEdu) extras.push('Edubuntu');
@@ -8076,6 +9492,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         else if (family === 'gentoo') lines.push('sudo emerge --sync && sudo emerge --ask --update --deep --newuse @world');
         else if (family === 'nixos') lines.push('echo "En NixOS actualiza con: sudo nixos-rebuild switch --upgrade"');
         else if (family === 'libernt') lines.push('echo "LiberNT es experimental: revisa actualizaciones en https://libernt.com/"');
+        if (family !== 'libernt' && family !== 'freebsd') {
+          lines.push('if command -v flatpak >/dev/null 2>&1; then echo "==> Actualizando aplicaciones Flatpak..."; flatpak update -y || true; fi');
+          lines.push('if command -v snap >/dev/null 2>&1; then echo "==> Actualizando aplicaciones Snap..."; sudo snap refresh || true; fi');
+        }
         lines.push('');
       }
 
@@ -8499,7 +9919,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         lines.push('# Seguridad: activar cortafuegos UFW');
         if (family === 'deb' || family === 'xnulinux') {
           lines.push('sudo apt install -y ufw && sudo ufw default deny incoming && sudo ufw default allow outgoing');
-          if (selectedIds.includes('localsend')) {
+          if (scriptSelectedIds.includes('localsend')) {
             lines.push('# Permitir descubrimiento y envíos de LocalSend en la red Wi-Fi local');
             lines.push('sudo ufw allow 53317/tcp && sudo ufw allow 53317/udp');
           }
@@ -8597,10 +10017,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
 
       if (family !== 'libernt') {
-        lines.push('# Limpieza final: eliminar paquetes huérfanos y caché obsoleta (autoremove / autoclean)');
+        lines.push('# Limpieza final: eliminar paquetes huérfanos y caché obsoleta (autoremove / autopurge / autoclean)');
         lines.push('echo "==> Limpiando paquetes sobrantes y caché..."');
         if (family === 'deb' || family === 'xnulinux') {
-          lines.push('sudo apt autoremove -y && sudo apt autoclean -y');
+          lines.push('sudo apt autoremove -y && sudo apt autopurge -y && sudo apt autoclean -y');
         } else if (family === 'rpm') {
           lines.push('sudo dnf autoremove -y && sudo dnf clean packages -y');
         } else if (family === 'arch') {
@@ -8638,6 +10058,26 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
 
       // Concise direct copy-paste commands for terminal (no bash header/comments)
       const directCmds = [];
+      if (family !== 'libernt') {
+        if (family === 'deb' || family === 'xnulinux') {
+          directCmds.push('sudo dpkg --configure -a || true');
+          directCmds.push('sudo apt --fix-broken install -y || true');
+        } else if (family === 'rpm') {
+          directCmds.push('sudo dnf check || true');
+        } else if (family === 'arch') {
+          directCmds.push('sudo pacman -Syy || true');
+        } else if (family === 'suse') {
+          directCmds.push('sudo zypper verify || true');
+        } else if (family === 'freebsd') {
+          directCmds.push('sudo pkg check -d -a || true');
+        } else if (family === 'alpine') {
+          directCmds.push('sudo apk fix || true');
+        } else if (family === 'void') {
+          directCmds.push('sudo xbps-pkgdb -a || true');
+        } else if (family === 'gentoo') {
+          directCmds.push('sudo emaint --check all || true');
+        }
+      }
       if (doUpdate) {
         if (family === 'deb' || family === 'xnulinux') directCmds.push('sudo apt update && sudo apt upgrade -y');
         else if (family === 'rpm') directCmds.push('sudo dnf upgrade --refresh -y');
@@ -8648,6 +10088,10 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         else if (family === 'void') directCmds.push('sudo xbps-install -Su');
         else if (family === 'gentoo') directCmds.push('sudo emerge --sync');
         else if (family === 'nixos') directCmds.push('sudo nixos-rebuild switch --upgrade');
+        if (family !== 'libernt' && family !== 'freebsd') {
+          directCmds.push('(command -v flatpak >/dev/null 2>&1 && flatpak update -y || true)');
+          directCmds.push('(command -v snap >/dev/null 2>&1 && sudo snap refresh || true)');
+        }
       }
       if (family !== 'freebsd' && family !== 'libernt' && (doFlatpak || flatpaks.length || flatpakRefs.length)) {
         directCmds.push('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo');
@@ -8696,6 +10140,31 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (doUfw) directCmds.push('sudo ufw enable');
       if (doTlp) directCmds.push('sudo systemctl enable --now tlp');
       if (doFstrim) directCmds.push('sudo systemctl enable --now fstrim.timer');
+      if (family !== 'libernt') {
+        if (family === 'deb' || family === 'xnulinux') {
+          directCmds.push('sudo apt autoremove -y && sudo apt autopurge -y && sudo apt autoclean -y');
+        } else if (family === 'rpm') {
+          directCmds.push('sudo dnf autoremove -y && sudo dnf clean packages -y');
+        } else if (family === 'arch') {
+          directCmds.push('(ORPHANS=$(pacman -Qtdq 2>/dev/null || true); [ -n "$ORPHANS" ] && sudo pacman -Rns --noconfirm $ORPHANS || true)');
+          directCmds.push('sudo pacman -Sc --noconfirm || true');
+        } else if (family === 'suse') {
+          directCmds.push('sudo zypper clean --all || true');
+        } else if (family === 'freebsd') {
+          directCmds.push('sudo pkg autoremove -y && sudo pkg clean -y');
+        } else if (family === 'alpine') {
+          directCmds.push('sudo apk cache clean || true');
+        } else if (family === 'void') {
+          directCmds.push('sudo xbps-remove -Oo -y || true');
+        } else if (family === 'gentoo') {
+          directCmds.push('sudo emerge --depclean || true');
+        } else if (family === 'nixos') {
+          directCmds.push('sudo nix-collect-garbage -d || true');
+        }
+        if (family !== 'freebsd') {
+          directCmds.push('(command -v flatpak >/dev/null 2>&1 && flatpak uninstall --unused -y || true)');
+        }
+      }
 
       const rawOneLiner = family === 'libernt'
         ? '# LiberNT es experimental (kernel NT): instala programas Windows (.exe) o pruébalo en VM (QEMU/Proxmox).'
@@ -8710,6 +10179,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       if (hintEl) hintEl.innerHTML = scrOutputMode === 'script'
         ? 'Ejecútalo con: <code>chmod +x instalar-linux.sh && ./instalar-linux.sh</code>'
         : 'Pégalo directamente en tu terminal (Ctrl+Shift+V) y pulsa Enter.';
+      renderScrHowToBox();
+      renderScrEduModules();
       return { oneLiner, fullScript, activeText };
     }
 
@@ -8725,6 +10196,105 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       'flatseal','peazip','flameshot','qbittorrent','timeshift','bleachbit','stacer','impression','mediawriter','virtualbox','virtmanager','boxes',
       'codecs','msfonts','printers','drivers','alpaca','ollama','handbrake','mpv','stremio','jellyfin','openrgb','piper','solaar','opentablet','pikabackup','clamav'
     ]);
+
+    function renderScrHowToBox() {
+      const box = document.getElementById('scr-how-to-box');
+      if (!box) return;
+      const isScript = scrOutputMode === 'script';
+      if (isScript) {
+        box.innerHTML = `
+          <strong style="display:block; margin-bottom:6px; font-size:13.2px;">📖 Cómo usar el script (.sh) paso a paso</strong>
+          <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px;">
+            <li><strong>Personaliza arriba:</strong> elige tu sistema (Debian/Ubuntu, Fedora, Arch…) y marca tus programas y módulos de Edubuntu si los necesitas.</li>
+            <li><strong>Descarga el archivo:</strong> pulsa <strong>Descargar instalar-linux.sh</strong> (se guardará en tu carpeta <code>Descargas</code>).</li>
+            <li><strong>Abre la terminal:</strong> presiona <code>Ctrl + Alt + T</code> (en Linux) o búscala como «Terminal» en tu menú.</li>
+            <li><strong>Ejecútalo:</strong> pega este comando con <code>Ctrl + Shift + V</code> y pulsa <strong>Enter</strong>:<br>
+              <code style="display:inline-block; margin-top:3px; padding:3px 7px; border-radius:6px; background:rgba(127,127,127,0.14);">chmod +x ~/Descargas/instalar-linux.sh && ~/Descargas/instalar-linux.sh</code></li>
+            <li><strong>Contraseña:</strong> escríbela cuando te la pida y pulsa <strong>Enter</strong>. <em>(Por seguridad, no verás letras ni asteriscos mientras la escribes.)</em></li>
+          </ol>
+          <p style="margin:7px 0 0; font-size:12px; color:var(--mute);">💡 <strong>Tip seguro:</strong> activa <strong>👁️ Simulación (no ejecuta)</strong> arriba si quieres revisar qué haría cada paso antes de instalar nada.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <strong style="display:block; margin-bottom:6px; font-size:13.2px;">📖 Cómo usar este comando paso a paso</strong>
+          <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px;">
+            <li><strong>Elige tu sistema y programas:</strong> selecciona la base de tu Linux arriba, marca tus apps y (si activas <em>Incluir módulos Edubuntu</em>) elige qué niveles instalar.</li>
+            <li><strong>Copia el comando:</strong> pulsa el botón <strong>Copiar para terminal</strong>.</li>
+            <li><strong>Abre la terminal:</strong> presiona <code>Ctrl + Alt + T</code> (en Ubuntu, Linux Mint, Zorin, Debian o Linux Lite) o abre «Terminal» desde el menú.</li>
+            <li><strong>Pega y ejecuta:</strong> dentro de la terminal presiona <code>Ctrl + Shift + V</code> (o clic derecho → <em>Pegar</em>) y pulsa <strong>Enter</strong>.</li>
+            <li><strong>Contraseña:</strong> escríbela cuando te la pida y pulsa <strong>Enter</strong>. <em>(Por seguridad, no aparecen puntos ni letras al teclearla; es normal.)</em></li>
+          </ol>
+          <p style="margin:7px 0 0; font-size:12px; color:var(--mute);">💡 <strong>¿Prefieres revisarlo con calma?</strong> Cambia a la pestaña <strong>📄 Script completo (.sh)</strong> o activa <strong>👁️ Simulación (no ejecuta)</strong> para ver cada paso sin modificar tu sistema.</p>
+        `;
+      }
+    }
+
+    function renderScrEduModules() {
+      const panel = document.getElementById('scr-edu-modules-panel');
+      const grid = document.getElementById('scr-edu-modules-grid');
+      const badge = document.getElementById('scr-edu-compat-badge');
+      const doEdu = Boolean(document.getElementById('scr-opt-edu')?.checked);
+      if (!panel || !grid) return;
+      panel.style.display = doEdu ? 'block' : 'none';
+      if (!doEdu) return;
+
+      const family = document.getElementById('scr-distro-family')?.value || 'deb';
+      if (badge) {
+        if (family === 'deb') {
+          badge.textContent = '✓ Compatible con APT (Debian/Ubuntu)';
+          badge.style.background = 'rgba(16,185,129,0.16)';
+          badge.style.color = '#10b981';
+        } else {
+          badge.textContent = '⚠ Solo Debian/Ubuntu (APT)';
+          badge.style.background = 'rgba(245,158,11,0.18)';
+          badge.style.color = '#d97706';
+        }
+      }
+
+      if (!Array.isArray(answers.eduLevels)) answers.eduLevels = [];
+      const activeSet = new Set(answers.eduLevels.length ? answers.eduLevels : ['primary', 'secondary', 'tertiary']);
+
+      grid.innerHTML = EDU_MODULES.map(m => `
+        <label class="post-app-chip" style="margin:0; cursor:pointer;">
+          <input type="checkbox" data-scr-edu-mod="${m.id}" ${activeSet.has(m.id) ? 'checked' : ''} />
+          <span style="font-size:12.4px;">${m.label} <small style="display:block; color:var(--mute); font-weight:500;"><code>${m.pkg}</code></small></span>
+        </label>
+      `).join('');
+
+      grid.querySelectorAll('input[data-scr-edu-mod]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const picked = [...grid.querySelectorAll('input[data-scr-edu-mod]:checked')].map(el => el.getAttribute('data-scr-edu-mod'));
+          answers.eduLevels = picked;
+          if (typeof saveAppState === 'function') saveAppState();
+          generateBashScript();
+        });
+      });
+
+      const bindOnce = (id, fn) => {
+        const btn = document.getElementById(id);
+        if (!btn || btn.dataset.eduBound) return;
+        btn.dataset.eduBound = '1';
+        btn.addEventListener('click', fn);
+      };
+      bindOnce('btn-scr-edu-all', () => {
+        answers.eduLevels = EDU_MODULES.map(m => m.id);
+        if (typeof saveAppState === 'function') saveAppState();
+        generateBashScript();
+        showToast('Todos los módulos de Edubuntu marcados');
+      });
+      bindOnce('btn-scr-edu-core', () => {
+        answers.eduLevels = ['primary', 'secondary', 'tertiary'];
+        if (typeof saveAppState === 'function') saveAppState();
+        generateBashScript();
+        showToast('Módulos básicos (Primaria–Universidad) marcados');
+      });
+      bindOnce('btn-scr-edu-none', () => {
+        answers.eduLevels = [];
+        if (typeof saveAppState === 'function') saveAppState();
+        generateBashScript();
+        showToast('Selección limpiada (por defecto se usan Primaria–Universidad)');
+      });
+    }
 
     function renderScriptBuilder() {
       const container = document.getElementById('scr-apps-container');
@@ -8904,6 +10474,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       showToast('Selector desbloqueado: elige otro perfil de RAM/VRAM');
     });
     document.getElementById('btn-scr-detect-hw')?.addEventListener('click', () => {
+      const dtl = document.getElementById('scr-ai-hw-details'); if (dtl) dtl.open = true;
       document.getElementById('btn-detect-pc')?.click();
       syncDetectedAiOption();
       renderScriptBuilder();
@@ -8937,12 +10508,13 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'instalar-linux.sh';
+        const fn = window.__currentScriptFilename || 'instalar-linux.sh';
+        a.download = fn;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Descargando instalar-linux.sh');
+        showToast(`Descargando ${fn}`);
       } catch (_) {
         fallbackCopy(txt);
       }
@@ -8951,6 +10523,17 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     (function setupOpenTerminalHelper() {
       const btn = document.getElementById('btn-scr-open-term');
       const modal = document.getElementById('open-terminal-modal-backdrop');
+      document.getElementById('compare-os-modal-close')?.addEventListener('click', () => {
+        document.getElementById('compare-os-modal-backdrop')?.classList.remove('open');
+      });
+      document.getElementById('compare-os-modal-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'compare-os-modal-backdrop') e.target.classList.remove('open');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('compare-os-modal-backdrop')?.classList.remove('open');
+        }
+      });
       const closeBtn = document.getElementById('open-terminal-modal-close');
       const copyCmdBtn = document.getElementById('btn-modal-copy-cmd');
       const copyShBtn = document.getElementById('btn-modal-copy-sh-run');
@@ -9288,16 +10871,100 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     const VENTANILLA_PLAYLIST_ID = 'PLyfzzO76ddn1D7-EKbKUO2IU2h8c9f3wg';
     // Videos verificados: Ventanilla de Linux (Sec2john) + videos asignados por sistema
     const DISTRO_VIDEO_MAP = {
-      // Ventanilla de Linux (verificados por transcripción)
-      'mint-cinnamon': { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Linux Mint Cinnamon y Ubuntu LTS)', playlist: true },
-      'ubuntu-lts':    { id: 'VPNegd_biQc', label: 'Ventanilla de Linux 38 (Ubuntu LTS y Linux Mint Cinnamon)', playlist: true },
-      'zorin':         { id: '_wogcnxcREw', label: 'Ventanilla de Linux 79 (Zorin OS)', playlist: true },
-      'elementary':    { id: 'ZWIHt7DlicA', label: 'Ventanilla de Linux 30 (elementary OS)', playlist: true },
-      'lubuntu':       { id: '5GS3JmJnOeY', label: 'Ventanilla de Linux 40 (Lubuntu / equipos modestos)', playlist: true },
-      'popos':         { id: 'NTlHIgnnOM8', label: 'Ventanilla de Linux 83 (Pop!_OS y NVIDIA)', playlist: true },
-      'nobara':        { id: 'M30prM7l9VY', label: 'Ventanilla de Linux 77 (Nobara Project)', playlist: true },
-      'opensuse':      { id: 'Jj-k4I_bzl0', label: 'Ventanilla de Linux 71 (openSUSE)', playlist: true },
-      // Videos específicos añadidos para cada sistema
+      // Ventanilla de Linux (Sec2john) + Mazthertutoriales + soporte multi-video (solo relacionados a cada distro)
+      'mint-cinnamon': [
+        { id: 'VPNegd_biQc', label: 'Ep. 38 · Linux Mint Cinnamon y Ubuntu LTS (Sec2john)' },
+        { id: 'LVW32Q569tA', label: '7 días usando solo Linux Mint (Mazthertutoriales)' },
+        { id: 'ek11Jn48x8A', label: 'Dual Boot Linux Mint sin formatear (Mazthertutoriales)' },
+        { id: 'GdS7c5YXox8', label: 'Windows 11 vs Linux Mint (Mazthertutoriales)' },
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+      ],
+      'mint-xfce': { id: 'ek11Jn48x8A', label: 'Dual Boot Linux Mint Cinnamon/XFCE/MATE (Mazthertutoriales)', playlist: false },
+      'ubuntu-lts': [
+        { id: 'VPNegd_biQc', label: 'Ep. 38 · Ubuntu LTS y Linux Mint (Sec2john)' },
+        { id: 'GlvBU7bzlQo', label: 'Ep. 34 · Ubuntu (Sec2john)' },
+        { id: '3Z6wGknAmP0', label: 'Ep. 51 · Ubuntu y diseño (Sec2john)' },
+        { id: 'MQzydE54Gjk', label: 'Análisis de Ubuntu Linux (Mazthertutoriales)' },
+        { id: 'FHDdoZMWjBU', label: 'Consumo de RAM en Ubuntu 26.04 LTS (Mazthertutoriales)' },
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+      ],
+      'zorin': [
+        { id: '_wogcnxcREw', label: 'Ep. 79 · Zorin OS (Sec2john)' },
+        { id: 'XKW36o-SKjY', label: 'Zorin OS al estilo Windows (Mazthertutoriales)' },
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+      ],
+      'elementary':    { id: 'ZWIHt7DlicA', label: 'Ventanilla de Linux 30 (elementary OS)', playlist: false },
+      'lubuntu':       { id: '5GS3JmJnOeY', label: 'Ventanilla de Linux 40 (Lubuntu / equipos modestos)', playlist: false },
+      'popos': [
+        { id: 'NTlHIgnnOM8', label: 'Ep. 83 · Pop!_OS (Sec2john)' },
+        { id: 'xHs4Gxf3CGU', label: 'Ep. 74 · Gaming en Pop!_OS / Bazzite (Sec2john)' },
+        { id: 'b-Suq-PEEl4', label: 'Ep. 46 · Comparativa distros (Sec2john)' },
+        { id: '24HFk9ARWog', label: 'Pop!_OS Gaming vs Bazzite (Mazthertutoriales)' }
+      ],
+      'nobara': [
+        { id: 'M30prM7l9VY', label: 'Ep. 77 · Nobara Project (Sec2john)' },
+        { id: 'gDRAM7e-0eU', label: 'Ep. 47 · Gaming: Nobara / Fedora (Sec2john)' },
+        { id: 'erZCCYIoW-M', label: 'Nobara para dejar Windows en 2026 (Mazthertutoriales)' }
+      ],
+      'opensuse':      { id: 'Jj-k4I_bzl0', label: 'Ventanilla de Linux 71 (openSUSE)', playlist: false },
+      'bazzite': [
+        { id: 'xHs4Gxf3CGU', label: 'Ep. 74 · Bazzite / SteamDeck / Pop!_OS (Sec2john)' },
+        { id: 'vWx1X2AXUBM', label: 'Bazzite paso a paso para gamers (Mazthertutoriales)' },
+        { id: '24HFk9ARWog', label: 'Bazzite vs Pop!_OS Gaming (Mazthertutoriales)' },
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+      ],
+      'endeavouros': [
+        { id: 'ryi9WrXxB_0', label: 'Ep. 69 · EndeavourOS y Void Linux (Sec2john)' },
+        { id: 'IqQXD08lH8U', label: 'Ep. 8 · EndeavourOS (Sec2john)' }
+      ],
+      'tails': [
+        { id: 'ghw5xoBLZSE', label: 'Ep. 82 · Tails OS y red Tor (Sec2john)' },
+        { id: 'mFlpBTQoRcY', label: 'Tutorial · USB anónimo con Tails (BitsLoop)' }
+      ],
+      // Nuevas distros con video verificado + demo DistroSea
+      'fedora': [
+        { id: 'H8WVryWWDqE', label: 'Ep. 85 · Fedora e IA local (Ollama) (Sec2john)' },
+        { id: 'gDRAM7e-0eU', label: 'Ep. 47 · Fedora / Nobara / Ubuntu (Sec2john)' },
+        { id: 'PeylR0I0Rqc', label: 'Ep. 42 · Fedora / GNOME / Xubuntu (Sec2john)' },
+        { id: 'n14J-v6Tq84', label: 'Top 5 distros para dejar Windows 2026 (Mazthertutoriales)' }
+      ],
+      'debian': [
+        { id: 'Xf3Fs-K8iNI', label: 'Ep. 57 · Debian (Sec2john)' },
+        { id: 'YloozbuiV_4', label: 'Debian 7 días en laptop modesta (Mazthertutoriales)' }
+      ],
+      'cachyos': [
+        { id: '6t-oC4r3afQ', label: 'Ep. 84 · CachyOS y Arch Linux (Sec2john)' },
+        { id: 'ZcNqsaJSQqY', label: 'Ep. 41 · CachyOS / Arch (Sec2john)' },
+        { id: '21qDM-1bVWM', label: 'CachyOS: velocidad y rendimiento (Mazthertutoriales)' }
+      ],
+      'manjaro': [
+        { id: '3Euf2IJ4FJk', label: 'Ep. 76 · Manjaro y AUR (Sec2john)' },
+        { id: 'b-Suq-PEEl4', label: 'Ep. 46 · Manjaro / Fedora / Arch (Sec2john)' }
+      ],
+      'pikaos':        { id: '-BIlU4a_66U', label: 'Ventanilla de Linux 89 (PikaOS)', playlist: false },
+      'archlinux': [
+        { id: 'l1cHTrFA_wQ', label: 'Ep. 37 · Arch Linux y Void Linux (Sec2john)' },
+        { id: 'TvyGNM00EHk', label: 'Ep. 50 · Arch Linux (Sec2john)' },
+        { id: 'q6s_CYyApB8', label: 'Ep. 88 · Arch / Hyprland (Sec2john)' }
+      ],
+      'nixos':         { id: 'YZHVlh66X2o', label: 'Ventanilla de Linux 48 (NixOS)', playlist: false },
+      'voidlinux': [
+        { id: 'l1cHTrFA_wQ', label: 'Ep. 37 · Void Linux y Arch Linux (Sec2john)' },
+        { id: 'ryi9WrXxB_0', label: 'Ep. 69 · Void Linux y EndeavourOS (Sec2john)' }
+      ],
+      'gentoo': [
+        { id: 'IM36LSMQpcM', label: 'Ep. 68 · Gentoo Linux (Sec2john)' },
+        { id: 'uj6WRi5kuck', label: 'Ep. 23 · Gentoo Linux (Sec2john)' }
+      ],
+      'antix': [
+        { id: '5GS3JmJnOeY', label: 'Ep. 40 · antiX / Lubuntu / Xubuntu (Sec2john)' },
+        { id: 'E79OXAzmGLw', label: 'antiX en laptops viejas — 92 MB RAM (Mazthertutoriales)' }
+      ],
+      'xubuntu': [
+        { id: '5GS3JmJnOeY', label: 'Ep. 40 · Xubuntu / Lubuntu / antiX (Sec2john)' },
+        { id: 'PeylR0I0Rqc', label: 'Ep. 42 · Xubuntu / Fedora (Sec2john)' }
+      ],
+      // Videos específicos de otras distros
       'xnulinux':      { id: 'KD48ahPWSJw', label: 'Video de XNULinux', playlist: false },
       'libernt':       { id: 'lq5zKhv_-H8', label: 'Video de LiberNT', playlist: false },
       'freebsd':       { id: '7skE_RxvOTI', label: 'Video de FreeBSD', playlist: false },
@@ -9305,11 +10972,15 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       'parrot':        { id: '6OmOBd9I-9U', label: 'Video de Parrot OS', playlist: false },
       'vailuxos':      { id: 'UlywzOyHlQY', label: 'Video de VailuxOS', playlist: false },
       'kde-neon':      { id: 'uuIE1RGBnak', label: 'Video de KDE neon', playlist: false },
-      'deepin':        { id: '_ibx-RZhT4c', label: 'Video de Deepin', playlist: false },
+      'deepin': [
+        { id: '_ibx-RZhT4c', label: 'Video de Deepin' },
+        { id: 'wVwOVwfDPgI', label: 'Reseña visual de Deepin (Mazthertutoriales)' }
+      ],
       'pearos':        { id: 'Ugs4YWclWqA', label: 'Video de pearOS', playlist: false },
       'fydeos':        { id: 'dSAvHwfFBJA', label: 'Video de FydeOS', playlist: false },
-      'anduinos':      { id: '8V3nJwR2yHg', label: 'Video de AnduinOS', playlist: false },
-      'q4os':          { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS', playlist: false }
+      'anduinos':      { id: '8V3nJwR2yHg', label: 'AnduinOS (Mazthertutoriales)', playlist: false },
+      'q4os':          { id: 'Uoi0IeNnu7A', label: 'Video de Q4OS', playlist: false },
+      'linuxlite':     { id: 'oS_-joFacZo', label: 'Linux Lite 6.0: rápido y ligero para dejar Windows (Mazthertutoriales)', playlist: false }
     };
 
    function openDistroVideoModal(distroId, distroName) {
@@ -9332,21 +11003,46 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
       if (!backdrop || !iframe) return;
 
-      const entry = DISTRO_VIDEO_MAP[distroId];
-      if (entry && entry.id) {
-        titleEl.textContent = '▶ ' + (distroName || 'Guía de instalación');
-        subEl.textContent = entry.playlist
-          ? entry.label + ' · Ventanilla de Linux (Sec2john)'
-          : entry.label;
-        const listParam = entry.playlist ? 'list=' + VENTANILLA_PLAYLIST_ID + '&' : '';
-        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(entry.id) + '?' + listParam + 'rel=0&autoplay=1';
-        if (playerWrap) playerWrap.style.display = 'block';
-        if (hintEl) hintEl.style.display = 'inline';
+      const rawEntry = DISTRO_VIDEO_MAP[distroId];
+      const videoList = Array.isArray(rawEntry) ? rawEntry : (rawEntry && rawEntry.id ? [rawEntry] : []);
+      const tabsEl = document.getElementById('video-modal-tabs');
+      const loadVideoIdx = (i) => {
+        const v = videoList[i];
+        if (!v) return;
+        subEl.textContent = v.label || (distroName || 'Video relacionado');
+        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?rel=0&autoplay=1';
         if (extEl) {
-          extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(entry.id) + (entry.playlist ? '&list=' + VENTANILLA_PLAYLIST_ID : '');
+          extEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
           extEl.style.display = 'inline-flex';
         }
+        if (tabsEl) {
+          tabsEl.querySelectorAll('button').forEach((b, idx) => {
+            b.classList.toggle('selected', idx === i);
+            b.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
+          });
+        }
+      };
+      if (videoList.length > 0) {
+        titleEl.textContent = '▶ ' + (distroName || 'Guía de instalación');
+        if (playerWrap) playerWrap.style.display = 'block';
+        if (hintEl) hintEl.style.display = 'inline';
+        if (tabsEl) {
+          if (videoList.length > 1) {
+            tabsEl.style.display = 'flex';
+            tabsEl.innerHTML = videoList.map((v, idx) =>
+              `<button type="button" class="pill-choice ${idx === 0 ? 'selected' : ''}" data-vidx="${idx}" style="font-size:12px; padding:5px 10px;">▶ ${escapeHtml(v.label)}</button>`
+            ).join('');
+            tabsEl.querySelectorAll('button').forEach(btn => {
+              btn.addEventListener('click', () => loadVideoIdx(Number(btn.getAttribute('data-vidx'))));
+            });
+          } else {
+            tabsEl.style.display = 'none';
+            tabsEl.innerHTML = '';
+          }
+        }
+        loadVideoIdx(0);
       } else {
+        if (tabsEl) { tabsEl.style.display = 'none'; tabsEl.innerHTML = ''; }
         titleEl.textContent = '📘 Guía de instalación — ' + (distroName || 'Sistema');
         subEl.textContent = 'Pasos recomendados para instalar este sistema en tu equipo';
         iframe.src = '';
@@ -9610,7 +11306,7 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
     }
 
     // Hook persistence into key controls
-    ['scr-distro-family', 'scr-opt-edu', 'scr-opt-flytux', 'scr-opt-zram', 'scr-ai-hw', 'scr-app-search'].forEach(id => {
+    ['scr-distro-family', 'scr-opt-edu', 'scr-opt-flytux', 'scr-opt-zram', 'scr-ai-hw', 'scr-search'].forEach(id => {
       document.getElementById(id)?.addEventListener('change', saveAppProgress);
     });
     document.getElementById('scr-opt-hdd')?.addEventListener('change', (e) => {
@@ -9630,7 +11326,14 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       saveAppProgress();
     });
     document.getElementById('btn-scr-unlock-ai')?.addEventListener('click', () => setTimeout(saveAppProgress, 30));
-    document.getElementById('scr-app-picker')?.addEventListener('change', () => setTimeout(saveAppProgress, 30));
+    document.getElementById('btn-scr-maint-only')?.addEventListener('click', () => {
+      scriptSelectedIds = [];
+      const upCb = document.getElementById('scr-opt-update');
+      if (upCb) upCb.checked = true;
+      if (typeof renderScriptBuilder === 'function') renderScriptBuilder();
+      if (typeof generateBashScript === 'function') generateBashScript();
+      showToast('Comando listo: reparar, actualizar (nativos + Flatpak + Snap) y limpiar');
+    });
     document.querySelectorAll('[data-scr-preset], #btn-scr-clear-apps').forEach(el => {
       el.addEventListener('click', () => setTimeout(saveAppProgress, 30));
     });
@@ -9644,6 +11347,8 @@ document.querySelectorAll('.dock-btn').forEach(btn => {
       }
     }
 
+    const _macIrCat = document.getElementById('mac-ir-catalog-btn');
+    if (_macIrCat && Array.isArray(DISTROS)) _macIrCat.textContent = `Explorar (${DISTROS.length} sistemas)`;
     setupLiveUpdaterUI();
   </script>
 </body>
