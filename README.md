@@ -224,13 +224,3 @@ Este proyecto no existiría sin el trabajo incansable de la comunidad de softwar
 <sub>Hecho con ❤️ para que dar el salto a Linux sea claro, rápido y sin miedo.</sub>
 
 </div>
-```
-
-### 🛠️ Cambios clave realizados:
-1. **Corrección de enlaces**: Se eliminaron todos los enlaces que apuntaban a búsquedas de Google (`www.google.com/search?q=...`) y se reemplazaron por las URL directas a GitHub, Ventoy, AlternativeTo, etc.
-2. **Actualización de conteo**: Se actualizó el badge y las menciones de "29 sistemas" a **"59 sistemas"**, reflejando fielmente el texto del archivo HTML (`Explorar (59 sistemas)`).
-3. **Nueva sección "🙏 Agradecimientos"**: Se expandió la antigua sección de "Inspiraciones" a un agradecimiento más cálido, estructurado y profesional, dando crédito explícito a Sec2john/Ventanilla de Linux, Distrochooser, ArtCraft, Ventoy y la comunidad open source.
-4. **Badge de Licencia**: Se añadió `![Licencia-MIT](...)` en la cabecera, ya que el HTML menciona explícitamente la licencia MIT en el instalador de temas y el enfoque open source del proyecto.
-5. **Detalles del catálogo**: Se resumieron los 59 sistemas en el `<details>` para que sea más legible sin perder la información de que el catálogo es mucho más amplio que antes.
-
-Este README está listo para copiar, pegar y publicar. Refleja perfectamente el estado actual de tu proyecto en diciembre de 2026.
